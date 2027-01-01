@@ -23,7 +23,7 @@
     ['peak', 'land', 'Peak or saddle', 'פסגה או אוכף', ['natural=peak|saddle']], ['cliff', 'land', 'Cliff', 'מצוק', ['natural=cliff']], ['cave', 'land', 'Cave', 'מערה', ['natural=cave_entrance']], ['fall', 'land', 'Waterfall', 'מפל', ['waterway=waterfall', 'natural=waterfall']], ['rock', 'land', 'Great rock', 'סלע גדול', ['natural=rock|stone']], ['ford', 'land', 'Ford', 'מעבר מים', ['ford=yes|stepping_stones']],
     ['gate', 'land', 'Gate or barrier', 'שער או מחסום', ['barrier=gate|lift_gate|swing_gate|bollard']], ['look', 'land', 'Viewpoint', 'מצפור', ['tourism=viewpoint']], ['stand', 'land', 'Hunting stand or hide', 'עמדת ציד או מסתור', ['amenity=hunting_stand', 'leisure=bird_hide']], ['survey', 'land', 'Survey mark', 'נקודת מדידה', ['man_made=survey_point']],
     ['ruin', 'rare', 'Ruins', 'חורבות', ['historic=ruins', 'ruins=yes']], ['empty', 'rare', 'Abandoned or out of use', 'נטוש או שאינו בשימוש', ['abandoned=yes', 'disused=yes', '~^(abandoned|disused):(building|amenity|shop|man_made|railway|aeroway|tourism|military)$']], ['mine', 'rare', 'Mine or shaft', 'מכרה או פיר', ['man_made=mineshaft|adit', 'historic=mine|mine_shaft|mine_adit']], ['bunker', 'rare', 'Bunker', 'בונקר', ['military=bunker', 'building=bunker']],
-    ['dig', 'rare', 'Ancient remains', 'שרידים עתיקים', ['historic=archaeological_site']], ['plaque', 'rare', 'Memorial or plaque', 'אנדרטה או לוח זיכרון', ['historic=memorial|monument|milestone|boundary_stone']], ['wreck', 'rare', 'Wreck', 'שבר כלי', ['historic=wreck|aircraft_wreck|ship']], ['oldrail', 'rare', 'Old railway', 'מסילה ישנה', ['railway=abandoned|disused|razed']], ['cctv', 'rare', 'Surveillance camera', 'מצלמת מעקב', ['man_made=surveillance']], ['pipe', 'rare', 'Pipeline marker', 'סימון צינור', ['pipeline=marker', 'marker=yes|plate|post|aerial|stone|ground']]
+    ['dig', 'rare', 'Ancient remains', 'שרידים עתיקים', ['historic=archaeological_site']], ['plaque', 'rare', 'Memorial or plaque', 'אנדרטה או לוח זיכרון', ['historic=memorial|monument|milestone|boundary_stone']], ['wreck', 'rare', 'Wreck', 'שבר כלי', ['historic=wreck|aircraft_wreck|ship']], ['oldrail', 'rare', 'Old railway', 'מסילה ישנה', ['railway=abandoned|disused|razed']], ['cam', 'see', 'Live camera', 'מצלמה חיה', ['~^(contact:webcam|url:webcam|webcam)$']], ['cctv', 'rare', 'Surveillance camera', 'מצלמת מעקב', ['man_made=surveillance']], ['pipe', 'rare', 'Pipeline marker', 'סימון צינור', ['pipeline=marker', 'marker=yes|plate|post|aerial|stone|ground']]
   ].map(([id, group, en, he, tags]) => ({ id, group, en, he, tags }));
 
   // A word in quotes, and a word whose signs mean only themselves
@@ -60,11 +60,13 @@
     return s.replace(/out(\s+[^;]*)?;/g, (m, w = '') => (/center|geom|bb|count/.test(w) ? m : `out${w} center;`));
   }
   // What came back: {key, lat, lon, name, tags, k}, where k is the number of the kind it belongs to
+  // Where the picture of a live camera is seen; only an address of the web is taken
+  const live = t => { const u = t?.['contact:webcam'] || t?.['url:webcam'] || t?.webcam || ''; return /^https?:\/\/[^\s"'<>]+$/i.test(u) ? u : ''; };
   function read(els, kinds) {
     const seen = new Set(), out = [];
     for (const e of els || []) {
       const t = e.tags || {}, lat = e.lat ?? e.center?.lat, lon = e.lon ?? e.center?.lon, key = `${e.type}/${e.id}`; if (!Number.isFinite(lat) || !Number.isFinite(lon) || seen.has(key)) continue;
-      const k = kinds ? kinds.findIndex(T => is(T, t)) : 0; if (k < 0 || !kinds && !Object.keys(t).length) continue; seen.add(key); out.push({ key, lat, lon, name: t.name || t.ref || '', tags: t, k });
+      const k = kinds ? kinds.findIndex(T => is(T, t)) : 0; if (k < 0 || !kinds && !Object.keys(t).length) continue; seen.add(key); out.push({ ...(live(t) ? { url: live(t), cam: true } : {}), key, lat, lon, name: t.name || t.ref || '', tags: t, k });
     }
     return out;
   }

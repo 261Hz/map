@@ -17,7 +17,7 @@
     // ---------- the Travel map: areas kept for use with no signal, and whose land it is ----------
     async function tvOsm(b, ask = PMRoute.query, read = PMRoute.lines, ms = 75000){
       let last; for (const [n, url] of [...OVERPASS, ...OVERPASS].entries()) { if (n === OVERPASS.length) { if (!navigator.onLine) break; await new Promise(r => setTimeout(r, 1e4)); } // all of them busy: they ask to wait ten seconds, once
-        const ac = new AbortController(), tid = setTimeout(() => ac.abort(), ms); try { const r = await fetch(`${url}?data=${encodeURIComponent(ask(b))}`, {signal:ac.signal}), x = await r.text(); if (!r.ok || !x.trim().startsWith('{')) throw new Error(`HTTP ${r.status}`); const j = JSON.parse(x); if (!Array.isArray(j.elements) || /error|timed out/i.test(j.remark || '')) throw new Error(j.remark || 'no data'); return read(j.elements); } catch(e) { last = e; env.dlog('net-fail', `trails ${new URL(url).hostname}: ${e.name === 'AbortError' ? 'timed out' : e.message}`); } finally { clearTimeout(tid); } }
+        try { const r = await env.net.request(`${url}?data=${encodeURIComponent(ask(b))}`, { timeoutMs: ms }), x = await r.text(); if (!r.ok || !x.trim().startsWith('{')) throw new Error(`HTTP ${r.status}`); const j = JSON.parse(x); if (!Array.isArray(j.elements) || /error|timed out/i.test(j.remark || '')) throw new Error(j.remark || 'no data'); return read(j.elements); } catch(e) { last = e; env.dlog('net-fail', `trails ${new URL(url).hostname}: ${e.message}`); } }
       throw last;
     }
     const tvAreas = async () => await IDB.get('travelareas').catch(() => null) || [];
@@ -100,6 +100,8 @@
         if (l.length && !got.size) throw new Error('no terrain'); return (la, lo) => { const h = PMDem.height((a, b, c) => got.get(`${a}/${b}/${c}`), la, lo, z); return h > -450 && h < 8900 ? h : NaN; };
       },
       // The speeds of a state's own sensors in the road, as lines like New York's: Minnesota (the list of its stations is kept for a day)
+      // Any other question, by the same rules as all the rest: the switch for weather, and no endless wait
+      request: env.net.request,
       mem: {get:k => IDB.get(k), set:(k, v) => IDB.set(k, v)},
       // The orbits of the satellites, as they were an hour ago or less: BKG's file for the day, about 1 MB. After midnight UTC the file of the day before is read too.
       orbits: async () => {
@@ -204,7 +206,7 @@
       // The marked trails in a part of the map: [south, west, north, east], rounded to about a kilometer. Waymarked Trails asks in meters of the web map
       trails: async (kind, b) => { const X = v => Math.round(v*111319.49), Y = v => Math.round(Math.asinh(Math.tan(v*Math.PI/180))*6378137), [s, w, n, e] = b.map(v => +v.toFixed(2)); let j = await getDoc(`https://${kind}.waymarkedtrails.org/api/v1/list/by_area?bbox=${X(w)},${Y(s)},${X(e)},${Y(n)}&limit=50`); if (typeof j === 'string') j = JSON.parse(j); if (!Array.isArray(j?.results)) throw new Error('no list'); return j.results.map(q => ({id:q.id, name:q.name || '', ref:q.ref || '', group:q.group || '', sign:q.symbol_description || ''})); },
       // Asks beaconDB where the transmitters in the question are heard: https://beacondb.net
-      beacondb: async body => { const u = 'https://api.beacondb.net/v1/geolocate', headers = {'Content-Type':'application/json', 'User-Agent':'PaperMap'}, H_ = env.CP?.CapacitorHttp; if (env.NATIVE && H_) { const r = await H_.request({url:u, method:'POST', headers, data:body, responseType:'text'}); if (r.status !== 200) throw new Error(`HTTP ${r.status}`); return typeof r.data === 'string' ? JSON.parse(r.data) : r.data; } const r = await fetch(u, {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(body)}); if (!r.ok) throw new Error(`HTTP ${r.status}`); return r.json(); },
+      beacondb: async body => { const u = 'https://api.beacondb.net/v1/geolocate', headers = {'Content-Type':'application/json', 'User-Agent':'PaperMap'}, native = env.NATIVE && env.CP?.CapacitorHttp; if (native) { const r = await env.net.nativeRequest(u, {method:'POST', headers, data:body, responseType:'text'}); if (r.status !== 200) throw new Error(`HTTP ${r.status}`); return typeof r.data === 'string' ? JSON.parse(r.data) : r.data; } const r = await env.net.request(u, {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(body)}); if (!r.ok) throw new Error(`HTTP ${r.status}`); return r.json(); },
       // Hospitals, fire stations, defibrillators and the like round a place
       help: async (b, tight) => {
         const area = (await tvAreas()).find(q => q.has.help && (PMRoute.holds(q.b, b) || !navigator.onLine && PMRoute.holds(q.b, tight))); if (area) { const w = await IDB.get(`area:${area.id}:help`).catch(() => null); if (w) return {l:w, at:area.at}; }

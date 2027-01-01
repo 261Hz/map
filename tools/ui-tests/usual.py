@@ -11,6 +11,7 @@ def osm(b,mph): # three roads going north through the square, one with no limit 
 async def route(r):
     u=r.request.url;C={'Access-Control-Allow-Origin':'*'};q=urllib.parse.unquote((r.request.post_data or '')+u)
     if 'interpreter' in u and 'out tags geom' in q:
+        if 'traffic_calming' in q:return await r.fulfill(json={'elements':[]},headers=C) # the card "What is coming" asks for itself; near.py looks at that
         b=[float(x) for x in re.search(r'\(([-\d.,]+)\);out',q)[1].split(',')];asked.append(b);return await r.fulfill(json=osm(b,b[1]<0),headers=C)
     if 'linkdata.nyctmc.org' in u:
         t=time.strftime('%m/%d/%Y %H:%M:%S',time.gmtime(time.time()-5*3600-60));L=lambda i,v,x:'\t'.join(f'"{z}"' for z in(i,v,100,0,t,i,' '.join(f'{40.752+k*.004:.4f},{x:.4f}' for k in range(8)),'','','Test place',f'LINK {i}'))

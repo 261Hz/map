@@ -16,16 +16,18 @@ a.strictEqual(S.psTime('MRMS_PROBSEVERE_20261231_140200.json'), Date.UTC(2026, 1
   const kept = new Map(), req = v => { const q = { result: v }; setTimeout(() => q.onsuccess?.(), 0); return q; };
   const store = { get: k => ({ result: kept.get(k) }), put: (v, k) => { kept.set(k, v); return {}; }, delete: k => { kept.delete(k); return {}; }, getAllKeys: () => ({ result: [...kept.keys()] }) };
   globalThis.indexedDB = { open: () => req({ transaction: () => { const t = { objectStore: () => store }; setTimeout(() => t.oncomplete?.(), 0); return t; } }) };
-  let asked = 0, told = 0, limited = true; const wait = [], st = globalThis.setTimeout, ct = globalThis.clearTimeout;
+  let asked = 0, told = 0, limited = true, wx = true; const wait = [], st = globalThis.setTimeout, ct = globalThis.clearTimeout;
   globalThis.fetch = async () => { asked++; return limited ? { ok: false, status: 429, json: async () => ({ reason: 'Minutely API request limit exceeded.' }) } : { ok: true, status: 200, json: async () => ({ v: 1 }) }; };
-  const net = N.make({ NATIVE: false, CP: {}, dlog() {}, netWx: () => false, kmBetween: P.kmBetween, limitOver: () => told++ }), url = la => `https://api.open-meteo.com/v1/forecast?latitude=${la}&longitude=-74&hourly=x`;
-  globalThis.setTimeout = (f, ms) => ms > 1000 ? (wait.push([f, ms]), wait.length) : st(f, ms); globalThis.clearTimeout = () => {};
+  const net = N.make({ NATIVE: false, CP: {}, dlog() {}, netWx: () => wx, kmBetween: P.kmBetween, limitOver: () => told++ }), url = la => `https://api.open-meteo.com/v1/forecast?latitude=${la}&longitude=-74&hourly=x`;
+  globalThis.setTimeout = (f, ms) => ms > 40000 ? (wait.push([f, ms]), wait.length) : st(f, ms); globalThis.clearTimeout = () => {};
   await a.rejects(net.getJSON(url(40)), /429 minute limit/); await a.rejects(net.getJSON(url(50)), /429/); a.strictEqual(asked, 1); a.strictEqual(told, 0); a.strictEqual(wait.length, 1);
   wait[0][0](); a.strictEqual(told, 1); globalThis.setTimeout = st; globalThis.clearTimeout = ct;
   net.OM.stop = {}; limited = false; a.deepStrictEqual(await net.getJSON(url(40)), { v: 1 }); a.strictEqual(asked, 2);
   a.deepStrictEqual(await net.getJSON(url('40.01')), { v: 1 }); a.strictEqual(asked, 2, 'a place within 3 km uses the copy');
   // weather switched off in Privacy is not asked for
+  wx = false; await a.rejects(net.getJSON(url(10)), /switched off/); a.strictEqual(asked, 2);
   await a.rejects(net.getRange('https://noaa-mrms-pds.s3.amazonaws.com/x', 0, 5), /switched off/); a.strictEqual(asked, 2);
+  a.deepStrictEqual(await net.getJSON(`${url(40)}&timezone=auto`), { v: 1 }, 'the zone and height of a place are no weather'); asked = 2;
   // the shared files know of no page
   for (const f of ['place-core', 'net-core', 'severe-core', 'travel-host']) { const s = fs.readFileSync(`${__dirname}/../src/${f}.js`, 'utf8').replace(/\/\/.*$|\/\*[\s\S]*?\*\//gm, ''); for (const w of ['loadWeather', 'showTab', 'goPage', 'renderToday', 'PMTravelUI', 'S\\.loc', 'S\\.opt', '\\$\\(']) a.ok(!new RegExp(`(?<![\\w.])${w}`).test(s), `${f} reaches into the page: ${w}`); }
   console.log('all checks of the shared files passed');

@@ -7206,3 +7206,339 @@ ar: مكتبة
 
 en: With no signal only the saved area was looked through.
 ar: دون إشارة، لم يُبحث إلا في المنطقة المحفوظة.
+
+
+# ---------- sheets, search, what is coming (Jan 1, 2027; by machine) ----------
+
+en: Where was the person last seen? Move the map until that place is in its middle, or begin from where you are.
+ar: أين شوهد الشخص آخر مرة؟ حرّك الخريطة حتى يصبح ذلك المكان في وسطها، أو ابدأ من مكانك.
+
+en: From the middle of the map
+ar: من وسط الخريطة
+
+en: 15 min ago
+ar: قبل 15 دقيقة
+
+en: 1 h ago
+ar: قبل ساعة
+
+en: 3 h ago
+ar: قبل 3 ساعات
+
+en: Say when the person was last seen: then the ring tells how far they can be.
+ar: حدّد متى شوهد الشخص آخر مرة: عندها تبيّن الحلقة إلى أي مدى يمكن أن يكون قد وصل.
+
+en: Named
+ar: بالاسم
+
+en: What to pass or avoid
+ar: ما تمر به أو تتجنبه
+
+en: A kind, a name or a street
+ar: نوع أو اسم أو شارع
+
+en: Avoid all {1}
+ar: تجنّب الكل ({1})
+
+en: Pass within, or keep away by
+ar: المرور ضمن، أو الابتعاد بمقدار
+
+en: Avoid
+ar: تجنّب
+
+en: Pass
+ar: المرور به
+
+en: kept {1} away where it is small
+ar: يُبتعد عنه {1} إذا كان صغيراً
+
+en: Too close to tell by these heights
+ar: الفارق أصغر من أن يُحسم بهذه الارتفاعات
+
+en: Too close to tell: the heights may be 10 m off.
+ar: الفارق أصغر من أن يُحسم: قد تخطئ الارتفاعات بمقدار 10 م.
+
+en: Speed bump
+ar: مطب
+
+en: Road narrows
+ar: الطريق يضيق
+
+en: Stop sign
+ar: إشارة قف
+
+en: Give way
+ar: أفسح الطريق
+
+en: Crossing
+ar: معبر مشاة
+
+en: Speed camera
+ar: كاميرا سرعة
+
+en: Small traffic circle
+ar: دوار صغير
+
+en: ahead
+ar: من الأمام
+
+en: from the left
+ar: من اليسار
+
+en: from the right
+ar: من اليمين
+
+en: from behind
+ar: من الخلف
+
+en: Bus
+ar: حافلة
+
+en: Show it over the map
+ar: إظهاره فوق الخريطة
+
+en: This needs a live GPS position.
+ar: يحتاج هذا إلى موقع GPS مباشر.
+
+en: Nothing that can be told is near.
+ar: لا شيء قريب يمكن الإخبار عنه.
+
+en: What is known now
+ar: المعروف الآن
+
+en: On the roads about you, by the map
+ar: على الطرق حولك، حسب الخريطة
+
+en: The map did not answer.
+ar: لم تستجب الخريطة.
+
+en: Buses that tell their place
+ar: حافلات تعلن موقعها
+
+en: (turn on Traffic in Layers, where a city has a feed)
+ar: (شغّل حركة المرور في الطبقات، حيث تتوفر بيانات للمدينة)
+
+en: Phones of your group
+ar: هواتف مجموعتك
+
+en: A car or a person round a corner is not seen. No phone sensor can tell that reliably, so an empty card does not mean an empty road.
+ar: لا تُرى سيارة أو شخص خلف زاوية. لا يوجد في الهاتف مستشعر يخبر بذلك بشكل موثوق، لذا فالبطاقة الفارغة لا تعني أن الطريق خالٍ.
+
+en: Whether a light is red is not published for phones. Buses tell their place some seconds late, and are moved on by their speed. Lights, bumps and signs: OpenStreetMap contributors; many are missing.
+ar: لا تُنشر للهواتف حالة الإشارة إن كانت حمراء. تعلن الحافلات موقعها متأخرة بضع ثوانٍ، ويُقدَّم حسب سرعتها. الإشارات والمطبات واللافتات: مساهمو OpenStreetMap؛ وكثير منها ناقص.
+
+en: What is coming
+ar: ما يقترب
+
+en: Look for a tool
+ar: ابحث عن أداة
+
+en: No tool has that name.
+ar: لا توجد أداة بهذا الاسم.
+
+en: Routes
+ar: المسارات
+
+en: The map
+ar: الخريطة
+
+en: By landmarks
+ar: بالمعالم
+
+en: On a trail
+ar: على درب
+
+en: Weather and around you
+ar: الطقس وما حولك
+
+en: What the phone measures
+ar: ما يقيسه الهاتف
+
+en: Too far to work out on the phone. Compare ways can ask OSRM.
+ar: أبعد من أن يُحسب على الهاتف. يمكن لمقارنة الطرق أن تسأل OSRM.
+
+en: Weather is switched off in Settings.
+ar: الطقس متوقف في الإعدادات.
+
+en: The radar did not answer. Try again in a minute.
+ar: لم يستجب الرادار. حاول بعد دقيقة.
+
+en: There is rain here, but two sweeps of the radar are not alike enough to tell its way.
+ar: يوجد مطر هنا، لكن مسحتي الرادار غير متشابهتين بما يكفي لمعرفة اتجاهه.
+
+en: The radar sees no rain within {1} of this point.
+ar: لا يرى الرادار مطراً ضمن {1} من هذه النقطة.
+
+en: Asking the radar…
+ar: يُسأل الرادار…
+
+en: Ways to it
+ar: الطرق إليها
+
+en: On your route
+ar: على مسارك
+
+en: What is seen
+ar: ما يُرى
+
+en: Plan with it
+ar: التخطيط بها
+
+en: Make this smaller
+ar: تصغير
+
+en: Make this larger
+ar: تكبير
+
+en: Drone
+ar: طائرة مسيّرة
+
+en: over the ground
+ar: فوق الأرض
+
+en: over its start
+ar: فوق نقطة إقلاعها
+
+en: Drones that tell their place
+ar: مسيّرات تعلن موقعها
+
+en: (needs Radio signals)
+ar: (يحتاج إلى إشارات الراديو)
+
+en: Road closed
+ar: طريق مغلق
+
+en: Lanes closed
+ar: مسارات مغلقة
+
+en: One lane, taking turns
+ar: مسار واحد بالتناوب
+
+en: Ice by the road’s own sensor
+ar: جليد حسب مستشعر الطريق
+
+en: A road
+ar: طريق
+
+en: Keep my route off it
+ar: إبعاد مساري عنه
+
+en: Blocked roads
+ar: طرق مغلقة
+
+en: Blocked for cars
+ar: مغلق أمام السيارات
+
+en: Crash
+ar: حادث
+
+en: Flooded road
+ar: طريق مغمور بالمياه
+
+en: Ice on the road
+ar: جليد على الطريق
+
+en: Danger on the road
+ar: خطر على الطريق
+
+en: Road works
+ar: أعمال طرق
+
+en: Broken-down vehicle
+ar: مركبة معطلة
+
+en: Asking about the roads here…
+ar: يُسأل عن الطرق هنا…
+
+en: being built, by the map; no date
+ar: قيد الإنشاء حسب الخريطة؛ بلا تاريخ
+
+en: No closed road is known within 15 km.
+ar: لا يُعرف طريق مغلق ضمن 15 كم.
+
+en: Live closures, crashes and floods, in all countries that TomTom covers, need your free TomTom key.
+ar: الإغلاقات والحوادث والفيضانات المباشرة، في كل البلدان التي تغطيها TomTom، تحتاج إلى مفتاح TomTom المجاني الخاص بك.
+
+en: Enter the key
+ar: إدخال المفتاح
+
+en: Not every source answered.
+ar: لم تستجب كل المصادر.
+
+en: A road that no one reported is not here.
+ar: الطريق الذي لم يبلّغ عنه أحد ليس هنا.
+
+en: Live camera
+ar: كاميرا مباشرة
+
+en: See the picture
+ar: مشاهدة الصورة
+
+en: Room
+ar: غرفة
+
+en: Corridor
+ar: ممر
+
+en: Stairs
+ar: درج
+
+en: Elevator
+ar: مصعد
+
+en: Entrance
+ar: مدخل
+
+en: This phone gives no air pressure, so it cannot tell the floor.
+ar: لا يعطي هذا الهاتف ضغط الهواء، لذا لا يمكنه معرفة الطابق.
+
+en: Choose the floor that you are on and press the button: from then on the barometer follows you up and down.
+ar: اختر الطابق الذي أنت فيه واضغط الزر: بعدها يتبعك البارومتر صعوداً ونزولاً.
+
+en: You are on floor
+ar: أنت في الطابق
+
+en: or between it and the next
+ar: أو بينه وبين التالي
+
+en: since floor
+ar: منذ الطابق
+
+en: How high a floor is here is not known: name one more floor when you are on it, and it is measured.
+ar: ارتفاع الطابق هنا غير معروف: حدّد طابقاً آخر عندما تكون فيه، فيُقاس.
+
+en: Set over half an hour ago: the weather may have moved it. Set it again.
+ar: ضُبط قبل أكثر من نصف ساعة: ربما غيّره الطقس. اضبطه من جديد.
+
+en: floor
+ar: الطابق
+
+en: floor not recorded
+ar: الطابق غير مسجل
+
+en: No room here has that number or name on the map.
+ar: لا توجد هنا غرفة بهذا الرقم أو الاسم على الخريطة.
+
+en: Reading the plan…
+ar: يُقرأ المخطط…
+
+en: The plan did not come, and none is kept for this place.
+ar: لم يصل المخطط، ولا يوجد مخطط محفوظ لهذا المكان.
+
+en: No one has drawn the inside of a building here in OpenStreetMap. Stations, malls, universities and hospitals often have it. You can lay a photographed plan over the map instead, under Files.
+ar: لم يرسم أحد داخل مبنى هنا في OpenStreetMap. كثيراً ما يتوفر ذلك للمحطات والمجمعات التجارية والجامعات والمستشفيات. يمكنك بدلاً من ذلك وضع صورة مخطط فوق الخريطة، من الملفات.
+
+en: Find a room
+ar: ابحث عن غرفة
+
+en: Room number or name
+ar: رقم الغرفة أو اسمها
+
+en: I am on this floor
+ar: أنا في هذا الطابق
+
+en: Plans: OpenStreetMap contributors. The phone cannot tell which room you are in: the GPS is not good enough inside. Floor numbers are as the map has them; 0 is usually the ground floor.
+ar: المخططات: مساهمو OpenStreetMap. لا يستطيع الهاتف معرفة الغرفة التي أنت فيها: دقة GPS في الداخل لا تكفي. أرقام الطوابق كما في الخريطة؛ 0 هو عادةً الطابق الأرضي.
+
+en: Inside a building
+ar: داخل مبنى

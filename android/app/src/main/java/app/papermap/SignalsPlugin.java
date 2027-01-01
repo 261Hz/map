@@ -214,7 +214,9 @@ public class SignalsPlugin extends Plugin {
         @Override
         public void onScanResult(int kind, android.bluetooth.le.ScanResult q) {
             JSObject o = sender(q);
-            near.put(o.getString("id"), o);
+            // a drone says who it is and where it is in turns: each kind is kept, or one would wipe out the other
+            String d = o.getString("rid", "");
+            near.put(o.getString("id") + (d.length() > 5 ? "/" + d.charAt(4) : ""), o);
         }
     };
     private final Runnable tellNear = new Runnable() {
@@ -256,6 +258,9 @@ public class SignalsPlugin extends Plugin {
                 o.put("one", e[1] - 41); // it tells the strength at no distance; 41 dB are lost over the first meter, by Google's description of it
                 o.put("beacon", "Eddystone");
             }
+            // Remote ID of drones (ASTM F3411): read in near-core.js
+            byte[] d = r.getServiceData(android.os.ParcelUuid.fromString("0000FFFA-0000-1000-8000-00805F9B34FB"));
+            if (d != null && d.length >= 27) o.put("rid", hex(d, 0, 27));
             if (r.getDeviceName() != null) o.put("name", r.getDeviceName());
             if (r.getTxPowerLevel() != Integer.MIN_VALUE) o.put("power", r.getTxPowerLevel());
         }

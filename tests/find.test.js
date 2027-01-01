@@ -25,3 +25,5 @@ const p = F.paste('name,lat,lon\nOld mill, 41.20123, -74.01234\n41.5 N 74.25\n41
 a.deepStrictEqual(p.l.slice(0, 1), [{ lat: 41.20123, lon: -74.01234, name: 'Old mill' }]); a.ok(p.l.some(x => x.lon === -74.2512 && x.name === '')); a.ok(p.l.some(x => x.name === 'Blue Lake' && x.lat === 41.3001)); a.deepStrictEqual(p.bad.slice(-1), ['somewhere 12']);
 // who asks is not told where exactly someone is
 const b = F.around({ lat: 41.20123, lon: -74.01234 }, 2000); a.ok(Math.abs((b[0] + b[2]) / 2 - 41.2) < 1e-9 && b[0] < 41.20123 - 2000 / 111195);
+// A live camera leads to its picture, and only an address of the web is taken
+{ const r = F.read([{ type: 'node', id: 1, lat: 1, lon: 2, tags: { man_made: 'surveillance', 'contact:webcam': 'https://example.org/c.jpg' } }, { type: 'node', id: 2, lat: 1, lon: 2.1, tags: { webcam: 'javascript:alert(1)' } }], [T('cam')]); a.ok(r.some(q => q.cam && q.url === 'https://example.org/c.jpg') && !r.some(q => /javascript/.test(q.url || '')), JSON.stringify(r)); }

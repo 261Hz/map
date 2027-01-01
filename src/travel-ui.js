@@ -217,7 +217,7 @@
     try {
       if (SG.on) { sigKeep(true); await P.stop(); SG.on = false; saveJson(LS_SIG, false); delete ST.sources.radio; SG.used.clear(); for (const l of SG.heard) await l.remove?.(); SG.heard = []; }
       else {
-        const add = (n, k) => P.addListener(n, d => { SG.b[k](d.list || [], sigPos()); if (k === 'cells') READY.cells(d.list || [], sigPos()); sigPlace(); if (host().view === 'map') scheduleDraw(); });
+        const add = (n, k) => P.addListener(n, d => { SG.b[k](d.list || [], sigPos()); if (k === 'bt') COMING?.hear(d.list); if (k === 'cells') READY.cells(d.list || [], sigPos()); sigPlace(); if (host().view === 'map') scheduleDraw(); });
         SG.heard = [await add('wifi', 'wifi'), await add('ranges', 'ranges'), await add('cells', 'cells'), await add('bt', 'bt')]; SG.ok = await P.start(); SG.on = !!SG.ok.location; if (SG.on) saveJson(LS_SIG, true); if (!SG.on) { for (const l of SG.heard) await l.remove?.(); SG.heard = []; }
       }
     } catch (e) { SG.on = false; SG.ok = { bad: String(e.message || e) }; } finally { SG.busy = false; render(); }
@@ -668,19 +668,18 @@
   function hubHtml() {
     const row = (attr, name, sub) => `<button type="button" class="tv-row" ${attr}><span><b>${name}</b><small>${sub}</small></span>${ico('next')}</button>`;
     const group = (name, rows) => `<h3 class="lh">${name}</h3>${rows.join('')}`;
-    const kit = (name, l) => `<h3 class="lh">${name}</h3><div class="tv-tools">${l.map(([d, k, n]) => `<button type="button" data-tv-open="${d}">${ico(k)}<span>${n}</span></button>`).join('')}</div>`;
-    return `<div class="tv-more">
-      <div class="tv-tools">${[
-        ['data-tv-open="find"', 'find', t('Find a place', 'חיפוש מקום')], ['data-tv-open="objects"', 'aim', t('Find things', 'חיפוש דברים')], ['data-tv-open="atlas"', 'layers', t('More maps', 'עוד מפות')], ['data-tv-open="lists"', 'file', t('My lists', 'הרשימות שלי')], ['data-tv-open="shed"', 'eye', t('What can be seen', 'מה נראה מכאן')], ['data-tv-open="seek"', 'group', t('Search for someone', 'חיפוש אדם')], ['data-tv-plan="1"', 'route', t('Plan a route', 'תכנון דרך')], ['data-tv-open="card"', 'card', t('Route card', 'כרטיס ניווט')], ['data-tv-open="waypoints"', 'flag', t('My places', 'המקומות שלי')],
-        ['data-go="travel/track"', 'track', t('Track', 'מסלול')], ['data-tv-open="layers"', 'layers', t('Layers', 'שכבות')], ['data-tv-split="1"', 'split', t('Two maps', 'שתי מפות')], ['data-ps-open="sig"', 'wifi', t('Radio signals', 'אותות רדיו')], ['data-tv-open="ways"', 'ways', t('Compare ways', 'השוואת דרכים')], ['data-tv-open="tour"', 'flag', t('Pass and avoid', 'לעבור ולהימנע')], ['data-tv-open="three"', 'fork', t('Three routes', 'שלוש דרכים')], ['data-tv-open="help"', 'help', t('Help nearby', 'עזרה בסביבה')],
-        ['data-ps-open="pos"', 'aim', t('Position', 'מיקום')], ['data-ps-open="dir"', 'dial', t('Direction', 'כיוון')], ['data-ps-open="sat"', 'sat', t('Satellites', 'לוויינים')],
-        ['data-ps-open="sen"', 'gauge', t('Sensors', 'חיישנים')], ['data-tv-open="marks"', 'cross', t('Fix with no GPS', 'מיקום ללא GPS')], ['data-tv-open="area"', 'save', t('Save an area', 'שמירת אזור')],
-        ['data-tv-open="junction"', 'fork', t('By a junction', 'לפי צומת')], ['data-tv-open="back"', 'clock', t('Back by', 'חזרה עד')], ['data-tv-open="team"', 'group', t('Share with a group', 'שיתוף בקבוצה')],
-        ['data-tv-open="alerts"', 'bell', t('Alerts', 'התרעות')], ['data-tv-open="sight"', 'eye', t('Visibility', 'ראות')], ['data-tv-open="animals"', 'paw', t('Animals seen', 'בעלי חיים')], ['data-tv-open="count"', 'steps', t('Back by counting', 'חזרה לפי ספירה')], ['data-tv-open="files"', 'file', t('Files', 'קבצים')], ['data-tv-open="receiver"', 'plug', t('Outside receiver', 'מקלט חיצוני')],
-        ['data-go="travel/speed"', 'car', t('Passing cars', 'מכוניות עוברות')]
-      ].map(([attr, k, n]) => `<button type="button" ${attr}>${ico(k)}<span>${n}</span></button>`).join('')}</div>
-      ${kit(t('Before you go', 'לפני היציאה'), [['pack', 'save', t('Pack the route', 'אריזת הדרך')], ['ages', 'clock', t('How old is it', 'בן כמה זה')], ['fuel', 'car', t('Fuel and charging', 'דלק וטעינה')], ['print', 'file', t('Print the map', 'הדפסת המפה')]])}
-      ${kit(t('When you need it', 'בשעת הצורך'), [['outs', 'fork', t('Ways out', 'דרכי יציאה')], ['cover', 'wifi', t('Find a signal', 'חיפוש קליטה')], ['trailfix', 'track', t('On a trail, no GPS', 'על שביל, ללא GPS')], ['sun', 'sun', t('By the sun', 'לפי השמש')], ['check', 'sat', t('Check the GPS', 'בדיקת ה־GPS')], ['ridge', 'eye', t('By the hills', 'לפי הגבעות')], ['land', 'aim', t('Flat open ground', 'קרקע שטוחה ופתוחה')], ['gaps', 'fork', t('Between houses', 'בין בתים')], ['repeat', 'wifi', t('Radio repeaters', 'ממסרי רדיו')], ['airspace', 'layers', t('Airspace', 'מרחב אווירי')], ['tide', 'boat', t('Tides', 'גאות ושפל')]])}
+    const T = (d, k, n) => [`data-tv-open="${d}"`, k, n], box = (name, l) => `<section data-hub><h3 class="lh">${name}</h3><div class="tv-tools">${l.map(([a, k, n]) => `<button type="button" ${a}>${ico(k)}<span>${n}</span></button>`).join('')}</div></section>`;
+    // By what one wants to do, the most used first in each. Each tool stands in one group only.
+    return `<div class="tv-more"><label class="tv-hubq">${ico('find')}<input id="tv-hubq" type="search" autocomplete="off" enterkeyhint="search" placeholder="${t('Look for a tool', 'חיפוש כלי')}" aria-label="${t('Look for a tool', 'חיפוש כלי')}"></label>
+      <p id="tv-hubnone" role="status" hidden>${t('No tool has that name.', 'אין כלי בשם הזה.')}</p>
+      ${box(t('Find', 'חיפוש'), [T('find', 'find', t('Find a place', 'חיפוש מקום')), T('objects', 'aim', t('Find things', 'חיפוש דברים')), T('waypoints', 'flag', t('My places', 'המקומות שלי')), T('lists', 'file', t('My lists', 'הרשימות שלי')), T('fuel', 'car', t('Fuel and charging', 'דלק וטעינה')), T('inside', 'split', t('Inside a building', 'בתוך בניין')), T('animals', 'paw', t('Animals seen', 'בעלי חיים'))])}
+      ${box(t('Routes', 'דרכים'), [['data-tv-plan="1"', 'route', t('Plan a route', 'תכנון דרך')], T('ways', 'ways', t('Compare ways', 'השוואת דרכים')), T('tour', 'flag', t('Pass and avoid', 'לעבור ולהימנע')), T('three', 'fork', t('Three routes', 'שלוש דרכים')), T('card', 'card', t('Route card', 'כרטיס ניווט')), ['data-go="travel/track"', 'track', t('Track', 'מסלול')]])}
+      ${box(t('The map', 'המפה'), [T('layers', 'layers', t('Layers', 'שכבות')), T('atlas', 'layers', t('More maps', 'עוד מפות')), ['data-tv-split="1"', 'split', t('Two maps', 'שתי מפות')], T('shed', 'eye', t('What can be seen', 'מה נראה מכאן')), T('files', 'file', t('Files', 'קבצים')), T('print', 'file', t('Print the map', 'הדפסת המפה'))])}
+      ${box(t('Before you go', 'לפני היציאה'), [T('area', 'save', t('Save an area', 'שמירת אזור')), T('pack', 'save', t('Pack the route', 'אריזת הדרך')), T('back', 'clock', t('Back by', 'חזרה עד')), T('team', 'group', t('Share with a group', 'שיתוף בקבוצה')), T('ages', 'clock', t('How old is it', 'בן כמה זה')), T('receiver', 'plug', t('Outside receiver', 'מקלט חיצוני'))])}
+      ${box(t('When you need it', 'בשעת הצורך'), [T('help', 'help', t('Help nearby', 'עזרה בסביבה')), T('seek', 'group', t('Search for someone', 'חיפוש אדם')), T('outs', 'fork', t('Ways out', 'דרכי יציאה')), T('cover', 'wifi', t('Find a signal', 'חיפוש קליטה')), T('land', 'aim', t('Flat open ground', 'קרקע שטוחה ופתוחה')), T('repeat', 'wifi', t('Radio repeaters', 'ממסרי רדיו'))])}
+      ${box(t('Where am I, with no GPS', 'היכן אני, ללא GPS'), [T('marks', 'cross', t('By landmarks', 'לפי נקודות ציון')), T('trailfix', 'track', t('On a trail', 'על שביל')), T('junction', 'fork', t('By a junction', 'לפי צומת')), T('ridge', 'eye', t('By the hills', 'לפי הגבעות')), T('sun', 'sun', t('By the sun', 'לפי השמש')), T('count', 'steps', t('Back by counting', 'חזרה לפי ספירה')), T('gaps', 'fork', t('Between houses', 'בין בתים'))])}
+      ${box(t('Weather and around you', 'מזג אוויר וסביבה'), [T('coming', 'car', t('What is coming', 'מה מתקרב')), T('alerts', 'bell', t('Alerts', 'התרעות')), T('sight', 'eye', t('Visibility', 'ראות')), T('tide', 'boat', t('Tides', 'גאות ושפל')), T('airspace', 'layers', t('Airspace', 'מרחב אווירי')), ['data-go="travel/speed"', 'car', t('Passing cars', 'מכוניות עוברות')]])}
+      ${box(t('What the phone measures', 'מה שהטלפון מודד'), [['data-ps-open="pos"', 'aim', t('Position', 'מיקום')], ['data-ps-open="dir"', 'dial', t('Direction', 'כיוון')], ['data-ps-open="sat"', 'sat', t('Satellites', 'לוויינים')], ['data-ps-open="sen"', 'gauge', t('Sensors', 'חיישנים')], ['data-ps-open="sig"', 'wifi', t('Radio signals', 'אותות רדיו')], T('check', 'sat', t('Check the GPS', 'בדיקת ה־GPS'))])}
       ${group(t('Set up and check', 'הכנה ובדיקה'), [
         row('data-tv-numbers="1"', t('Compass numbers, explained', 'מספרי המצפן, מוסברים'), t('Every reading and its source, and the WMM2025 calculator', 'כל קריאה ומקורה, ומחשבון WMM2025')),
         row('data-go="backup"', t('Copy of your data', 'עותק של הנתונים'), t('To keep, or to move to another phone', 'לשמירה, או למעבר לטלפון אחר')),
@@ -944,7 +943,7 @@
   async function flowOn(lines) {
     const now = Date.now(), out = { l: [], miss: 0 }; if (!TF.key && lines.some(l => l.some(inMn))) { if (!MN.l || now - MN.at > 90000) { MN.at = now; MN.l = await host().stateSpeeds('MN'); } out.l = MN.l.filter(q => now - q.t < 600000).map(q => ({ pts: q.pts, v: q.v, level: null, shut: false, both: false, big: null })); return out; } if (!TF.key) { if (!CITY.l || CITY.reg !== 'ny' || now - CITY.at > 120000) { CITY.at = now; if (CITY.reg !== 'ny') { CITY.l = null; CITY.reg = 'ny'; } try { CITY.l = await host().citySpeeds(); CITY.err = 0; learned(); } catch (e) { CITY.err = Date.now(); if (!cityNow().length) throw e; } } out.l = cityNow().map(q => ({ pts: q.pts, v: q.v, level: null, shut: false, both: false, big: null })); return out; }
     for (const [k, q] of FL) if (now - q.at > FLOW_MS) FL.delete(k); const { z, l } = PMTravel.flowSquares(lines);
-    const read = async (kind, x, y) => { const q = await fetch(PMTravel.flowTile(kind, z, x, y, TF.key), { signal: typeof AbortSignal !== 'undefined' && AbortSignal.timeout ? AbortSignal.timeout(20000) : undefined }); if (q.status === 401 || q.status === 403) { TF.bad = 'key'; throw new Error('key'); } if (q.status === 429) { TF.bad = 'full'; throw new Error('full'); } if (q.status === 204 || q.status === 404) return null; if (!q.ok) throw new Error(`HTTP ${q.status}`); TF.bad = ''; return PMTiles.layer(new Uint8Array(await q.arrayBuffer()), 'Traffic flow'); };
+    const read = async (kind, x, y) => { const q = await host().request(PMTravel.flowTile(kind, z, x, y, TF.key), { timeoutMs: 20000 }); if (q.status === 401 || q.status === 403) { TF.bad = 'key'; throw new Error('key'); } if (q.status === 429) { TF.bad = 'full'; throw new Error('full'); } if (q.status === 204 || q.status === 404) return null; if (!q.ok) throw new Error(`HTTP ${q.status}`); TF.bad = ''; return PMTiles.layer(new Uint8Array(await q.arrayBuffer()), 'Traffic flow'); };
     const got = await Promise.all(l.map(async ([x, y]) => { const k = `${z}/${x}/${y}`; let q = FL.get(k); if (!q) { q = { at: Date.now(), p: Promise.all([read('absolute', x, y), read('relative', x, y).catch(() => null)]).then(([a, b]) => PMTravel.flowLines(a, b, z, x, y)) }; FL.set(k, q); } try { return await q.p; } catch (e) { FL.delete(k); out.miss++; out.err = e; return []; } }));
     if (out.miss === l.length) throw out.err; out.l = got.flat(); return out;
   }
@@ -1130,14 +1129,14 @@
   // The strip under the map while a route is drawn: its length, its time, and what to watch for
   function planDock() {
     const r = PL.r, n = PL.pts.length, bad = (PL.met || []).filter(q => q.kind === 'cliff' || q.over !== 'bridge').length + (PL.zones || []).length + inForce(PL.warn?.l).length + (PL.warn?.f || []).length + (PL.land?.parts || []).filter(p => p.u && (p.u.k !== 'open' || p.u.priv)).length;
-    const say = byCar() && !PL.busy && n > 1 && !PL.r ? `<b class="tv-late">${PL.oErr === 'far' ? t('Too far to work out on the phone. Google Maps, in Details, can do it.', 'רחוק מכדי לחשב בטלפון. Google Maps, בפרטים, יכול.') : PL.oErr ? t('The road map did not answer. Move a point to try again.', 'מפת הדרכים לא ענתה. הזז נקודה כדי לנסות שוב.') : t('No way by car was found between these points.', 'לא נמצאה דרך לרכב בין הנקודות.')}</b>` : !n ? t('Tap the map where the way begins', 'הקש על המפה במקום שבו הדרך מתחילה')
+    const say = byCar() && !PL.busy && n > 1 && !PL.r ? `<b class="tv-late">${PL.oErr === 'far' ? t('Too far to work out on the phone. Compare ways can ask OSRM.', 'רחוק מכדי לחשב בטלפון. השוואת דרכים יכולה לשאול את OSRM.') : PL.oErr ? t('The road map did not answer. Move a point to try again.', 'מפת הדרכים לא ענתה. הזז נקודה כדי לנסות שוב.') : t('No way by car was found between these points.', 'לא נמצאה דרך לרכב בין הנקודות.')}</b>` : !n ? t('Tap the map where the way begins', 'הקש על המפה במקום שבו הדרך מתחילה')
       : n < 2 ? t('Tap the next point. Drag a point to move it', 'הקש על הנקודה הבאה. גרור נקודה כדי להזיז אותה')
         : PL.busy && !r ? byCar() ? t('Reading the roads…', 'קורא את הדרכים…') : t('Reading the trails and the ground…', 'קורא את השבילים ואת פני השטח…')
           : [planArrive(), bad ? `<b class="tv-late">${bad === 1 ? t('1 warning', 'אזהרה אחת') : t(`${bad} warnings`, `${bad} אזהרות`)}</b>` : '', !PL.busy && planUnknown() ? `<b class="tv-late">${planUnknown()}</b>` : '', TOUR.warn() ? `<b class="tv-late">${TOUR.warn()}</b>` : ''].filter(Boolean).join(' · ');
     const cell = (k, v) => `<span><span class="k">${k}</span><span class="v" dir="ltr">${v}</span></span>`;
     return `${modeSeg()}${PL.alts ? `<div class="tv-seg tv-modes" role="group" aria-label="${t('Other ways', 'דרכים אחרות')}">${PL.alts.map((a, i) => `<button type="button" data-tv-alt="${i}" aria-pressed="${sameWay(a)}"><bdi>${fmtMin(a.sec)}</bdi>${a.toll?.length ? ` · ${t('toll', 'אגרה')}` : ''}</button>`).join('')}</div>` : ''}<button type="button" class="tv-stats" id="tv-plan-more" aria-label="${t('Open the details of the route', 'פתח את פרטי הדרך')}">${cell(t('Distance', 'מרחק'), n > 1 ? fmtDist(r?.m ?? PMTravel.trackLength(planLine())) : '—')}${byCar() ? '' : cell(t('Climb', 'עלייה'), r && r.gap < r.m ? fmtAlt(r.up) : '—')}${cell(byCar() ? t('Drive', 'נסיעה') : byBike() ? t('Ride', 'רכיבה') : t('Walk', 'הליכה'), r ? fmtMin(r.sec) : '—')}</button>
       <p class="tv-planline" role="status">${say}</p>
-      ${n > 1 ? `<button type="button" class="tv-wide" data-tv-open="ways">${t('Compare ways', 'השוואת דרכים')}</button><div class="tv-acts"><button type="button" data-tv-open="tour">${t('Pass and avoid', 'לעבור ולהימנע')}</button><button type="button" data-tv-open="three">${t('Three routes', 'שלוש דרכים')}</button></div>` : ''}<div class="tv-acts four"><button type="button" id="tv-plan-undo" ${n ? '' : 'disabled'}>${t('Undo', 'בטל')}</button><button type="button" id="tv-plan-det" ${n > 1 ? '' : 'disabled'}>${t('Details', 'פרטים')}</button><button type="button" id="tv-plan-wipe" ${n ? '' : 'disabled'}>${t('Clear', 'מחק')}</button><button type="button" class="pri" id="tv-plan-go" ${n > 1 ? '' : 'disabled'}>${t('Start', 'התחל')}</button></div>`;
+      ${n > 1 && PL.oErr === 'far' && byCar() && !PL.r ? `<a class="tv-out" href="${esc(gmaps())}" target="_blank" rel="noopener">${t('Open in Google Maps', 'פתח ב־Google Maps')}</a>` : ''}${n > 1 ? `<div class="tv-acts tv-quiet"><button type="button" class="tv-wide" data-tv-open="ways">${t('Compare ways', 'השוואת דרכים')}</button><button type="button" data-tv-open="tour">${t('Pass and avoid', 'לעבור ולהימנע')}</button><button type="button" data-tv-open="three">${t('Three routes', 'שלוש דרכים')}</button></div>` : ''}<div class="tv-acts four"><button type="button" id="tv-plan-undo" ${n ? '' : 'disabled'}>${t('Undo', 'בטל')}</button><button type="button" id="tv-plan-det" ${n > 1 ? '' : 'disabled'}>${t('Details', 'פרטים')}</button><button type="button" id="tv-plan-wipe" ${n ? '' : 'disabled'}>${t('Clear', 'מחק')}</button><button type="button" class="pri" id="tv-plan-go" ${n > 1 ? '' : 'disabled'}>${t('Start', 'התחל')}</button></div>`;
   }
   // The route from the side: its ups and downs
   function planProfile(r) {
@@ -1514,7 +1513,7 @@
   // The answer in words
   function seeHtml(p) {
     if (SEE.key !== `${p.lat.toFixed(5)},${p.lon.toFixed(5)}`) return ''; const r = SEE.r;
-    return `<p class="tv-planline">${SEE.busy ? t('Reading the ground…', 'קורא את פני השטח…') : SEE.far ? t('Over 25 miles: too far to tell.', 'מעל 40 ק״מ: רחוק מכדי לקבוע.') : !r ? `<b class="tv-late">${t('The heights did not come.', 'הגבהים לא הגיעו.')}</b>` : `${r.seen ? `<b>${t('The ground does not hide it', 'הקרקע אינה מסתירה אותה')}</b>, ${t('the line of sight passes', 'קו הראייה עובר')} <bdi>${fmtAlt(r.clear)}</bdi> ${t('over the ground at', 'מעל הקרקע, אחרי')} <bdi>${fmtDist(r.at?.m)}</bdi>` : `<b class="tv-late">${t('The ground hides it', 'הקרקע מסתירה אותה')}</b> ${t('at', 'אחרי')} <bdi>${fmtDist(r.at.m)}</bdi>. ${t('Something there would have to stand', 'כדי להיראות, על דבר שם להתנשא')} <bdi>${fmtAlt(r.need)}</bdi> ${t('high to be seen', 'מעל הקרקע')}`}.${r.gap > 0 ? ` <b class="tv-late">${t('Some heights are missing.', 'חלק מהגבהים חסרים.')}</b>` : ''} ${t('Bare ground only: trees and buildings are not counted, and the heights are not exact. Eyes', 'קרקע חשופה בלבד: עצים ובניינים אינם נמנים, והגבהים אינם מדויקים. עיניים')} <bdi>${useUS() ? `5.6 ${t('ft', 'רגל')}` : `1.7 ${t('m', 'מ׳')}`}</bdi> ${t('up.', 'מעל הקרקע.')}`}</p>`;
+    return `<p class="tv-planline">${SEE.busy ? t('Reading the ground…', 'קורא את פני השטח…') : SEE.far ? t('Over 25 miles: too far to tell.', 'מעל 40 ק״מ: רחוק מכדי לקבוע.') : !r ? `<b class="tv-late">${t('The heights did not come.', 'הגבהים לא הגיעו.')}</b>` : `${r.close ? `<b class="tv-late">${t('Too close to tell: the heights may be 10 m off.', 'קרוב מכדי לקבוע: הגבהים עשויים לסטות ב־10 מ׳.')}</b> ` : ''}${r.seen ? `<b>${t('The ground does not hide it', 'הקרקע אינה מסתירה אותה')}</b>, ${t('the line of sight passes', 'קו הראייה עובר')} <bdi>${fmtAlt(r.clear)}</bdi> ${t('over the ground at', 'מעל הקרקע, אחרי')} <bdi>${fmtDist(r.at?.m)}</bdi>` : `<b class="tv-late">${t('The ground hides it', 'הקרקע מסתירה אותה')}</b> ${t('at', 'אחרי')} <bdi>${fmtDist(r.at.m)}</bdi>. ${t('Something there would have to stand', 'כדי להיראות, על דבר שם להתנשא')} <bdi>${fmtAlt(r.need)}</bdi> ${t('high to be seen', 'מעל הקרקע')}`}.${r.gap > 0 ? ` <b class="tv-late">${t('Some heights are missing.', 'חלק מהגבהים חסרים.')}</b>` : ''} ${t('Bare ground only: trees and buildings are not counted, and the heights are not exact. Eyes', 'קרקע חשופה בלבד: עצים ובניינים אינם נמנים, והגבהים אינם מדויקים. עיניים')} <bdi>${useUS() ? `5.6 ${t('ft', 'רגל')}` : `1.7 ${t('m', 'מ׳')}`}</bdi> ${t('up.', 'מעל הקרקע.')}`}</p>`;
   }
   // Draws the line of sight, and what stands in it
   function drawSee(g, toPx) { const r = SEE.r; if (!r || !ST.pick || ST.pick.me || SEE.key !== `${ST.pick.lat.toFixed(5)},${ST.pick.lon.toFixed(5)}`) return; const A = toPx(SEE.a.lat, SEE.a.lon), B = toPx(SEE.p.lat, SEE.p.lon), C = r.seen ? B : toPx(r.at.lat, r.at.lon); g.save(); g.lineCap = 'round'; for (const [p, q, c, da] of [[A, C, '#17743a', []], [C, B, '#b3261e', [5, 7]]]) { if (p === q) continue; for (const [k, lw, d] of [['#ffffff', 6, []], [c, 3, da]]) { g.strokeStyle = k; g.lineWidth = lw; g.setLineDash(d); g.beginPath(); g.moveTo(...p); g.lineTo(...q); g.stroke(); } } g.restore(); }
@@ -1703,7 +1702,7 @@
   // The colors of the traffic, and what they mean
   const trafCol = [['#2bc82b', () => t('near its clear speed', 'קרוב למהירות הפנויה')], ['#ffff37', () => t('slower', 'איטי')], ['#ff2323', () => t('very slow', 'איטי מאוד')], ['#777777', () => t('closed', 'סגור')]];
   // Asks TomTom about one point, and learns whether the key is good
-  async function trafAsk(p) { const r = await fetch(PMTravel.trafPoint(p, TF.key)); if (r.status === 401 || r.status === 403) { TF.bad = 'key'; throw new Error('key'); } if (r.status === 429) { TF.bad = 'full'; throw new Error('full'); } TF.bad = ''; if (r.status === 400 || r.status === 404) return null; if (!r.ok) throw new Error(`HTTP ${r.status}`); return PMTravel.trafRead(await r.json(), p); }
+  async function trafAsk(p) { const r = await host().request(PMTravel.trafPoint(p, TF.key), { timeoutMs: 20000 }); if (r.status === 401 || r.status === 403) { TF.bad = 'key'; throw new Error('key'); } if (r.status === 429) { TF.bad = 'full'; throw new Error('full'); } TF.bad = ''; if (r.status === 400 || r.status === 404) return null; if (!r.ok) throw new Error(`HTTP ${r.status}`); return PMTravel.trafRead(await r.json(), p); }
   // Tries a key before it is kept. When TomTom cannot be reached it is kept untried, and that is said.
   async function trafSave(v, p) { v = v.trim(); if (!v || TF.busy) return; TF.busy = true; TF.say = t('Trying the key…', 'בודק את המפתח…'); const was = TF.key; TF.key = v; render(); try { await trafAsk(p); try { localStorage.setItem(LS_TT, v); } catch (e) {} TF.say = ''; } catch (e) { const no = e.message === 'key'; if (no) { TF.key = was; TF.bad = ''; } else try { localStorage.setItem(LS_TT, v); } catch (x) {} TF.say = no ? t('TomTom did not accept this key.', 'TomTom לא קיבלו מפתח זה.') : t('Kept, but it could not be tried just now.', 'נשמר, אך לא ניתן היה לבדוק אותו כעת.'); } TF.busy = false; scheduleDraw(); render(); }
   // The traffic in the sheet of layers: the key, and what the colors mean
@@ -1842,12 +1841,25 @@
     const s = SC.now, l = []; for (let z = 5; z < 75; z += 2.5) l.push(`<i style="background:rgb(${PMScope.color(z).slice(0, 3)})"></i>`);
     return `${comesSay()}<p class="small dim">${s ? `${esc(SC.src)}, <bdi>${esc(fmtTime(s.t))}</bdi>. ${s.rays ? t('Each block is what the radar measured there: half a degree wide and 250 m long.', 'כל ריבוע הוא מה שהמכ״ם מדד שם: חצי מעלה רוחב ו־250 מ׳ אורך.') : t('Blocks of about one kilometer.', 'ריבועים של כקילומטר.')}` : WXM.rad ? `${t('Radar', 'מכ״ם')}: ${esc(WXM.rad.src)}` : ''}</p><div class="rs-scale" aria-hidden="true">${l.join('')}</div><div class="rs-nums"><span>5</span><span>20</span><span>35</span><span>50</span><span>65 dBZ</span></div><p class="small dim">${t('Hold a finger on a storm and press “Where does it go” to see its path with the hours. Storms turn, grow and die, so nothing is told beyond an hour.', 'החזק אצבע על סופה ולחץ ״לאן היא הולכת״ כדי לראות את נתיבה עם השעות. סופות פונות, גדלות ונעלמות, ולכן דבר אינו נאמר מעבר לשעה.')}</p>`;
   }
-  // The path of the storm under a finger: by the two sweeps, or by the cell that the radar follows nearest to it
-  function pathFrom(p) {
-    let v = SC.now && SC.old ? PMScope.motion(SC.old, SC.now, p, 40) : null, by = 'sweep'; if (!v) { const c = STP.l.map(q => ({ q, d: PMScope.dist(q, p) })).sort((a, b) => a.d - b.d)[0]; if (c && c.d < 40) { v = c.q; by = 'cell'; } }
-    if (!v) { ST.lastMsg = t('No rain here whose way can be told.', 'אין כאן גשם שניתן לומר לאן הוא הולך.'); ST.pick = null; render(); return; } const q = { lat: p.lat, lon: p.lon, e: v.e, n: v.n, t: SC.now?.t || Date.now(), by }, here = baseSpot(), n = PMStorm.near(q, here); SC.hand = { ...q, near: n }; ST.pick = null; ST.ov.rain = true; saveJson(LS_OV, ST.ov);
-    if (host().say) host().say(PMStorm.speed(q) < 3 ? t('It hardly moves.', 'היא כמעט אינה זזה.') : !n || n.min > 90 ? t('It does not come toward you.', 'היא אינה באה לעברך.') : n.km < 3 ? t(`It passes over you about ${fmtTime(n.t)}.`, `היא עוברת מעליך בערך ב־${fmtTime(n.t)}.`) : t(`Nearest to you about ${fmtTime(n.t)}: ${fmtDist(n.km * 1000)} away.`, `הכי קרוב אליך בערך ב־${fmtTime(n.t)}: במרחק ${fmtDist(n.km * 1000)}.`)); render();
+  // The storm under a finger. Its own radar is asked for when the sweep on the phone does not reach there: zoomed far out the map shows the picture of the whole country, and no sweep is loaded.
+  const HIT = { k: '', busy: false, say: '', bad: false };
+  const hitKey = p => `${p.lat.toFixed(4)},${p.lon.toFixed(4)}`;
+  async function pathFrom(p) {
+    const k = hitKey(p), end = (say, bad) => { if (HIT.k !== k) return; Object.assign(HIT, { busy: false, say, bad: !!bad }); if (host().view === 'map') render(); };
+    Object.assign(HIT, { k, busy: true, say: '', bad: false }); render();
+    // what a fingertip covers: 24 points of the screen, in km; at least 15 km, since a storm is not a point, and no more than 60
+    const tip = Math.min(60, Math.max(15, 24 * 156.543 * Math.cos(p.lat * Math.PI / 180) / 2 ** ST.zoom)), fresh = SC.now && Date.now() - SC.now.t < 15e5 && PMScope.at(SC.now, p.lat, p.lon) !== undefined;
+    let now = fresh ? SC.now : null, old = fresh ? SC.old : null, lost = false; if (!now && host().scope) try { const r = await host().scope({ lat: p.lat, lon: p.lon }); now = r.now; old = r.old; } catch (e) { lost = true; }
+    const at = now && PMScope.wet(now, p, tip); let v = at && old ? PMScope.motion(old, now, at, 40) || PMScope.motion(old, now, at, 80) : null, from = at, t0 = now?.t, by = 'sweep';
+    if (!v && host().stormCells) { const l = await host().stormCells().catch(() => []), c = l.map(q => ({ q, d: PMScope.dist(q, p) })).sort((a, b) => a.d - b.d)[0]; if (c && c.d <= Math.max(40, tip)) { v = c.q; from = at || c.q; t0 = c.q.t; by = 'cell'; } }
+    if (HIT.k !== k) return; // another point was pressed meanwhile
+    if (!v) return end(!host().scope ? t('Weather is switched off in Settings.', 'מזג האוויר כבוי בהגדרות.') : lost ? t('The radar did not answer. Try again in a minute.', 'המכ״ם לא ענה. נסה שוב בעוד דקה.') : at ? t('There is rain here, but two sweeps of the radar are not alike enough to tell its way.', 'יורד כאן גשם, אך שתי סריקות של המכ״ם אינן דומות דיין כדי לומר לאן הוא הולך.') : t(`The radar sees no rain within ${fmtDist(tip * 1000)} of this point.`, `המכ״ם אינו רואה גשם עד ${fmtDist(tip * 1000)} מהנקודה.`), true);
+    const q = { lat: from.lat, lon: from.lon, e: v.e, n: v.n, t: t0, by }, n = PMStorm.near(q, baseSpot()), still = PMStorm.speed(q) < 3; SC.hand = { ...q, near: n }; ST.ov.rain = true; saveJson(LS_OV, ST.ov);
+    const go = still ? t('It hardly moves.', 'היא כמעט אינה זזה.') : `${t('It goes', 'הוא הולך')} ${cardinal(PMStorm.brg(q))}, <bdi>${fmtSpeed(PMStorm.speed(q) / 3.6)}</bdi>.`;
+    const me = still ? '' : !n || n.min > 90 ? t('It does not come toward you.', 'היא אינה באה לעברך.') : n.km < 3 ? t(`It passes over you about ${fmtTime(n.t)}.`, `היא עוברת מעליך בערך ב־${fmtTime(n.t)}.`) : t(`Nearest to you about ${fmtTime(n.t)}: ${fmtDist(n.km * 1000)} away.`, `הכי קרוב אליך בערך ב־${fmtTime(n.t)}: במרחק ${fmtDist(n.km * 1000)}.`);
+    end(`${go} ${me}`); if (!still) { ST.follow = false; showLine([q, ...PMStorm.ticks(q)]); ST.byHand = true; render(); } // near enough to read the hours on the line
   }
+  const hitHtml = p => (HIT.k !== hitKey(p) ? '' : `<p class="tv-planline" role="status" id="tv-hit">${HIT.busy ? t('Asking the radar…', 'שואל את המכ״ם…') : HIT.bad ? `<b class="tv-late">${HIT.say}</b>` : `<b>${HIT.say}</b>`}</p>`);
 
   // ---------- clouds from space ----------
   const CL = { u: null, max: 6, t: null, src: '', k: '', at: 0, busy: false, err: '' };
@@ -1970,13 +1982,21 @@
     const p = ST.pick.me ? { ...spot, me: true } : ST.pick;
     const u = typeof PMMgrs !== 'undefined' ? PMMgrs.toUtm(p.lat, p.lon) : null;
     const m = p.me ? 0 : PMTravel.meters(spot, p), b = p.me ? null : PMTravel.bearingTo(spot, p), hdg = activeHeading(spot);
-    return `<div class="tv-sheet-head"><h3>${p.me ? t('Your position', 'המיקום שלך') : p.name ? `<bdi>${esc(p.name)}</bdi>` : t('This point', 'הנקודה')}</h3><button type="button" class="tv-ib" id="tv-pick-x" aria-label="${t('Close', 'סגור')}">${ico('x')}</button></div>
-      <div class="tv-pick" dir="ltr"><b>${esc(u ? PMMgrs.formatMgrs(u, p.me && p.acc || 8) : '—')}</b><span>${p.lat.toFixed(5)}, ${p.lon.toFixed(5)}</span><span>${esc(PMTravel.formatDMS(p.lat, true))} ${esc(PMTravel.formatDMS(p.lon, false))}</span></div>
-      <p class="tv-pickway">${p.me ? (p.saved ? sourceSay(p) : Number.isFinite(p.acc) ? t(`GPS good to ±${Math.round(p.acc)} m`, `דיוק GPS: ±${Math.round(p.acc)} מ׳`) : '') : `<bdi>${fmtDist(m)}</bdi> · <bdi>${Math.round(b)}° ${cardinal(b)}</bdi> · <bdi>${Math.round(b * 6400 / 360) % 6400} ${t('mils', 'אלפיות')}</bdi>${hdg != null ? ` · ${turnWords(turnTo(b, hdg))}` : ''}`}</p>
-      ${pickTraf(p)}${pickOpen(p)}${pickLand(p)}
-      ${p.me ? '' : seeHtml(p)}
-      ${(() => { const q = windAt(p); if (!q) return ''; return `<p class="tv-planline">${windWords(q)} (${t('forecast', 'תחזית')})</p>`; })()}
-      <div class="tv-acts">${p.me ? '' : `<button type="button" class="pri" id="tv-pick-go">${t('Go to it', 'נווט')}</button>`}<button type="button" id="tv-pick-save">${t('Mark', 'סמן')}</button><button type="button" ${p.me ? 'class="pri" ' : ''}id="tv-pick-share">${t('Share', 'שתף')}</button></div>${p.me ? '' : `${ST.ov.rain ? `<div class="tv-acts"><button type="button" id="tv-pick-storm">${t('Where does this storm go?', 'לאן הסופה הזאת הולכת?')}</button></div>` : ''}<div class="tv-acts"><button type="button" id="tv-pick-car">${t('Way by car', 'דרך ברכב')}</button><button type="button" id="tv-pick-walk">${t('Way on foot', 'דרך ברגל')}</button><button type="button" id="tv-pick-over">${t('Over open ground', 'בשטח פתוח')}</button></div>${PL.pts.length > 1 ? `<div class="tv-acts"><button type="button" data-tr-here="1">${t('Pass here', 'לעבור כאן')}</button><button type="button" data-tr-notroad="1">${t('Avoid this street', 'להימנע מהרחוב')}</button></div>` : ''}${spot.saved ? `<div class="tv-acts"><button type="button" id="tv-pick-stand">${t('I am at this point', 'אני בנקודה הזאת')}</button></div>` : ''}<button type="button" class="tv-sw" id="tv-pick-all" aria-expanded="${!!ST.pickAll}"><span>${t('More for this point', 'עוד לנקודה זו')}</span>${ico(ST.pickAll ? 'up' : 'down')}</button>${ST.pickAll ? `<div class="tv-acts"><button type="button" data-rd-point="1">${t('Ways out, signal, river, tides', 'יציאה, קליטה, נהר, גאות')}</button></div><div class="tv-acts"><button type="button" id="tv-pick-see">${t('Hidden from me?', 'מוסתרת ממני?')}</button><button type="button" id="tv-pick-brg">${t('I see it', 'אני רואה אותה')}</button><button type="button" id="tv-pick-card">${t('Add to card', 'הוספה לכרטיס')}</button></div><div class="tv-acts"><button type="button" id="tv-pick-shed">${t('What is seen from here', 'מה נראה מכאן')}</button><button type="button" id="tv-pick-hide">${t('Stay out of its sight', 'להסתתר ממנה')}</button></div><div class="tv-acts"><button type="button" id="tv-pick-leave">${t('Leave the car near it', 'להשאיר רכב בקרבתה')}</button><button type="button" id="tv-pick-shut">${t('Blocked here', 'חסום כאן')}</button></div><div class="tv-acts"><button type="button" id="tv-pick-seek">${t('Search for someone from here', 'חיפוש אדם מכאן')}</button>${ME.l ? '' : measureHtml(p)}</div>` : ''}${ME.l ? measureHtml(p) : ''}`}${host().usePlace && host().loc && !p.saved && PMTravel.meters(host().loc, p) > 300 ? `<div class="tv-acts"><button type="button" id="tv-pick-use">${t('Open the map here from now on', 'פתח כאן את המפה מעתה')}</button></div>` : ''}`;
+    const act = (...l) => { const b = l.filter(Boolean); return b.length ? `<div class="tv-acts">${b.join('')}</div>` : ''; }, but = (id, name) => `<button type="button" ${id}>${name}</button>`, part = (name, body) => (body ? `<h4>${name}</h4>${body}` : '');
+    const wind = windAt(p), where = p.me ? (p.saved ? sourceSay(p) : Number.isFinite(p.acc) ? t(`GPS good to ±${Math.round(p.acc)} m`, `דיוק GPS: ±${Math.round(p.acc)} מ׳`) : '') : `<bdi>${fmtDist(m)}</bdi>, <bdi>${Math.round(b)}° ${cardinal(b)}</bdi>${hdg != null ? `. ${turnWords(turnTo(b, hdg))}` : ''}`;
+    // Above: what the point is and the three things most done with it. That much stays when the sheet is pulled down. Below, to scroll: all the rest, by what it is for.
+    return `<div class="tv-sheet-head"><div><h3>${p.me ? t('Your position', 'המיקום שלך') : p.name ? `<bdi>${esc(p.name)}</bdi>` : t('This point', 'הנקודה')}</h3><p class="tv-pickway">${where}</p></div><button type="button" class="tv-ib" id="tv-pick-x" aria-label="${t('Close', 'סגור')}">${ico('x')}</button></div>
+      <div class="tv-acts">${p.me ? '' : `<button type="button" class="pri" id="tv-pick-go">${t('Go to it', 'נווט')}</button>`}<button type="button" id="tv-pick-save">${t('Mark', 'סמן')}</button><button type="button" ${p.me ? 'class="pri" ' : ''}id="tv-pick-share">${t('Share', 'שתף')}</button></div>
+      <div class="tv-map-drawer" id="tv-map-drawer">
+      <div class="tv-pick" dir="ltr"><b>${esc(u ? PMMgrs.formatMgrs(u, p.me && p.acc || 8) : '—')}</b><span>${p.lat.toFixed(5)}, ${p.lon.toFixed(5)}</span><span>${esc(PMTravel.formatDMS(p.lat, true))} ${esc(PMTravel.formatDMS(p.lon, false))}</span>${p.me ? '' : `<span>${Math.round(b * 6400 / 360) % 6400} ${t('mils', 'אלפיות')}</span>`}</div>
+      ${pickTraf(p)}${pickOpen(p)}${pickLand(p)}${p.me ? '' : seeHtml(p)}${wind ? `<p class="tv-planline">${windWords(wind)} (${t('forecast', 'תחזית')})</p>` : ''}
+      ${p.me ? '' : `${hitHtml(p)}${ST.ov.rain ? act(but('id="tv-pick-storm"', t('Where does this storm go?', 'לאן הסופה הזאת הולכת?'))) : ''}
+      ${part(t('Ways to it', 'דרכים אליה'), act(but('id="tv-pick-car"', t('By car', 'ברכב')), but('id="tv-pick-walk"', t('On foot', 'ברגל')), but('id="tv-pick-over"', t('Over open ground', 'בשטח פתוח'))))}
+      ${part(t('On your route', 'בדרך שלך'), PL.pts.length > 1 ? act(but('data-tr-here="1"', t('Pass here', 'לעבור כאן')), but('data-tr-notroad="1"', t('Avoid this street', 'להימנע מהרחוב'))) : '')}
+      ${spot.saved ? act(but('id="tv-pick-stand"', t('I am at this point', 'אני בנקודה הזאת'))) : ''}<button type="button" class="tv-sw" id="tv-pick-all" aria-expanded="${!!ST.pickAll}"><span>${t('More for this point', 'עוד לנקודה זו')}</span>${ico(ST.pickAll ? 'up' : 'down')}</button>
+      ${ST.pickAll ? `${part(t('What is seen', 'מה נראה'), act(but('id="tv-pick-see"', t('Hidden from me?', 'מוסתרת ממני?')), but('id="tv-pick-brg"', t('I see it', 'אני רואה אותה')), but('id="tv-pick-shed"', t('What is seen from here', 'מה נראה מכאן'))) + act(but('id="tv-pick-hide"', t('Stay out of its sight', 'להסתתר ממנה'))))}
+      ${part(t('Plan with it', 'תכנון לפיה'), act(but('id="tv-pick-card"', t('Add to card', 'הוספה לכרטיס')), but('id="tv-pick-leave"', t('Leave the car near it', 'להשאיר רכב בקרבתה')), but('id="tv-pick-shut"', t('Blocked here', 'חסום כאן'))))}
+      ${part(t('When you need it', 'בשעת הצורך'), act(but('data-rd-point="1"', t('Ways out, signal, river, tides', 'יציאה, קליטה, נהר, גאות')), but('id="tv-pick-seek"', t('Search for someone from here', 'חיפוש אדם מכאן'))))}${ME.l ? '' : act(measureHtml(p))}` : ''}${ME.l ? measureHtml(p) : ''}`}${host().usePlace && host().loc && !p.saved && PMTravel.meters(host().loc, p) > 300 ? act(but('id="tv-pick-use"', t('Open the map here from now on', 'פתח כאן את המפה מעתה'))) : ''}</div>`;
   }
 
   let mapDomAt = 0;
@@ -1996,6 +2016,7 @@
     if (nav && st?.children) mapStats(spot, nav).forEach(([k, v], i) => { const c = st.children[i]; if (c?.querySelector) { put(c.querySelector('.k'), k); put(c.querySelector('.v'), v); } });
     const ch = document.getElementById('tv-map-chips');
     if (ch) { const html = mapChips(spot, guide, nav); if (ch._h !== html) { ch._h = html; ch.innerHTML = html; bindChips(ch); } }
+    { const e = document.getElementById('tv-coming'), v = e && COMING ? COMING.card() : ''; if (e && e._h !== v) { e._h = v; e.innerHTML = v; } }
     if (ST.mapDrawer === 'marks') { put(document.getElementById('tv-mark-h'), ST.ori.on && Number.isFinite(ST.ori.heading) ? `${Math.round(ST.ori.heading) % 360}°` : '—'); if (ST.ori.on && Number.isFinite(ST.ori.heading)) document.querySelectorAll?.('[data-tv-mark-take]').forEach(b => { b.disabled = false; }); }
     if (nav) {
       const d = navTurn(nav, hdg);
@@ -2227,6 +2248,8 @@
     else if (FIND.SHEETS[ST.mapDrawer]) { const q = FIND.SHEETS[ST.mapDrawer]; dock = sheet(q[0](), q[1]()); }
     else if (WATCH.SHEETS[ST.mapDrawer]) { const q = WATCH.SHEETS[ST.mapDrawer]; dock = sheet(q[0](), q[1]()); }
     else if (DEEP.SHEETS[ST.mapDrawer]) { const q = DEEP.SHEETS[ST.mapDrawer]; dock = sheet(q[0](), q[1]()); }
+    else if (INSIDE?.SHEETS[ST.mapDrawer]) { const q = INSIDE.SHEETS[ST.mapDrawer]; dock = sheet(q[0](), q[1]()); }
+    else if (COMING?.SHEETS[ST.mapDrawer]) { const q = COMING.SHEETS[ST.mapDrawer]; dock = sheet(q[0](), q[1]()); }
     else if (READY.SHEETS[ST.mapDrawer]) { const q = READY.SHEETS[ST.mapDrawer]; dock = sheet(q[0](), q[1]()); }
     else if (TOOLS.SHEETS[ST.mapDrawer]) { const q = TOOLS.SHEETS[ST.mapDrawer]; dock = sheet(q[0](), q[1]()); }
     else if (PL.on) dock = planDock();
@@ -2254,6 +2277,8 @@
           <button type="button" id="tv-map-more">${t('More', 'עוד')}</button>
         </div>`}`;
     }
+    // A sheet has a handle and three heights: low (its head and main buttons), half, and high. The map keeps more than half of the screen until the user wants it otherwise.
+    const drawn = dock.startsWith('<div class="tv-sheet-head"'), planning = PL.on && !drawn; if (drawn) dock = `<button type="button" class="tv-grab" id="tv-grab" aria-label="${ST.sheetAt === 'high' ? t('Make this smaller', 'הקטן') : t('Make this larger', 'הגדל')}"><i></i></button>${dock}`;
     if (ST.bare) return `<div class="tv-full tv-map-shell full tv-bare" id="tv-map-shell"><div class="tv-map-box">
         <canvas id="tv-map" data-flex-h="1" role="img" aria-label="${t('Map with your position', 'מפה עם המיקום שלך')}"></canvas>
         <div class="tv-map-top" id="tv-map-top"><div class="tv-chips"><div id="tv-map-chips">${mapChips(spot, guide, nav)}</div></div></div>
@@ -2263,9 +2288,10 @@
         <canvas id="tv-map" data-flex-h="1" role="img" aria-label="${t('Map with your position. Hold a finger on it for the grid, distance and direction of a point', 'מפה עם המיקום שלך. החזק אצבע כדי לקבל רשת, מרחק וכיוון של נקודה')}"></canvas>
         <canvas id="tv-bend" hidden role="img" aria-label="${t('The next turn, drawn large', 'הפנייה הבאה, מוגדלת')}"></canvas>
         <div class="tv-map-top" id="tv-map-top">
-          <div class="tv-topbar">${ST.pick || ST.mapDrawer || PL.on || ST.bare ? `<button type="button" class="tv-ib tv-back" aria-label="${t('Back to the map', 'חזרה למפה')}">${ico('back')}</button>` : ''}
-          ${prefs.get().top === 'none' ? '' : `<button type="button" class="tv-strip${prefs.get().top === 'dial' ? ' dial' : ''}" id="tv-open-cmp" aria-label="${t('Open the compass', 'פתח את המצפן')}"><canvas id="tv-strip"></canvas></button>`}</div>
+          <div class="tv-topbar">${planning ? `<button type="button" class="tv-ib tv-back" aria-label="${t('Back to the map', 'חזרה למפה')}">${ico('back')}</button>` : ''}
+          ${drawn || planning || prefs.get().top === 'none' ? '' : `<button type="button" class="tv-strip${prefs.get().top === 'dial' ? ' dial' : ''}" id="tv-open-cmp" aria-label="${t('Open the compass', 'פתח את המצפן')}"><canvas id="tv-strip"></canvas></button>`}</div>
           <div class="tv-chips"><div id="tv-map-chips">${mapChips(spot, guide, nav)}</div></div>
+          <div id="tv-coming" role="status">${COMING?.card() || ''}</div>
         </div>
         <div class="tv-map-zoom" id="tv-map-zoom">
           ${ST.pick || ST.mapDrawer || PL.on ? '' : `<button type="button" class="tv-ib${ST.mapDrawer === 'find' ? ' on' : ''}" data-tv-drawer="find" aria-label="${t('Find a place', 'חיפוש מקום')}">${ico('find')}</button>`}
@@ -2274,7 +2300,7 @@
           <button type="button" class="tv-ib${ST.follow ? ' on' : ''}${ST.follow && ST.turn ? ' turn' : ''}" id="tv-center-gps" aria-label="${!ST.follow ? t('Center on me', 'מרכז עליי') : ST.turn ? t('North up', 'צפון למעלה') : t('Turn the map the way I face', 'סובב את המפה לכיוון שלי')}">${ico('me', ST.follow)}</button>
         </div>
       </div>
-      <div class="tv-map-dock">${dock}</div>
+      <div class="tv-map-dock${drawn ? ` sheet ${ST.sheetAt || 'half'}` : planning ? ' planning' : ''}">${dock}</div>
     </div>`;
   }
 
@@ -2609,7 +2635,7 @@
     ROOM.length = 0; { const [x, y] = toPx(spot.lat, spot.lon); room(x, y, 30); } // you, and the arrow of the way you face, stay clear
     for (const m of liveMarks()) { const [x, y] = toPx(m.lat, m.lon); ROOM.push([x, y, 12]); } // so do your own marks
     if (ST.ov.help) drawHelp(g, toPx, w, h); drawLim(g, toPx, w, h); if (ST.ov.spots) drawSpots(g, toPx, w, h); drawCard(g, toPx, w, h); drawMeasure(g, toPx, w, h);
-    READY.draw(g, toPx, w, h); DEEP.draw(g, toPx, w, h); FIND.draw(g, toPx, w, h); OVER.draw(g, toPx, w, h); WATCH.draw(g, toPx, w, h); TOOLS.drawOver(g, toPx, w, h); TOUR.draw(g, toPx, w, h); drawPlan(g, toPx, w, h); if (PL.go == null && (PL.on || ST.mapDrawer === 'ways')) WAYS.draw(g, toPx); drawSee(g, toPx); if (ST.ov.traf) drawOpen(g, toPx, w, h, rotDeg); if (ST.ov.air) drawAir(g, toPx, w, h, rotDeg);
+    INSIDE?.draw(g, toPx, w, h); COMING?.draw(g, toPx, w, h); READY.draw(g, toPx, w, h); DEEP.draw(g, toPx, w, h); FIND.draw(g, toPx, w, h); OVER.draw(g, toPx, w, h); WATCH.draw(g, toPx, w, h); TOOLS.drawOver(g, toPx, w, h); TOUR.draw(g, toPx, w, h); drawPlan(g, toPx, w, h); if (PL.go == null && (PL.on || ST.mapDrawer === 'ways')) WAYS.draw(g, toPx); drawSee(g, toPx); if (ST.ov.traf) drawOpen(g, toPx, w, h, rotDeg); if (ST.ov.air) drawAir(g, toPx, w, h, rotDeg);
     for (const m of ST.marks || []) { const [x, y] = toPx(m.lat, m.lon); if (Number.isFinite(m.brg)) { const a = (m.brg + 180 + rotDeg - 90) * Math.PI / 180, sg = clipSeg(x, y, x + 6000 * Math.cos(a), y + 6000 * Math.sin(a), 0, 0, w, h); if (sg) for (const [c, lw] of [['#ffffff', 5], ['#1f3f8f', 2.4]]) { g.strokeStyle = c; g.lineWidth = lw; g.setLineDash([]); g.beginPath(); g.moveTo(sg.x0, sg.y0); g.lineTo(sg.x1, sg.y1); g.stroke(); } } drawPill(g, `${t('Landmark', 'נקודת ציון')} ${ST.marks.indexOf(m) + 1}`, x, y - 16, w, h, { bg: 'rgba(14,14,13,.9)', border: '#8fb0ff', fg: '#f0efea', boxH: 18 }); }
 
     // Active course line to target waypoint
@@ -3371,7 +3397,8 @@
   // Ties every button of the page that was just drawn to what it does
   function bind(el, spot) {
     const on = (id, f) => { const b = el.querySelector(id); if (b) b.onclick = f; };
-    bindChips(el);
+    bindChips(el); bindGrab(el);
+    { const q = el.querySelector('#tv-hubq'); if (q) q.oninput = () => { const w = q.value.trim().toLowerCase(); let any = false; el.querySelectorAll('[data-hub]').forEach(s => { let n = 0; const all = !w || s.querySelector('h3').textContent.toLowerCase().includes(w); s.querySelectorAll('button').forEach(b => { b.hidden = !(all || b.textContent.toLowerCase().includes(w)); if (!b.hidden) n++; }); s.hidden = !n; any ||= !!n; }); el.querySelector('#tv-hubnone').hidden = any; }; }
     on('.tv-back', () => {
       if (host().view === 'compass') { if (ST.cmpInfo) { ST.cmpInfo = false; render(); } else host().goPage?.('travel/map', true); }
       else if (ST.pick || ST.mapDrawer || PL.on || ST.bare) { ST.bare = false; if (!ST.pick && !ST.mapDrawer) PL.on = false; ST.pick = null; ST.mapDrawer = ''; if (!toMore()) render(); }
@@ -3391,7 +3418,7 @@
     el.querySelectorAll('[data-tv-area-del]').forEach(b => { b.onclick = async () => { if (!b.classList.contains('sure')) { b.classList.add('sure'); b.textContent = t('Delete?', 'למחוק?'); return; } await host().areaDel(b.dataset.tvAreaDel); AR.list = null; AR.say = ''; AR.err = ''; render(); }; });
     on('#tv-bare', () => { ST.bare = !ST.bare; ST.pick = null; ST.mapDrawer = ''; render(); });
     el.querySelectorAll('[data-tv-help-go]').forEach(b => { b.onclick = () => { const p = HP.near?.[Number(b.dataset.tvHelpGo)]; if (!p) return; const id = `h${Date.now().toString(36)}`; ST.waypoints.push({ id, name: p.name || HELPK[p.k][1](), lat: p.lat, lon: p.lon, t: Date.now() }); saveWpts(); setTarget(id); ST.mapDrawer = ''; render(); }; });
-    GUIDE.bind(el); TOOLS.bind(el); WATCH.bind(el); FIND.bind(el); OVER.bind(el); TOUR.bind(el); READY.bind(el); DEEP.bind(el);
+    GUIDE.bind(el); TOOLS.bind(el); WATCH.bind(el); FIND.bind(el); OVER.bind(el); TOUR.bind(el); READY.bind(el); DEEP.bind(el); COMING?.bind(el); INSIDE?.bind(el);
     el.querySelectorAll('[data-tv-dial]').forEach(b => { b.onclick = () => host().dial?.(b.dataset.tvDial); });
     on('#tv-help-again', () => { HP.err = 0; HP.b = null; helpSoon(mapCenter(spot)); render(); });
     on('#tv-plan-btn', () => { if (PL.on) PL.on = false; else planOpen(); render(); });
@@ -3427,7 +3454,7 @@
     on('#tv-nav-voice', () => { VO.on = !VO.on; VO.err = false; saveJson(LS_VOICE, VO.on); if (!VO.on) GUIDE.hush(); else { const q = ST.fix && voNow(ST.fix); voSay(q ? VO.p.now(q) : ['Spoken directions are on.']); } render(); });
     on('#tv-nav-x', () => { setTarget(''); render(); });
     on('#tv-map-back-btn2', () => { if (ST.traceBack) { ST.traceBack = false; render(); } else goBack(true); });
-    on('#tv-pick-x', () => { ST.pick = null; render(); });
+    on('#tv-pick-x', () => { if (ST.camWas && ST.panLat === ST.pick?.lat && ST.panLon === ST.pick?.lon) Object.assign(ST, ST.camWas); ST.camWas = null; ST.pick = null; render(); });
     const picked = () => (ST.pick?.me ? { ...spot, me: true } : ST.pick);
     on('#tv-pick-share', () => sharePlace(picked()));
     on('#tv-pick-save', () => { const p = picked(); dropWaypointAt(p.lat, p.lon, p.me ? p.alt : null); ST.pick = null; render(); });
@@ -3790,6 +3817,7 @@
     if (!el) return;
     const view = host().view || 'hub';
     const spot = baseSpot();
+    { const k = ST.pick ? 'pick' : ST.mapDrawer; if (k !== ST.sheetOf) { ST.sheetOf = k; ST.sheetAt = 'half'; } } // another sheet opens at half
     if (view === 'map' && !ST.mapDrawer) ST.from = ''; // a sheet that was opened from More goes back there
     // The same page or sheet drawn again stays where the finger had it
     const same = ST.lastViewKey === view, pageY = same && typeof scrollY === 'number' ? scrollY : 0, sheetY = same && ST.lastSheet === ST.mapDrawer ? document.getElementById('tv-map-drawer')?.scrollTop || 0 : 0; ST.lastSheet = ST.mapDrawer;
@@ -3832,7 +3860,7 @@
     if (pageY && scrollY !== pageY) scrollTo(0, pageY); if (sheetY) { const d = document.getElementById('tv-map-drawer'); if (d) d.scrollTop = sheetY; }
     bind(el, spot); if (view === 'speed') window.PMHear?.bind(el); else window.PMHear?.leave();
     if (view === 'map' && PL.pts.length > 1 && !PL.r && !PL.busy && !PL.tried) { PL.tried = true; planChanged(true); }
-    scheduleDraw();
+    scheduleDraw(); if (view === 'map' && ST.pick && !ST.pick.me) keepSeen();
   }
 
   // The numbers under the map and the page Position (src/position-ui.js), with what they borrow from here
@@ -3843,6 +3871,24 @@
   const GUIDE = PMGuide.make({ loc, t, esc, PL, ST, fmtDist, fmtAlt, fmtMin, cardinal, byCar, isNative, cp, render, he, load: safeJson, save: saveJson, line: planLine, norths: cardNorths, north: () => CARD.north, az: azWord, spot: baseSpot, view: () => mapView(), trails: (...a) => host().trails(...a), keep: () => saveJson(LS_OV, ST.ov), tell: s => { ST.lastMsg = s; ST.msgWas = ''; render(); },
     grid: p => (typeof PMMgrs !== 'undefined' && Math.abs(p.lat) < 80 ? PMMgrs.formatMgrs(PMMgrs.toUtm(p.lat, p.lon), p.acc || 8) : '') });
   // Brings a whole line into view
+  // The map grows smaller when the card of a point opens: when the point would be covered, the map moves to it. Closed, the map is again where it was.
+  function keepSeen() {
+    const c = document.getElementById('tv-map'), r = c?.getBoundingClientRect?.(); if (!r?.height || !r.width || ST.pick.kept || !ST.toPx) return; ST.pick.kept = true;
+    requestAnimationFrame(() => { if (!ST.pick || !ST.toPx) return; const [x, y] = ST.toPx(ST.pick.lat, ST.pick.lon); if (x > 40 && x < r.width - 70 && y > 50 && y < r.height - 40) return; ST.camWas = camNow(); ST.follow = false; ST.byHand = true; ST.turn = false; ST.panLat = ST.pick.lat; ST.panLon = ST.pick.lon; scheduleDraw(); });
+  }
+  // The handle of a sheet: a tap goes to the next height, a pull sets it
+  function bindGrab(el) {
+    const b = el.querySelector('#tv-grab'), d = el.querySelector('.tv-map-dock'); if (!b || !d?.classList) return; const AT = ['low', 'half', 'high'], set = k => { ST.sheetAt = k; d.style.height = d.style.maxHeight = ''; d.classList.remove(...AT); d.classList.add(k); b.setAttribute('aria-label', k === 'high' ? t('Make this smaller', 'הקטן') : t('Make this larger', 'הגדל')); scheduleDraw(); };
+    let y0 = null, h0 = 0, moved = false; const head = [b, el.querySelector('.tv-sheet-head')];
+    for (const e of head) if (e) {
+      e.onpointerdown = ev => { if (ev.target.closest('#tv-drawer-x,#tv-pick-x')) return; y0 = ev.clientY; h0 = d.getBoundingClientRect().height; moved = false; e.setPointerCapture?.(ev.pointerId); };
+      e.onpointermove = ev => { if (y0 == null) return; const dy = ev.clientY - y0; if (!moved && Math.abs(dy) < 8) return; moved = true; d.style.maxHeight = 'none'; d.style.height = `${Math.max(90, Math.min(innerHeight - 70, h0 - dy))}px`; scheduleDraw(); };
+      e.onpointerup = e.onpointercancel = ev => { if (y0 == null) return; const dy = ev.clientY - y0, h = h0 - dy; y0 = null; if (!moved) return; set(h > innerHeight * .64 ? 'high' : h < innerHeight * .3 ? 'low' : 'half'); setTimeout(() => { moved = false; }, 0); };
+    }
+    b.onclick = () => { if (!moved) set(ST.sheetAt === 'half' ? 'high' : 'half'); };
+    // While a field is typed in, the sheet takes what the keyboard leaves. It gives that back a moment after, so that the button one taps next is still where it was.
+    let soft = 0; d.addEventListener?.('focusin', e => { if (!e.target.matches('textarea,input:not([type=checkbox])')) return; clearTimeout(soft); d.classList.add('typing'); scheduleDraw(); }); d.addEventListener?.('focusout', () => { clearTimeout(soft); soft = setTimeout(() => { d.classList.remove('typing'); scheduleDraw(); }, 400); });
+  }
   const showLine = line => {
     const c = document.getElementById('tv-map'), r = c?.getBoundingClientRect?.(), q = mapCenter(baseSpot()), v = PMTravel.fitView(line, r?.width || 360, r?.height || 300, PMTopo.tileXY, MIN_ZOOM, maxZoomFor(activeLayer(q.lat, q.lon)), 60); if (!v) return;
     v.centerLat += 32 * 156543 * Math.cos(v.centerLat * Math.PI / 180) / 2 ** v.zoom / 111195; // a little lower, clear of the words at the top
@@ -3871,6 +3917,15 @@
     // The practice ends: the GPS counts again, and what was met meanwhile is forgotten
     holdEnd: () => { HOLD.p = null; HOLD.q = null; HOLD.w.clear(); ST.fix = null; TR.v = { k: 'ok' }; TR.own = ''; updateMapDom(true); } };
   const READY = PMReady.make({ ...LEND, stepTrail: on => { if (on !== undefined) { SN.on = on; saveJson('pm-step-trail', on); SN.n = -1; } return SN.on; } });
+  // What is coming (src/near-ui.js). The buses are those of the traffic layer
+  const COMING = typeof PMComing === 'undefined' ? null : PMComing.make({ t, esc, ST, fmtDist, render, load: safeJson, save: saveJson, speed: fmtSpeed, height: fmtAlt, spot: baseSpot, day: ms => new Date(ms).toLocaleDateString(loc(), { month: 'short', day: 'numeric' }), news: (st, l) => host().roadNews(st, K511, l), keyPage: () => { ST.ov.traf = true; saveJson(LS_OV, ST.ov); ST.mapDrawer = 'layers'; render(); document.getElementById('tv-tt')?.scrollIntoView({ block: 'center' }); }, key: () => !!TF.key && TF.bad !== 'key', incidents: async p => { if (!TF.key) return null; const r = await host().request(PMNear.incidentUrl(p, TF.key), { timeoutMs: 20000 }); if (r.status === 401 || r.status === 403) TF.bad = 'key'; if (r.status === 429) TF.bad = 'full'; if (!r.ok) throw new Error(`HTTP ${r.status}`); return PMNear.incidents(await r.json()); }, keepOff: (n, l) => TOUR.keepOff(n, l), fit: l => { ST.follow = false; ST.byHand = true; if (l.length > 1) showLine(l); else { ST.panLat = l[0].lat; ST.panLon = l[0].lon; ST.zoom = 16; } ST.mapDrawer = ''; render(); }, listening: () => SG.on, heading: () => (ST.ori.on && Number.isFinite(ST.ori.heading) ? ST.ori.heading : null), things: q => host().things(q), store: { get: async k => host().store?.get(k), set: async (k, v) => host().store?.set(k, v) }, touch: () => { if (host().view === 'map') updateMapDom(true); },
+    route: () => { if (PL.go == null) return null; const l = planLine(), q = l.length > 1 && planAt(ST.fix, l, PL.done); return q ? fromHere(l, q.m) : null; },
+    buses: () => [...BUS.l].filter(([, q]) => q.dir != null).map(([id, q]) => ({ id, lat: q.lat, lon: q.lon, t: q.t, dir: q.dir, v: q.v ?? PMBus.pace(q.tr)?.v })), group: () => (TOOLS.sharing() ? [...TOOLS.state.G.g.who.values()] : []) });
+  // Plans of buildings and the floor one is on (src/indoor-ui.js)
+  const INSIDE = typeof PMInside === 'undefined' ? null : PMInside.make({ t, esc, ST, fmtDist, render, load: safeJson, save: saveJson, height: fmtAlt, draw: scheduleDraw, center: () => mapCenter(baseSpot()), things: q => host().things(q), store: { get: async k => host().store?.get(k), set: async (k, v) => host().store?.set(k, v) },
+    pressure: async () => { const B = cp()?.Barometer; if (!isNative() || !B?.read) return null; try { return (await B.read()).hPa; } catch (e) { return null; } }, look: p => { ST.follow = false; ST.byHand = true; ST.turn = false; ST.panLat = p.lat; ST.panLon = p.lon; if (ST.zoom < 19) ST.zoom = 19; render(); } });
+  // The part of a line from so many meters on
+  function fromHere(l, m) { let n = 0; for (let i = 1; i < l.length; i++) { const d = PMRoute.dist(l[i - 1], l[i]); if (n + d > m) { const u = (m - n) / d; return [{ lat: l[i - 1].lat + (l[i].lat - l[i - 1].lat) * u, lon: l[i - 1].lon + (l[i].lon - l[i - 1].lon) * u }, ...l.slice(i)]; } n += d; } return null; }
   const DEEP = PMDeep.make({ ...LEND, host, clock: ms => fmtTime(ms), height: fmtAlt, speed: fmtSpeed, warm: c => (units().temp === 'F' ? `${Math.round(c * 1.8 + 32)}°F` : `${Math.round(c)}°C`), small: m => (useUS() ? `${(m * 3.28084).toFixed(1)} ${t('ft', 'רגל')}` : `${m.toFixed(1)} ${t('m', 'מ׳')}`),
     show: (p, z) => { LEND.show(p); if (z) { ST.zoom = z; render(); } },
     // Direction by the gyroscope from now on: north was found by the hills while the phone pointed to what its compass called `was`

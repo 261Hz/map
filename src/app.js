@@ -120,6 +120,12 @@
   // ---------- strong storms and where they are going ----------
   // NOAA's ProbSevere follows each strong storm in the United States and gives its speed. A new file comes every two minutes; it is asked for every three.
   const STORMS = { list: [], t: 0, at: 0 };
+  // Every cell that the radars of the United States follow and that moves, of the last twenty minutes. Asked for every four minutes, for the whole country, so no place is told.
+  async function stormCells() {
+    if (!weatherOn()) return [];
+    if (Date.now() - (STORMS.cAt || 0) > 24e4) { STORMS.cAt = Date.now(); try { STORMS.cells = PMScope.cells(await NET.getDoc('https://mesonet.agron.iastate.edu/geojson/nexrad_attr.geojson')); } catch (e) { log('net', `cells: ${e.message}`); } }
+    return (STORMS.cells || []).filter(q => Date.now() - q.t < 12e5 && Math.hypot(q.e, q.n) > 5);
+  }
   // The strong storms near, each with its speed and the moment it comes nearest. Empty outside the United States.
   async function stormPaths() {
     if (!weatherOn() || !S.loc) return [];
@@ -136,7 +142,7 @@
       } catch (e) { log('net', `storms: ${e.message}`); STORMS.at = Date.now() - 12e4; }
     }
     // Older than a quarter of an hour is no longer where the storm is
-    let cells = []; try { if (Date.now() - (STORMS.cAt || 0) > 24e4) { STORMS.cAt = Date.now(); STORMS.cells = PMScope.cells(await NET.getDoc('https://mesonet.agron.iastate.edu/geojson/nexrad_attr.py')); } cells = (STORMS.cells || []).filter(q => Date.now() - q.t < 12e5 && (q.dbz >= 45 || q.hail || q.tvs) && Math.hypot(q.e, q.n) > 5 && PMScope.dist(q, here) < 200).map(q => ({ ...q, any: q.tvs || q.hail ? 50 : 0, by: 'cell', near: PMStorm.near(q, here) })); } catch (e) { log('net', `cells: ${e.message}`); }
+    const cells = (await stormCells()).filter(q => (q.dbz >= 45 || q.hail || q.tvs) && PMScope.dist(q, here) < 200).map(q => ({ ...q, any: q.tvs || q.hail ? 50 : 0, by: 'cell', near: PMStorm.near(q, here) }));
     if (Date.now() - STORMS.t > 9e5) return cells;
     const strong = STORMS.list.filter(q => q.any >= 10 && Math.hypot(q.e, q.n) > 1.5)
       .map(q => ({ lat: q.lat, lon: q.lon, e: q.e * 3.6, n: q.n * 3.6, t: STORMS.t, any: q.any, by: 'ps' })) // meters a second into kilometers an hour
@@ -197,7 +203,7 @@
       kp: { kp: kpNow(), g: null, at: KP.at },
       places: S.places,
       usePlace: async p => { await setPlace(p); return S.loc.name; },
-      stormPaths: weatherOn() ? stormPaths : null,
+      stormPaths: weatherOn() ? stormPaths : null, stormCells: weatherOn() ? stormCells : null,
       renderToday: render
     };
   }

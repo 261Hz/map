@@ -1,7 +1,11 @@
 # What R8 must not rename or throw out, because it is found by its name and not by a call in the code.
 
-# Our plugins and services: the page calls them by name, and the manifest names them
--keep class app.papermap.** { *; }
+# Android components are named in the manifest and created by the framework.
+-keep class app.papermap.MainActivity { *; }
+-keep class app.papermap.TrackService { *; }
+-keep class app.papermap.Checkin { *; }
+
+# Capacitor discovers these by their annotation and invokes methods by plugin method name.
 -keep @com.getcapacitor.annotation.CapacitorPlugin class * { *; }
 # BRouter picks its way of reckoning by the name of the class
 -keep class * extends btools.router.OsmPathModel { public <init>(); }

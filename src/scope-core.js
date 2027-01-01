@@ -102,6 +102,8 @@
 
   // ---------- which way it goes ----------
   const move = (p, e, n) => { const lat = p.lat + n / KM; return { lat, lon: p.lon + e / (KM * Math.cos((p.lat + lat) / 2 * D)) }; };
+  /** The nearest place within so many km where the sweep has rain of 20 dBZ or more, looked for ring after ring: {lat, lon}, or null */
+  function wet(s, p, far, from = 20) { for (let r = 0; r <= far; r += 1) { const n = r ? Math.max(8, Math.ceil(2 * Math.PI * r)) : 1; let best = null; for (let i = 0; i < n; i++) { const a = 2 * Math.PI * i / n, q = move(p, r * Math.sin(a), r * Math.cos(a)), z = at(s, q.lat, q.lon); if (z >= from && (!best || z > best.z)) best = { ...q, z }; } if (best) return { lat: best.lat, lon: best.lon }; } return null; }
   /**
    * How the rain round a place went between two sweeps: {e, n: km an hour to the east and north, fit: 0 to 1}, or null when it cannot be told.
    * The older picture is laid on the newer one at every shift up to 120 km an hour, and the shift where the two are most alike is taken. Cells of 2 km.
@@ -131,5 +133,5 @@
   const force = z => z >= 50 ? 'core' : z >= 40 ? 'heavy' : z >= 30 ? 'rain' : 'light';
   /** The cells that the radars follow, from Iowa State's list: [{id, lat, lon, e, n, t, top, hail: inches, tvs, meso}]. Its direction is the one a storm comes from, as in the radar's own table. */
   const cells = j => (j.features || []).map(f => { const p = f.properties || {}, c = f.geometry?.coordinates || [], v = (p.sknt || 0) * 1.852, a = (p.drct || 0) * D; return { id: `${p.nexrad}${p.storm_id}`, lat: c[1], lon: c[0], e: -Math.sin(a) * v, n: -Math.cos(a) * v, t: Date.parse(p.valid), dbz: p.max_dbz, hail: p.max_size || 0, tvs: !!p.tvs && p.tvs !== 'NONE', meso: !!p.meso && p.meso !== 'NONE' }; }).filter(q => Number.isFinite(q.lat) && Number.isFinite(q.t));
-  return { SITES, near, dist, bunzip, read, at, color, SCALE, paint, ofColor, squares, motion, comes, force, cells, move };
+  return { SITES, near, dist, bunzip, read, at, color, SCALE, paint, ofColor, squares, motion, wet, comes, force, cells, move };
 });

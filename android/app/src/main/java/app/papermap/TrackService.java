@@ -12,13 +12,18 @@ import android.content.Intent;
 import android.content.pm.PackageManager;
 import android.content.pm.ServiceInfo;
 import android.location.Location;
+import android.location.LocationListener;
+import android.location.LocationManager;
 import android.os.Build;
+import android.os.Bundle;
 import android.os.IBinder;
 import android.os.Looper;
 import androidx.annotation.NonNull;
 import androidx.core.app.NotificationCompat;
 import androidx.core.app.ServiceCompat;
 import androidx.core.content.ContextCompat;
+import com.google.android.gms.common.ConnectionResult;
+import com.google.android.gms.common.GoogleApiAvailability;
 import com.google.android.gms.location.FusedLocationProviderClient;
 import com.google.android.gms.location.LocationCallback;
 import com.google.android.gms.location.LocationRequest;
@@ -48,6 +53,8 @@ public class TrackService extends Service {
 
     private FusedLocationProviderClient client;
     private LocationCallback fixes;
+    /** Android's own satellites, where there are no Google Play services or they refuse */
+    private LocationListener plain;
     private boolean he;
 
     /** The folder of the recording */
@@ -126,7 +133,11 @@ public class TrackService extends Service {
             stopSelf();
             return;
         }
-        if (fixes != null) return;
+        if (fixes != null || plain != null) return;
+        if (GoogleApiAvailability.getInstance().isGooglePlayServicesAvailable(this) != ConnectionResult.SUCCESS) {
+            listenPlain();
+            return;
+        }
         fixes = new LocationCallback() {
             @Override
             public void onLocationResult(@NonNull LocationResult r) {
@@ -143,7 +154,39 @@ public class TrackService extends Service {
         final LocationCallback mine = fixes;
         client.requestLocationUpdates(q, mine, Looper.getMainLooper())
             .addOnSuccessListener(x -> { if (fixes != mine) client.removeLocationUpdates(mine); }) // stopped before Android had answered
-            .addOnFailureListener(e -> { if (fixes != mine) return; running = false; android.util.Log.w("TrackService", "no updates: " + e.getMessage()); stopSelf(); });
+            .addOnFailureListener(e -> { if (fixes != mine) return; android.util.Log.w("TrackService", "no updates: " + e.getMessage()); fixes = null; listenPlain(); });
+    }
+
+    /** Asks Android itself for the satellites' position every second: for phones without Google Play services */
+    @SuppressLint("MissingPermission")
+    private void listenPlain() {
+        LocationManager m = (LocationManager) getSystemService(Context.LOCATION_SERVICE);
+        // Before Android 11 the other three have no body of their own, and a phone that calls one would stop the app
+        plain = new LocationListener() {
+            @Override
+            public void onLocationChanged(@NonNull Location l) {
+                if (plain == this) write(l);
+            }
+
+            @Override
+            public void onProviderEnabled(@NonNull String p) { /* it goes on by itself */ }
+
+            @Override
+            public void onProviderDisabled(@NonNull String p) { /* and waits while location is off */ }
+
+            @Override
+            @SuppressWarnings("deprecation")
+            public void onStatusChanged(String p, int s, Bundle b) { /* said by old phones only */ }
+        };
+        try {
+            m.requestLocationUpdates(LocationManager.GPS_PROVIDER, 1000L, 0f, plain, Looper.getMainLooper());
+            running = true;
+        } catch (RuntimeException e) { // no satellites on this phone, or no permission any more
+            android.util.Log.w("TrackService", "no satellites: " + e.getMessage());
+            plain = null;
+            running = false;
+            stopSelf();
+        }
     }
 
     /** Writes one position. A thing that the phone did not give is left out, and not written as zero. */
@@ -198,6 +241,8 @@ public class TrackService extends Service {
         running = false;
         if (client != null && fixes != null) client.removeLocationUpdates(fixes);
         fixes = null;
+        if (plain != null) ((LocationManager) getSystemService(Context.LOCATION_SERVICE)).removeUpdates(plain);
+        plain = null;
         super.onDestroy();
     }
 

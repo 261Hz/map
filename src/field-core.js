@@ -133,13 +133,16 @@
 
   /**
    * Whether the bare ground hides one place from another. eye, top: meters above the ground at each end. The earth's curve and the ordinary bending of light are counted (7/6 of the earth's radius).
-   * {seen, m, clear (meters by which the line passes over the tightest place, minus when it is hidden), at: {lat, lon, m}, need (meters over the ground at the far end from which it would be seen), gap} or null with no heights at the ends.
+   * {seen, close (the heights may be so far off that it is the other way), m, clear (meters by which the line passes over the tightest place, minus when it is hidden), at: {lat, lon, m}, need (meters over the ground at the far end from which it would be seen), gap} or null with no heights at the ends.
    */
+  // By how much the heights may be off between two places: 10 m in 90 of 100, the goal that NASA set for the heights of SRTM, which most of the world's tiles come from. Near either end the two are off together,
+  // so there less is taken: in proportion up to 500 m, a figure of our own. Where a country has better heights this is careful and not wrong.
+  const OFF = 10, TOGETHER = 500;
   function sight(a, b, h, o = {}) {
     const eye = o.eye ?? 1.7, top = o.top ?? 0, m = K.dist(a, b), n = Math.max(2, Math.ceil(m / (o.step || 30))), R2 = 2 * R * 7 / 6, drop = d => d * d / R2;
-    const e0 = h(a.lat, a.lon) + eye, g1 = h(b.lat, b.lon); if (!Number.isFinite(e0) || !Number.isFinite(g1)) return null; const e1 = g1 + top - drop(m); let clear = Infinity, at = null, need = 0, gap = 0; const pts = [];
-    for (let k = 0; k <= n; k++) { const u = k / n, p = { lat: a.lat + (b.lat - a.lat) * u, lon: a.lon + (b.lon - a.lon) * u, m: m * u }, e = h(p.lat, p.lon), v = Number.isFinite(e) ? e - drop(p.m) : null; pts.push({ m: p.m, e: v }); if (!k || k === n) continue; if (v == null) { gap += m / n; continue; } const c = e0 + (e1 - e0) * u - v; if (c < clear) { clear = c; at = p; } need = Math.max(need, e0 + (v - e0) / u + drop(m) - g1); }
-    return { seen: clear > 0, m, clear, at, need: Math.max(0, need), gap, pts, e0, e1 };
+    const e0 = h(a.lat, a.lon) + eye, g1 = h(b.lat, b.lon); if (!Number.isFinite(e0) || !Number.isFinite(g1)) return null; const e1 = g1 + top - drop(m); let clear = Infinity, at = null, need = 0, gap = 0, least = Infinity, most = Infinity; const pts = [];
+    for (let k = 0; k <= n; k++) { const u = k / n, p = { lat: a.lat + (b.lat - a.lat) * u, lon: a.lon + (b.lon - a.lon) * u, m: m * u }, e = h(p.lat, p.lon), v = Number.isFinite(e) ? e - drop(p.m) : null; pts.push({ m: p.m, e: v }); if (!k || k === n) continue; if (v == null) { gap += m / n; continue; } const c = e0 + (e1 - e0) * u - v; const off = OFF * Math.min(1, Math.min(p.m, m - p.m) / TOGETHER); least = Math.min(least, c - off); most = Math.min(most, c + off); if (c < clear) { clear = c; at = p; } need = Math.max(need, e0 + (v - e0) / u + drop(m) - g1); }
+    return { seen: clear > 0, close: clear > 0 ? least <= 0 : most > 0, m, clear, at, need: Math.max(0, need), gap, pts, e0, e1 };
   }
 
   /** Whether an aircraft circles: pts [{t (ms), lat, lon, dir}] of the last minutes. A turn and a half, all one way in sum, within `far` meters of the middle. {lat, lon, r, turns, since} or null. */

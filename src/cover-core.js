@@ -54,7 +54,7 @@
   }
   /** Each mast with what the ground does on the way to it: {...mast, m, az, seen: true | false | null (no heights), need: meters over the ground there that would be seen, over: meters over the ground there that are in sight} */
   function look(p, masts, h, { eye = 1.7, most = 20 } = {}) {
-    return masts.map(q => ({ ...q, m: K.dist(p, q), az: K.bearing(p, q) })).sort((a, b) => a.m - b.m).slice(0, most).map(q => { const s = F.sight(p, q, h, { eye, top: q.high ?? 0, step: Math.max(30, q.m / 400) }); return { ...q, seen: s && !(s.gap > q.m * .1) ? s.seen : null, need: s ? s.need : null }; });
+    return masts.map(q => ({ ...q, m: K.dist(p, q), az: K.bearing(p, q) })).sort((a, b) => a.m - b.m).slice(0, most).map(q => { const s = F.sight(p, q, h, { eye, top: q.high ?? 0, step: Math.max(30, q.m / 400) }); return { ...q, seen: s && !(s.gap > q.m * .1) ? s.seen : null, need: s ? s.need : null, close: !!s?.close }; });
   }
   /**
    * The nearest place, within `far` meters, from which some mast stands clear of the ground: {lat, lon, m, az, mast, up: meters higher than here} or null. The ground is looked at every `step` meters, ring after ring.
@@ -65,7 +65,7 @@
     for (let r = step; r <= far; r += step) {
       const n = Math.max(8, Math.round(2 * Math.PI * r / step)), ring = []; for (let i = 0; i < n; i++) { const a = 2 * Math.PI * i / n, q = { lat: p.lat + r * Math.cos(a) / ky, lon: p.lon + r * Math.sin(a) / kx }; q.e = h(q.lat, q.lon); if (Number.isFinite(q.e)) ring.push(q); }
       // The highest places of the ring first: they see the most
-      for (const q of ring.sort((a, b) => b.e - a.e).slice(0, 24)) for (const m of near) { const s = F.sight(q, m, h, { eye, top: m.high ?? 0, step: Math.max(30, m.d / 250) }); if (s?.seen && !(s.gap > 0)) return { lat: q.lat, lon: q.lon, m: K.dist(p, q), az: K.bearing(p, q), mast: m, up: q.e - e0 }; }
+      for (const q of ring.sort((a, b) => b.e - a.e).slice(0, 24)) for (const m of near) { const s = F.sight(q, m, h, { eye, top: m.high ?? 0, step: Math.max(30, m.d / 250) }); if (s?.seen && !s.close && !(s.gap > 0)) return { lat: q.lat, lon: q.lon, m: K.dist(p, q), az: K.bearing(p, q), mast: m, up: q.e - e0 }; }
     }
     return null;
   }

@@ -69,6 +69,8 @@
     <!-- where you are; asked for when you first use it, and kept on the phone -->
     <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
     <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <!-- a short buzz for a turn, a jam, or something that comes; without this Android ignores it in a web view -->
+    <uses-permission android:name="android.permission.VIBRATE" />
     <!-- the phone's step sensor, for the position by steps when there is no GPS; asked for by a button on the page Position -->
     <uses-permission android:name="android.permission.ACTIVITY_RECOGNITION" />
     <!-- going on with a recording while the phone is locked, with a notification that shows it -->

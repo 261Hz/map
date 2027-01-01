@@ -38,6 +38,9 @@ An Android map for walking, driving and the field, in English and Hebrew.
 - **What can be seen** from a point, by the heights of the ground
 - **Search for someone:** how far they can have gone over this ground, lines to walk, and how much your track has passed
 - **Message for rescuers**, and a screen that stays on when you choose
+- **What is coming:** buses, phones of your group and drones that tell their place, with side, speed and seconds; lights, bumps, crossings and railways ahead by the map. Cars and people round a corner are not seen, and it says so
+- **Inside a building:** floors and rooms where OpenStreetMap has them, and the floor you are on by the barometer
+- **Blocked roads:** under construction by the map everywhere; live closures, crashes and floods with your own TomTom key; works, message signs and road sensors of the US states
 - **Passing cars:** the speed of a car from its sound
 
 ## Building

@@ -15,14 +15,17 @@
   const btn = (a, s, pri) => `<button type="button" ${pri ? 'class="pri" ' : ''}${a}>${s}</button>`, acts = (...b) => `<div class="tv-acts">${b.filter(Boolean).join('')}</div>`, late = s => `<p role="status"><b class="tv-late">${s}</b></p>`, note = s => `<p class="small dim">${s}</p>`;
   const sel = (id, now, l) => `<select id="${id}">${l.map(([v, w]) => `<option value="${v}"${String(v) === String(now) ? ' selected' : ''}>${w}</option>`).join('')}</select>`, fld = (name, input) => `<label class="tv-fld"><span>${name}</span>${input}</label>`;
   // Q: what is looked for (a kind, or a word), how near one wants to pass, how far from the way to look, what came. draw: the corners of an area that is being drawn; tap: a street is to be tapped
-  const Q = Object.assign({ kind: 'golf', word: '', near: 100, wide: 3000 }, E.load(LS_SET, {}), { l: null, busy: false, err: '', est: '', turn: 0, draw: null, tap: false, say: '' });
+  const Q = Object.assign({ kind: '', word: '', near: 100, wide: 3000, past: [] }, E.load(LS_SET, {}), { l: null, busy: false, err: '', est: '', turn: 0, draw: null, tap: false, say: '' });
   // The distances to choose from, round in the units that the user reads, in meters; and of these the one nearest to what was chosen
   const NEAR = () => (E.us() ? [100, 200, 300, 600, 1500].map(f => f * .3048) : [30, 50, 100, 200, 500]), WIDE = () => (E.us() ? [.3, .5, 2, 5].map(m => m * 1609.344) : [500, 1000, 3000, 10000]), pick = (l, v) => l.reduce((a, x) => (Math.abs(x - v) < Math.abs(a - v) ? x : a), l[0]);
-  const keepQ = () => E.save(LS_SET, { kind: Q.kind, word: Q.word, near: Q.near, wide: Q.wide });
+  const keepQ = () => E.save(LS_SET, { kind: Q.kind, word: Q.word, near: Q.near, wide: Q.wide, past: Q.past });
   const again = () => { if (ST.mapDrawer === 'tour' || ST.mapDrawer === 'three') E.render(); else E.draw(); };
   // The points that the user set, without those that a way put between them
-  const mine = () => PL.pts.filter(p => !p.auto), avoid = () => PL.avoid || [], KINDS = PMFind.THINGS.filter(T => T.group !== 'need' || /^(park|rail|food|pad)$/.test(T.id));
-  const word = T => t(T.en, T.he, globalThis.PM_AR?.[T.en]), kindNow = () => (Q.word.trim() ? { word: Q.word.trim() } : PMFind.THINGS.find(T => T.id === Q.kind));
+  const mine = () => PL.pts.filter(p => !p.auto), avoid = () => PL.avoid || [], KINDS = PMFind.THINGS;
+  const word = T => t(T.en, T.he, globalThis.PM_AR?.[T.en]), kindNow = () => { const w = Q.word.trim(), T = KINDS.find(q => q.id === Q.kind); return T && word(T) === w ? T : w ? KINDS.find(q => word(q).toLowerCase() === w.toLowerCase()) || { word: w } : null; };
+  // The kinds that the typed letters may mean: those that begin with them first. With nothing typed, the kinds looked for lately.
+  const guess = () => { const w = Q.word.trim().toLowerCase(), names = T => [word(T), T.en, T.he].map(x => x.toLowerCase()); if (!w) return Q.past.map(id => KINDS.find(T => T.id === id)).filter(Boolean); return KINDS.map(T => ({ T, k: Math.min(...names(T).map(x => (x.startsWith(w) ? 0 : x.split(/[ ,]+/).some(y => y.startsWith(w)) ? 1 : x.includes(w) ? 2 : 9))) })).filter(q => q.k < 9).sort((a, b) => a.k - b.k).slice(0, 6).map(q => q.T); };
+  const tipsHtml = () => { const w = Q.word.trim(), l = guess(), T = kindNow(); return `${l.map(q => `<button type="button" data-tr-k="${q.id}" aria-pressed="${T === q}">${esc(word(q))}</button>`).join('')}${w && T?.word ? `<button type="button" data-tr-k="">${t('Named', 'בשם')} “<bdi>${esc(w)}</bdi>”</button>` : ''}`; };
   // What a place is called: its name, or its kind
   const called = p => p.name || p.kind || t('Place', 'מקום');
   // The route is worked out anew from the points the user set
@@ -42,7 +45,7 @@
   const edge = (q, a, b) => { let best = null; for (const g of q.shape) for (const [lat, lon] of g) { const p = { lat, lon }, more = PMRoute.dist(a, p) + PMRoute.dist(p, b); if (!best || more < best.more) best = { ...p, more, d: 0 }; } return best; };
   // Looks for places of the kind near the way, and reckons for the nearest of them what each adds
   async function find() {
-    const T = kindNow(), pts = mine(), me = ++Q.turn, old = () => me !== Q.turn; Q.err = ''; Q.l = null; Q.est = ''; if (pts.length < 2 || !T) return again(); keepQ(); Q.busy = true; again();
+    const T = kindNow(), pts = mine(), me = ++Q.turn, old = () => me !== Q.turn; Q.err = ''; Q.l = null; Q.est = ''; if (pts.length < 2 || !T) return again(); if (T.id) { Q.kind = T.id; Q.past = [T.id, ...Q.past.filter(x => x !== T.id)].slice(0, 5); } keepQ(); Q.busy = true; again();
     const line = E.line(), b = PMFind.boxOf(line.length > 1 ? line : pts, Q.wide).map(v => +v.toFixed(3)), kind = T.word ? '' : word(T); let l = null;
     if (PMRoute.boxKm2(b) > 20000) { Q.busy = false; Q.err = t('The way is too long to look along all of it. Look nearer to it, or set a point between.', 'הדרך ארוכה מכדי לחפש לכל אורכה. חפש קרוב יותר אליה, או הוסף נקודה ביניים.'); return again(); }
     try { const kept = await E.landmarks(b, PMRoute.boxOfPoints(line.length > 1 ? line : pts)); Q.part = !!kept?.part; if (kept) l = kept.l.filter(p => PMTour.fits(T, p.tags)); else if (globalThis.navigator?.onLine === false) throw new Error('off'); else l = PMTour.places(await E.things(PMTour.ask(T, b)), T); } catch (e) { if (old()) return; Q.busy = false; Q.err = e.message === 'off' ? t('No internet, and no saved area holds this route. Save an area while there is a signal; its landmarks are then here.', 'אין אינטרנט, ואין אזור שמור שמכיל את הדרך. שמור אזור כשיש קליטה, וציוני הדרך שלו יהיו כאן.') : t('OpenStreetMap did not answer. Try again in a minute.', 'OpenStreetMap לא ענה. נסה שוב בעוד דקה.'); return again(); }
@@ -70,6 +73,15 @@
   // Adds something to avoid, or takes one away
   function bar(q) { PL.avoid = [...avoid(), { id: `v${Date.now().toString(36)}`, ...q }]; Q.draw = null; Q.tap = false; ST.mapDrawer = 'tour'; if (PL.pts.length > 1) renew(mine()); else { PL.G = null; E.keep(); } E.render(); }
   function unbar(id) { PL.avoid = avoid().filter(q => q.id !== id); if (PL.pts.length > 1) renew(mine()); else { PL.G = null; E.keep(); } E.render(); }
+  // Keeps the route away from places that were found: out of the ground they hold, or, when they are small, so far away as was chosen. A street is left out along its length and may be crossed.
+  function shun(l) {
+    const roads = l.filter(q => q.tags?.highway), rest = l.filter(q => !q.tags?.highway), polys = rest.map(q => {
+      const P = PMRoute.plane(q), r = Math.max(...q.shape.flat().map(x => Math.hypot(...P.to({ lat: x[0], lon: x[1] })))); return { name: called(q), kind: 'place', near: Q.near, polys: q.ring && r > 150 ? q.shape : [Array.from({ length: 16 }, (_, i) => P.from([Math.sin(i * Math.PI / 8) * (r + Q.near), Math.cos(i * Math.PI / 8) * (r + Q.near)])).map(p => [+p.lat.toFixed(6), +p.lon.toFixed(6)])] }; });
+    if (polys.length) { polys.slice(0, -1).forEach((q, i) => { PL.avoid = [...avoid(), { id: `v${Date.now().toString(36)}${i}`, ...q }]; }); bar(polys[polys.length - 1]); }
+    if (roads.length) { const g = roads[0].shape[0], m = g[g.length >> 1]; street({ lat: m[0], lon: m[1] }); }
+  }
+  // A closed road by its line as a road department gave it: three squares of 30 m on it, since that line lies some meters beside the map's own. Crossing it elsewhere stays allowed.
+  function keepOff(name, pts) { const l = pts.length > 1 ? PMRoute.sample(pts, 20) : pts, at = [...new Set([.25, .5, .75].map(u => l[Math.min(l.length - 1, Math.floor(l.length * u))]))]; bar({ name, kind: 'street', polys: at.map(c => { const P = PMRoute.plane(c); return [[-15, -15], [15, -15], [15, 15], [-15, 15]].map(x => P.from(x)).map(p => [+p.lat.toFixed(6), +p.lon.toFixed(6)]); }) }); }
   // A street by a point on it
   async function street(p) {
     Q.tap = false; Q.say = ''; Q.busy = true; ST.mapDrawer = 'tour'; ST.pick = null; E.render(); let ways = null; try { ways = await E.osm(PMRoute.box([p], 2000)); } catch (e) { /* told below */ } Q.busy = false; const s = ways && PMTour.street(ways, p);
@@ -94,12 +106,12 @@
     const row = (p, i) => { const g = p.pass && !PL.busy ? PMTour.gap(line, p.pass) : null, far = g && g.d > p.pass.near + 10; return `<div class="tv-place"><span><b>${i + 1}. <bdi>${esc(p.pass ? called(p.pass) : t('A point you set', 'נקודה שסימנת'))}</bdi></b><small>${[p.pass?.name && p.pass.kind ? esc(p.pass.kind) : '', g ? `${far ? '<b class="tv-late">' : ''}${g.d < 5 ? t('right beside it', 'ממש לידו') : t(`passes ${fmtDist(g.d)} from it`, `עובר במרחק ${fmtDist(g.d)} ממנו`)}${far ? '</b>' : ''}` : ''].filter(Boolean).join(', ')}</small></span>${btn(`data-tr-up="${i}" aria-label="${t('Earlier', 'מוקדם יותר')}"${i ? '' : ' disabled'}`, '↑')}${btn(`data-tr-down="${i}" aria-label="${t('Later', 'מאוחר יותר')}"${i < mid.length - 1 ? '' : ' disabled'}`, '↓')}${btn(`data-tr-off="${i}"`, t('Remove', 'הסר'))}</div>`; };
     const r = PL.r, bad = warn();
     return `<p><b><bdi>${r ? fmtDist(r.m) : '…'}</bdi></b>${r ? `, <bdi>${fmtMin(r.sec)}</bdi>` : ''}${PL.busy ? ` ${t('working it out…', 'מחשב…')}` : ''}${bad ? ` <b class="tv-late">${bad}</b>` : ''}</p>
+      <div class="tr-look" role="search"><input id="tr-word" type="search" enterkeyhint="search" autocomplete="off" aria-label="${t('What to pass or avoid', 'במה לעבור או ממה להימנע')}" placeholder="${t('A kind, a name or a street', 'סוג, שם או רחוב')}" value="${esc(Q.word)}">${btn(`id="tr-find" class="pri"${Q.busy ? ' disabled' : ''}`, Q.busy ? t('Looking…', 'מחפש…') : t('Find', 'חיפוש'))}</div><div class="fd-chips" id="tr-tips">${tipsHtml()}</div>
+      ${Q.err ? late(Q.err) : ''}
+      ${Q.l ? Q.l.length ? Q.l.map(foundHtml).join('') + `${Q.l.length > 1 && !Q.l.some(q => q.tags?.highway) ? acts(btn('data-tr-shunall="1"', t(`Avoid all ${Q.l.length}`, `להימנע מכל ה־${Q.l.length}`))) : ''}${Q.est === 'line' ? late(t('The roads did not come, so the added length is by straight lines.', 'הדרכים לא התקבלו, ולכן התוספת היא לפי קווים ישרים.')) : ''}${Q.part ? note(t('With no signal only the saved area was looked through.', 'ללא רשת נבדק רק האזור השמור.')) : ''}${Q.rest ? note(t(`${Q.rest} more are farther off and are not shown.`, `${Q.rest} נוספים רחוקים יותר ואינם מוצגים.`)) : ''}${Q.full ? note(t('There may be more than came. Look nearer to the route to get them all.', 'ייתכן שיש יותר ממה שהגיע. חפש קרוב יותר לדרך כדי לקבל את כולם.')) : ''}` : `<p role="status">${t('None on the map there.', 'אין במפה כאלה שם.')}</p>` : ''}
+      <div class="tv-flds">${fld(t('Pass within, or keep away by', 'לעבור בתוך, או להתרחק'), sel('tr-near', Q.near = pick(NEAR(), Q.near), NEAR().map(m => [m, fmtDist(m)])))}${fld(t('Look this far from the route', 'לחפש עד מרחק זה מהדרך'), sel('tr-wide', Q.wide = pick(WIDE(), Q.wide), WIDE().map(m => [m, fmtDist(m)])))}</div>
       <h4>${t('The route passes', 'הדרך עוברת ב')}</h4>${mid.length ? mid.map(row).join('') : `<p>${t('Nothing chosen yet.', 'עדיין לא נבחר דבר.')}</p>`}
       ${mid.length > 1 ? `<div class="tv-seg" role="group" aria-label="${t('The order', 'הסדר')}">${btn(`data-tr-order="best" aria-pressed="${PL.order !== 'mine'}"`, t('Shortest order', 'הסדר הקצר'))}${btn(`data-tr-order="mine" aria-pressed="${PL.order === 'mine'}"`, t('My order', 'הסדר שלי'))}</div>` : ''}${Q.say ? late(Q.say) : ''}
-      <h4>${t('Add a place', 'הוספת מקום')}</h4>
-      <div class="tv-flds">${fld(t('Any', 'כל'), sel('tr-kind', Q.kind, KINDS.map(T => [T.id, esc(word(T))])))}${fld(t('or by its name', 'או לפי שם'), `<input id="tr-word" type="search" enterkeyhint="search" autocomplete="off" value="${esc(Q.word)}">`)}${fld(t('Pass within', 'לעבור בתוך'), sel('tr-near', Q.near = pick(NEAR(), Q.near), NEAR().map(m => [m, fmtDist(m)])))}${fld(t('Look this far from the route', 'לחפש עד מרחק זה מהדרך'), sel('tr-wide', Q.wide = pick(WIDE(), Q.wide), WIDE().map(m => [m, fmtDist(m)])))}</div>
-      ${acts(btn(`id="tr-find"${Q.busy ? ' disabled' : ''}`, Q.busy ? t('Looking…', 'מחפש…') : t('Find', 'חיפוש'), true))}${Q.err ? late(Q.err) : ''}
-      ${Q.l ? Q.l.length ? Q.l.map(foundHtml).join('') + `${Q.est === 'line' ? late(t('The roads did not come, so the added length is by straight lines.', 'הדרכים לא התקבלו, ולכן התוספת היא לפי קווים ישרים.')) : ''}${Q.part ? note(t('With no signal only the saved area was looked through.', 'ללא רשת נבדק רק האזור השמור.')) : ''}${Q.rest ? note(t(`${Q.rest} more are farther off and are not shown.`, `${Q.rest} נוספים רחוקים יותר ואינם מוצגים.`)) : ''}${Q.full ? note(t('There may be more than came. Look nearer to the route to get them all.', 'ייתכן שיש יותר ממה שהגיע. חפש קרוב יותר לדרך כדי לקבל את כולם.')) : ''}` : `<p role="status">${t('None on the map there.', 'אין במפה כאלה שם.')}</p>` : ''}
       ${avoidHtml()}
       ${acts(btn('data-tv-drawer="ways"', t('Highways, tolls, trails', 'כבישים מהירים, אגרה, שבילים')), btn('data-tv-drawer="three"', t('Keep this route', 'שמירת הדרך')))}
       ${note(t('Places: OpenStreetMap contributors. What no one has entered there is not found. Distances are from the outline of a place to the route. By name, only the part of the map along the route is asked about.', 'מקומות: תורמי OpenStreetMap. מה שאיש לא הזין שם לא יימצא. המרחקים הם משפת המקום אל הדרך. בחיפוש לפי שם נשאל רק על חלק המפה שלאורך הדרך.'))}`;
@@ -107,11 +119,11 @@
   // One place that was found, with what it adds
   function foundHtml(q, i) {
     const a = q.add, more = a ? [`+<bdi>${fmtDist(a.m)}</bdi>`, a.sec != null && a.sec >= 30 ? `+<bdi>${fmtMin(a.sec)}</bdi>` : ''].filter(Boolean).join(', ') : `<b class="tv-late">${t(`no road within ${fmtDist(Q.near)} of it`, `אין דרך במרחק ${fmtDist(Q.near)} ממנו`)}</b>`;
-    return `<div class="tv-place"><span><b><bdi>${esc(called(q))}</bdi></b><small>${more}</small></span>${btn(`data-tr-show="${i}"`, t('Show', 'הצג'))}${a ? btn(`data-tr-pass="${i}"`, t('Pass it', 'לעבור בו'), true) : ''}</div>`;
+    return `<div class="tv-place"><span><b><bdi>${esc(called(q))}</bdi></b><small>${more}</small></span>${btn(`data-tr-show="${i}"`, t('Show', 'הצג'))}${btn(`data-tr-shun="${i}"`, t('Avoid', 'להימנע'))}${a ? btn(`data-tr-pass="${i}"`, t('Pass', 'לעבור'), true) : ''}</div>`;
   }
   // What is avoided
   function avoidHtml() {
-    return `<h4>${t('The route avoids', 'הדרך נמנעת מ')}</h4>${avoid().map(q => `<div class="tv-place"><span><b><bdi>${esc(q.name)}</bdi></b><small>${q.kind === 'street' ? t('not along it; crossing it is allowed', 'לא לאורכו; חצייתו מותרת') : t('nothing goes through it', 'אין מעבר בתוכו')}</small></span>${btn(`data-tr-unbar="${q.id}"`, t('Remove', 'הסר'))}</div>`).join('')}${acts(btn('data-tr-area="1"', t('Draw an area', 'ציור שטח')), btn('data-tr-street="1"', t('Tap a street', 'הקשה על רחוב')))}`;
+    return `<h4>${t('The route avoids', 'הדרך נמנעת מ')}</h4>${avoid().map(q => `<div class="tv-place"><span><b><bdi>${esc(q.name)}</bdi></b><small>${q.kind === 'street' ? t('not along it; crossing it is allowed', 'לא לאורכו; חצייתו מותרת') : q.near ? t(`kept ${fmtDist(q.near)} away where it is small`, `מרחק ${fmtDist(q.near)} ממנו כשהוא קטן`) : t('nothing goes through it', 'אין מעבר בתוכו')}</small></span>${btn(`data-tr-unbar="${q.id}"`, t('Remove', 'הסר'))}</div>`).join('')}${acts(btn('data-tr-area="1"', t('Draw an area', 'ציור שטח')), btn('data-tr-street="1"', t('Tap a street', 'הקשה על רחוב')))}`;
   }
 
   // ---------- three routes ----------
@@ -150,8 +162,9 @@
   // ---------- the buttons ----------
   function bind(el) {
     const all = (k, f) => el.querySelectorAll(`[data-tr-${k}]`).forEach(b => { b.onclick = () => f(b.getAttribute(`data-tr-${k}`), b); }), on = (id, ev, f) => { const b = el.querySelector(id); if (b) b[ev] = f; };
-    on('#tr-kind', 'onchange', e => { Q.kind = e.target.value; Q.word = ''; Q.l = null; keepQ(); E.render(); }); on('#tr-near', 'onchange', e => { Q.near = +e.target.value; Q.l = null; keepQ(); E.render(); }); on('#tr-wide', 'onchange', e => { Q.wide = +e.target.value; Q.l = null; keepQ(); E.render(); });
-    on('#tr-word', 'oninput', e => { Q.word = e.target.value; }); on('#tr-word', 'onkeydown', e => { if (e.key === 'Enter') { e.preventDefault(); find(); } }); on('#tr-find', 'onclick', find);
+    on('#tr-near', 'onchange', e => { Q.near = +e.target.value; Q.l = null; keepQ(); E.render(); }); on('#tr-wide', 'onchange', e => { Q.wide = +e.target.value; Q.l = null; keepQ(); E.render(); });
+    on('#tr-word', 'oninput', e => { Q.word = e.target.value; Q.kind = ''; const d = el.querySelector('#tr-tips'); if (d) d.innerHTML = tipsHtml(); }); on('#tr-tips', 'onclick', e => { const b = e.target.closest('[data-tr-k]'); if (!b) return; const T = KINDS.find(q => q.id === b.dataset.trK); if (T) { Q.kind = T.id; Q.word = word(T); } find(); });
+    el.querySelectorAll('[data-tr-shun]').forEach(b => { b.onclick = () => shun([Q.l[b.dataset.trShun]]); }); on('[data-tr-shunall]', 'onclick', () => shun(Q.l)); on('#tr-word', 'onkeydown', e => { if (e.key === 'Enter') { e.preventDefault(); find(); } }); on('#tr-find', 'onclick', find);
     all('show', i => { const q = Q.l[i]; E.fit([...E.line(), ...q.shape.flat().map(x => ({ lat: x[0], lon: x[1] }))]); E.draw(); }); all('pass', i => pass(Q.l[i]));
     const mid = f => { const l = mine(), m = l.slice(1, -1); f(m); renew([l[0], ...m, l[l.length - 1]]); E.render(); }; all('off', i => mid(m => m.splice(i, 1))); all('up', i => { PL.order = 'mine'; mid(m => m.splice(i - 1, 2, m[i], m[i - 1])); }); all('down', i => { PL.order = 'mine'; i = +i; mid(m => m.splice(i, 2, m[i + 1], m[i])); });
     all('order', k => { PL.order = k; E.keep(); if (k === 'best') sort(); E.render(); });
@@ -163,5 +176,5 @@
   }
   // The sheets and their titles
   const SHEETS = { tour: [() => t('Pass and avoid', 'לעבור ולהימנע'), tourHtml], three: [() => t('Three routes', 'שלוש דרכים'), threeHtml] };
-  return { SHEETS, bind, draw, touch, busy, dock, warn, switchHtml, others, avoid, state: Q, kept: () => K3 };
+  return { SHEETS, keepOff, bind, draw, touch, busy, dock, warn, switchHtml, others, avoid, state: Q, kept: () => K3 };
 });
