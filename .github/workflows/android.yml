@@ -61,14 +61,20 @@ jobs:
           # the key, base64 of a PKCS12 file, and its password: secrets of the repository, both optional
           KEY: ${{ secrets.MAP_KEY }}
           MAP_KEY_PASSWORD: ${{ secrets.MAP_KEY_PASSWORD }}
+          # the fingerprint of the key's certificate. It is no secret: it stands in every signed APK
+          CERT: 413c060e5cdb06cad9a56ba7e457b92cf93e76e2e050382b7b05dd051eb3a414
         run: |
           chmod +x gradlew
           name=map-unsigned.apk
-          if [ -n "$KEY" ]; then export MAP_KEY_FILE="$RUNNER_TEMP/map.p12"; echo "$KEY" | base64 -d > "$MAP_KEY_FILE"; name=map.apk; fi
+          if [ -n "$KEY" ]; then export MAP_KEY_FILE="$RUNNER_TEMP/map.p12"; echo "$KEY" | base64 -di > "$MAP_KEY_FILE"; name=map.apk; fi
           unset KEY
           ./gradlew --no-daemon assembleRelease
           rm -f "${MAP_KEY_FILE:-}"
           mkdir -p ../dist && cp app/build/outputs/apk/release/app-release*.apk "../dist/$name"
+          # signed with any other key it would not install over the app that is on the phone: then nothing is released
+          if [ "$name" = map.apk ]; then
+            "$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)/apksigner" verify --print-certs ../dist/map.apk | grep -qi "SHA-256 digest: $CERT" || { echo "::error::The APK is not signed with the key of this app. Look at the secrets MAP_KEY and MAP_KEY_PASSWORD."; exit 1; }
+          fi
           # what Android will be told: the name, the number, the permissions
           "$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)/aapt2" dump badging "../dist/$name" | grep -E "^package|permission|launchable"
 
