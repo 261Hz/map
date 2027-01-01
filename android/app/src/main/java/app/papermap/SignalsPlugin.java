@@ -67,6 +67,7 @@ public class SignalsPlugin extends Plugin {
 
     /** Between two looks for Wi-Fi, so that Android does not refuse them */
     private static final long LOOK = 31000;
+    private static final long LOOK_OFTEN = 4000;
     /** Between two measurements of distance */
     private static final long RANGE = 2000;
     /** Between two questions about the cells */
@@ -189,7 +190,7 @@ public class SignalsPlugin extends Plugin {
         @SuppressWarnings("deprecation") // the only way to ask for a look; Android has named no other
         public void run() {
             try { wifi().startScan(); } catch (Exception ignored) { /* the last look is used */ }
-            h.postDelayed(this, LOOK);
+            h.postDelayed(this, quick && !held() ? LOOK_OFTEN : LOOK);
         }
     };
     private final Runnable range = new Runnable() {
@@ -322,6 +323,12 @@ public class SignalsPlugin extends Plugin {
         mean.clear();
     }
 
+    /** Whether Android holds Wi-Fi to four looks in two minutes. The user can switch that off in the Developer options */
+    private boolean held() {
+        WifiManager w = wifi();
+        return Build.VERSION.SDK_INT < 30 || w == null || w.isScanThrottleEnabled();
+    }
+
     /** {on}: listen to Bluetooth all the time and tell every second, or as before. Android refuses a sixth beginning within half a minute, so the page does not switch often. */
     @PluginMethod
     public void quick(PluginCall call) {
@@ -332,9 +339,14 @@ public class SignalsPlugin extends Plugin {
                 if (on) {
                     deafNear();
                     listenNear();
+                    h.removeCallbacks(look);
+                    if (quick && !held()) h.post(look);
+                    else h.postDelayed(look, LOOK);
                 }
             }
-            call.resolve();
+            JSObject r = new JSObject();
+            r.put("held", held());
+            call.resolve(r);
         });
     }
 
@@ -384,6 +396,15 @@ public class SignalsPlugin extends Plugin {
                 o.put("mhz", q.frequency);
                 o.put("can", can);
                 o.put("t", clock(q.timestamp / 1000));
+                // how many are connected to it, where it says so (802.11, element 11, "BSS Load": two bytes, the lower first)
+                if (Build.VERSION.SDK_INT >= 30) {
+                    for (ScanResult.InformationElement e : q.getInformationElements()) {
+                        if (e.getId() != 11 || e.getBytes().remaining() < 5) continue;
+                        java.nio.ByteBuffer b = e.getBytes().duplicate();
+                        o.put("busy", (b.get() & 255) | (b.get() & 255) << 8);
+                        break;
+                    }
+                }
                 l.put(o);
             }
             JSObject r = new JSObject();

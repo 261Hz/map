@@ -7666,8 +7666,8 @@ ar: جرّبه بجانب طريق
 en: An empty picture does not mean an empty road. Many cars and people send nothing, and one phone alone notices almost no car before it passes.
 ar: الصورة الفارغة لا تعني أن الطريق خالٍ. كثير من السيارات والناس لا يرسلون شيئًا، والهاتف الواحد وحده لا يكاد يلاحظ سيارة قبل مرورها.
 
-en: Distances are by strength: two in three lie within the bounds. A pocket or a wall makes a sender look farther. Speed is that toward you or away. Wi-Fi is looked for four times in two minutes, which is too seldom for speed. The numbers on the rings are senders whose side is not known.
-ar: المسافات بحسب القوة: اثنتان من كل ثلاث تقعان ضمن الحدود. الجيب أو الجدار يجعل المرسل يبدو أبعد. السرعة هي نحوك أو بعيدًا عنك. يُبحث عن Wi-Fi أربع مرات في دقيقتين، وهذا قليل جدًا لمعرفة السرعة. الأرقام على الحلقات هي أجهزة لا تُعرف جهتها.
+en: Distances are by strength: two in three lie within the bounds. A pocket or a wall makes a sender look farther. Speed is that toward you or away. The numbers on the rings are senders whose side is not known.
+ar: المسافات بحسب القوة: اثنتان من كل ثلاث تقعان ضمن الحدود. الجيب أو الجدار يجعل المرسل يبدو أبعد. السرعة هي نحوك أو بعيدًا عنك. الأرقام على الحلقات هي أجهزة لا تُعرف جهتها.
 
 en: No other phone has this page open yet.
 ar: لا يوجد هاتف آخر فتح هذه الصفحة بعد.
@@ -7746,3 +7746,9 @@ ar: في الجدول لكل جهاز رقم ترتيبي فقط، بلا عنو
 
 en: Around you now
 ar: حولك الآن
+
+en: connected to it
+ar: متصلون بها
+
+en: Android looks for Wi-Fi only four times in two minutes, too seldom to tell who comes closer. In Android’s Developer options, turn off “Wi-Fi scan throttling”, and it is looked for every four seconds while this page is open.
+ar: لا يبحث Android عن Wi-Fi إلا أربع مرات في دقيقتين، وهذا أقل من أن يُعرف من يقترب. أوقف «تقييد البحث عن شبكات Wi-Fi» في خيارات المطوّرين، فيُبحث عنها كل أربع ثوانٍ ما دامت هذه الصفحة مفتوحة.

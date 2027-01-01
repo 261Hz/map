@@ -9,7 +9,7 @@
 })(typeof self !== 'undefined' ? self : this, function (E) {
   'use strict';
   const { t, esc, ST, fmtDist } = E, A = PMAround, B = A.book(), OPEN = ['around', 'twophones', 'roadtest'];
-  const S = { tick: 0, seen: 0, quick: false, from: 0, way: [], turn: null, turned: null, all: false }, P2 = { mine: new Map(), them: new Map(), lag: {}, l: [], from: 0, sent: 0 }, REC = { on: false, log: null, r: null, no: new Map() };
+  const S = { tick: 0, seen: 0, quick: false, from: 0, way: [], turn: null, turned: null, all: false, held: true }, P2 = { mine: new Map(), them: new Map(), lag: {}, l: [], from: 0, sent: 0 }, REC = { on: false, log: null, r: null, no: new Map() };
   const KIND = { phone: () => t('Phone', 'טלפון'), computer: () => t('Computer', 'מחשב'), watch: () => t('Watch', 'שעון'), screen: () => t('Screen', 'מסך'), glasses: () => t('Glasses', 'משקפיים'), tag: () => t('Tag', 'תג'), audio: () => t('Headphones or speaker', 'אוזניות או רמקול'), sport: () => t('Sport sensor', 'חיישן ספורט'), bike: () => t('Bicycle sensor', 'חיישן אופניים'), car: () => t('Vehicle', 'כלי רכב') };
   const open = () => OPEN.includes(ST.mapDrawer), moving = () => { const f = ST.fix; return !!f && Date.now() - f.t < 5000 && f.speed > .8; };
 
@@ -23,7 +23,7 @@
   function wake() { S.seen = Date.now(); if (!S.from) S.from = Date.now(); if (S.tick) return; S.tick = setInterval(beat, 1000); beat(); }
   function beat() {
     const now = Date.now(); if (open() || REC.on) S.seen = now; if (now - S.seen > 20000 || !E.listening()) { if (S.quick) { S.quick = false; E.quick(false); } if (now - S.seen > 20000) { clearInterval(S.tick); S.tick = 0; S.from = 0; P2.from = 0; P2.mine.clear(); P2.them.clear(); S.turn = null; B.clear(); } return; }
-    if (!S.quick) { S.quick = true; E.quick(true); S.from = now; } const f = ST.fix; if (f && !f.suspect && f.acc <= 30 && now - f.t < 3000 && f.t !== S.way[S.way.length - 1]?.t) { S.way.push({ lat: f.lat, lon: f.lon, t: f.t }); while (S.way.length && now - S.way[0].t > 45000) S.way.shift(); }
+    if (!S.quick) { S.quick = true; Promise.resolve(E.quick(true)).then(r => { if (r && r.held === false) S.held = false; }); S.from = now; } const f = ST.fix; if (f && !f.suspect && f.acc <= 30 && now - f.t < 3000 && f.t !== S.way[S.way.length - 1]?.t) { S.way.push({ lat: f.lat, lon: f.lon, t: f.t }); while (S.way.length && now - S.way[0].t > 45000) S.way.shift(); }
     if (S.turn && (S.turn.turned() >= 1 && now - S.turnAt > 20000 || now - S.turnAt > 90000)) { const r = S.turn.read(), part = S.turn.turned(); for (const [id, q] of r) B.side(id, q.a, q.err, now); S.turned = { n: r.size, part }; S.turn = null; }
     if (REC.on && now - REC.log.from > 600000) recStop(); if (ST.mapDrawer === 'twophones') both(now); redraw();
   }
@@ -41,7 +41,7 @@
   const near = m => fmtDist(m < 10 ? Math.max(1, Math.round(m)) : m), span = (a, b) => `<bdi>${near(a)}</bdi> ${t('to', 'עד')} <bdi>${near(b)}</bdi>`;
   function line(q) {
     const face = E.heading(), side = q.az && face != null ? SIDE(q.az.a - face) : ''; const kind = q.kind === 'wifi' ? 'Wi-Fi' : 'Bluetooth';
-    return `<div class="ar-l${q.trend === 'closer' ? ' ar-hot' : ''}"><span><b><bdi>${nameOf(q)}</bdi></b><small>${kind}${q.trend ? `, ${WAY[q.trend]()}` : `, ${t('listening…', 'מאזין…')}`}${q.v ? ` <bdi>${E.speed(q.v.lo)}</bdi> ${t('to', 'עד')} <bdi>${E.speed(q.v.hi)}</bdi>` : ''}${side ? `, ${side} ±<bdi>${Math.round(q.az.err)}°</bdi>` : ''}</small></span><span class="nr-m"><b><bdi>${q.d.sure ? '' : '≈ '}${near(q.d.m)}</bdi></b><small>${span(q.d.lo, q.d.hi)}</small></span></div>`;
+    return `<div class="ar-l${q.trend === 'closer' ? ' ar-hot' : ''}"><span><b><bdi>${nameOf(q)}</bdi></b><small>${kind}${q.trend ? `, ${WAY[q.trend]()}` : `, ${t('listening…', 'מאזין…')}`}${q.v ? ` <bdi>${E.speed(q.v.lo)}</bdi> ${t('to', 'עד')} <bdi>${E.speed(q.v.hi)}</bdi>` : ''}${q.busy != null ? `, ${t('connected to it', 'מחוברים אליו')}: <bdi>${q.busy}</bdi>` : ''}${side ? `, ${side} ±<bdi>${Math.round(q.az.err)}°</bdi>` : ''}</small></span><span class="nr-m"><b><bdi>${q.d.sure ? '' : '≈ '}${near(q.d.m)}</bdi></b><small>${span(q.d.lo, q.d.hi)}</small></span></div>`;
   }
 
   // ---------- the picture from above ----------
@@ -76,7 +76,7 @@
       <h4>${t('Which side they are on', 'באיזה צד הם')}</h4><p>${t('Hold the phone upright close to your chest, screen toward you, and turn once about yourself in some 40 seconds. Your body weakens each signal when it is behind you. It works for what stands still, by Bluetooth.', 'החזק את הטלפון זקוף צמוד לחזה, כשהמסך אליך, והסתובב פעם אחת סביב עצמך במשך כ־40 שניות. הגוף מחליש כל אות כשהוא מאחוריך. פועל לגבי מה שעומד במקומו, ב־Bluetooth.')}</p><div id="ar-turn">${turnHtml()}</div>${acts(btn('data-ar-turn="1"', S.turn ? t('Stop', 'עצור') : S.turned ? t('Once more', 'שוב') : t('Begin the turn', 'התחל את הסיבוב'), true))}
       <h4>${t('More exact', 'מדויק יותר')}</h4>${acts(btn('data-ar-go="twophones"', t('Speed with two phones', 'מהירות בשני טלפונים')), btn('data-ar-go="roadtest"', t('Try it by a road', 'ניסוי ליד כביש')))}
       ${late(t('An empty picture does not mean an empty road. Many cars and people send nothing, and one phone alone notices almost no car before it passes.', 'תמונה ריקה אינה אומרת שהדרך ריקה. מכוניות ואנשים רבים אינם משדרים דבר, וטלפון אחד לבדו כמעט אינו מבחין במכונית לפני שהיא חולפת.'))}
-      <p class="small dim">${t('Distances are by strength: two in three lie within the bounds. A pocket or a wall makes a sender look farther. Speed is that toward you or away. Wi-Fi is looked for four times in two minutes, which is too seldom for speed. The numbers on the rings are senders whose side is not known.', 'המרחקים הם לפי עוצמה: שניים מכל שלושה נמצאים בתוך הטווח. כיס או קיר גורמים למשדר להיראות רחוק יותר. המהירות היא אליך או ממך. Wi-Fi נסרק ארבע פעמים בשתי דקות, מעט מדי בשביל מהירות. המספרים על הטבעות הם משדרים שצדם אינו ידוע.')}</p>`;
+      <p class="small dim">${t('Distances are by strength: two in three lie within the bounds. A pocket or a wall makes a sender look farther. Speed is that toward you or away. The numbers on the rings are senders whose side is not known.', 'המרחקים הם לפי עוצמה: שניים מכל שלושה נמצאים בתוך הטווח. כיס או קיר גורמים למשדר להיראות רחוק יותר. המהירות היא אליך או ממך. המספרים על הטבעות הם משדרים שצדם אינו ידוע.')}</p>${S.held ? `<p class="small dim">${t('Android looks for Wi-Fi only four times in two minutes, too seldom to tell who comes closer. In Android’s Developer options, turn off “Wi-Fi scan throttling”, and it is looked for every four seconds while this page is open.', 'Android סורק Wi-Fi רק ארבע פעמים בשתי דקות, מעט מכדי לומר מי מתקרב. באפשרויות המפתחים של Android, כבה את „ויסות סריקת Wi-Fi”, והסריקה תיעשה כל ארבע שניות כל עוד דף זה פתוח.')}</p>` : ''}`;
   }
 
   // ---------- two phones ----------

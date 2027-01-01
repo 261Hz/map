@@ -8,7 +8,7 @@
  */
 (function (root, f) { if (typeof module === 'object' && module.exports) module.exports = f(); else root.PMAround = f(); })(typeof self !== 'undefined' ? self : this, function () {
   'use strict';
-  const D = Math.PI / 180, KEEP = 40000, SPAN = 8000, ALIKE = Math.sqrt(3), N = [2, 3.5], MID = 2.7; // ALIKE: readings half alike from second to second widen the scatter of a slope; N: dB/10 for ten times as far, in the open and past walls and bodies
+  const D = Math.PI / 180, KEEP = 40000, SPAN = 8000, SLOW = 20000, ALIKE = Math.sqrt(3), N = [2, 3.5], MID = 2.7; // ALIKE: readings half alike from second to second widen the scatter of a slope; N: dB/10 for ten times as far, in the open and past walls and bodies
   const ONE = -59, LOOSE = 12; // dBm at a meter of an ordinary Bluetooth sender, and the scatter when its power is not told: antennas and pockets differ by that much
   const WITH = 250; // meters: twice what a phone's Bluetooth or a car's Wi-Fi reaches on a street, in front and behind
   // What a sender says it is: the group of its appearance, by Bluetooth's Assigned Numbers, 2.6
@@ -19,8 +19,8 @@
   /** Bounds of distance by strength, 68 of 100: {m, lo, hi, guess: true} for a sender that tells no power */
   const guess = dbm => { const m = 10 ** ((ONE - dbm) / (10 * MID)), f = 10 ** (LOOSE / (10 * MID)); return { m, lo: m / f, hi: m * f, guess: true }; };
   /** The slope of a strength: {b: dB a second, se, n, span: s, last} over the last eight seconds, or null */
-  function slope(l, now, span = SPAN) {
-    const q = l.filter(p => now - p[0] <= span); if (q.length < 4 || q[q.length - 1][0] - q[0][0] < 3000 || now - q[q.length - 1][0] > 3500) return null; const n = q.length, mt = q.reduce((a, p) => a + p[0], 0) / n, my = q.reduce((a, p) => a + p[1], 0) / n; let xx = 0, xy = 0, rr = 0;
+  function slope(l, now, span = SPAN, age = 3500) {
+    const q = l.filter(p => now - p[0] <= span); if (q.length < 4 || q[q.length - 1][0] - q[0][0] < 3000 || now - q[q.length - 1][0] > age) return null; const n = q.length, mt = q.reduce((a, p) => a + p[0], 0) / n, my = q.reduce((a, p) => a + p[1], 0) / n; let xx = 0, xy = 0, rr = 0;
     for (const [t, y] of q) { const x = (t - mt) / 1000; xx += x * x; xy += x * (y - my); } const b = xy / xx; for (const [t, y] of q) rr += (y - my - b * (t - mt) / 1000) ** 2; const sd = Math.max(1.5, Math.sqrt(rr / Math.max(1, n - 2))); return { b, se: ALIKE * sd / Math.sqrt(xx), n, span: (q[n - 1][0] - q[0][0]) / 1000, last: my + b * (q[n - 1][0] - mt) / 1000 };
   }
   /** Which way: 'closer' | 'away' when the slope stands out three times over and makes 9 dB, which is half or double the distance and more; else 'steady', or null when too little was heard */
@@ -28,21 +28,23 @@
   /** How fast toward or away: {lo, hi} in m/s, by slope and distance. dr/dt = r · b · ln 10 / (10 n) */
   function pace(s, d) { if (!s || !d) return null; const k = Math.LN10 / 10, b = Math.abs(s.b), lo = d.lo * Math.max(0, b - s.se) * k / N[1], hi = Math.min(60, d.hi * (b + s.se) * k / N[0]); return hi > lo ? { lo, hi } : null; }
 
+  // Wi-Fi is looked for every four seconds at most, Bluetooth comes every second: the same number of readings needs a longer time
+  const run = (e, now) => (e.kind === 'wifi' ? slope(e.l, now, SLOW, 9000) : slope(e.l, now));
   /*
    * What is said of one: the same way at two readings in a row, and one that comes is also louder than it was before these eight seconds. Without this, forty phones that lie still would give some hundred false calls in ten minutes (tests/around.test.js).
    */
   function said(e) {
-    const now = e.l[e.l.length - 1][0], s = slope(e.l, now); let r = trend(s); if (r === 'closer' && e.l.some(p => now - p[0] > SPAN && p[1] > s.last - 2)) r = 'steady'; const two = r === e.raw; e.raw = r; e.word = (r === 'closer' || r === 'away') && !two ? 'steady' : r;
+    const now = e.l[e.l.length - 1][0], s = run(e, now), long = e.kind === 'wifi' ? SLOW : SPAN; let r = trend(s); if (r === 'closer' && e.l.some(p => now - p[0] > long && p[1] > s.last - 2)) r = 'steady'; const two = r === e.raw; e.raw = r; e.word = (r === 'closer' || r === 'away') && !two ? 'steady' : r;
   }
 
   function book() {
     const all = new Map(); return {
       /** list: [{id, t, dbm or mean, kind, name, look, co}] */
-      hear(list, kind) { for (const q of list || []) { const y = Number.isFinite(q.mean) ? q.mean : q.dbm; if (!Number.isFinite(y) || !Number.isFinite(q.t)) continue; let e = all.get(q.id); if (!e) all.set(q.id, e = { id: q.id, kind, l: [], az: null }); e.name = q.name || e.name || ''; if (q.look != null) e.look = q.look; if (q.co != null) e.co = q.co; if (!e.l.length || q.t > e.l[e.l.length - 1][0]) { e.l.push([q.t, y]); while (q.t - e.l[0][0] > KEEP) e.l.shift(); said(e); } } },
+      hear(list, kind) { for (const q of list || []) { const y = Number.isFinite(q.mean) ? q.mean : q.dbm; if (!Number.isFinite(y) || !Number.isFinite(q.t)) continue; let e = all.get(q.id); if (!e) all.set(q.id, e = { id: q.id, kind, l: [], az: null }); e.name = q.name || e.name || ''; if (q.look != null) e.look = q.look; if (q.co != null) e.co = q.co; if (q.busy != null) e.busy = q.busy; if (!e.l.length || q.t > e.l[e.l.length - 1][0]) { e.l.push([q.t, y]); while (q.t - e.l[0][0] > KEEP) e.l.shift(); said(e); } } },
       /** What is here now. dist(id): bounds from elsewhere, {m, lo, hi}, or null. gone(t): meters in a straight line that one has come since t; what is still heard after WITH meters travels along, since no such sender reaches so far. Those that come closer stand first, then by distance */
       now(now, dist = () => null, gone = () => 0) {
-        const out = []; for (const [id, e] of all) { const last = e.l[e.l.length - 1]; if (!last || now - last[0] > KEEP) { all.delete(id); continue; } const near = e.l.filter(p => last[0] - p[0] <= 3000), dbm = near.reduce((a, p) => a + p[1], 0) / near.length, d = dist(id) || guess(dbm), s = slope(e.l, now), tr = s ? e.word : null;
-          const along = gone(e.l[0][0]) > WITH && now - last[0] < 5000; out.push({ id, along, kind: e.kind, name: e.name, look: e.look ?? null, co: e.co ?? null, dbm, d, trend: along ? 'along' : tr, v: !along && (tr === 'closer' || tr === 'away') ? pace(s, d) : null, az: e.az && now - e.az.t < 120000 ? e.az : null, age: now - last[0] }); }
+        const out = []; for (const [id, e] of all) { const last = e.l[e.l.length - 1]; if (!last || now - last[0] > KEEP) { all.delete(id); continue; } const near = e.l.filter(p => last[0] - p[0] <= 3000), dbm = near.reduce((a, p) => a + p[1], 0) / near.length, d = dist(id) || guess(dbm), s = run(e, now), tr = s ? e.word : null;
+          const along = gone(e.l[0][0]) > WITH && now - last[0] < 5000; out.push({ id, along, kind: e.kind, name: e.name, look: e.look ?? null, co: e.co ?? null, busy: e.busy ?? null, dbm, d, trend: along ? 'along' : tr, v: !along && (tr === 'closer' || tr === 'away') ? pace(s, d) : null, az: e.az && now - e.az.t < 120000 ? e.az : null, age: now - last[0] }); }
         const w = q => (q.trend === 'closer' ? 0 : 1); return out.sort((a, b) => w(a) - w(b) || a.d.m - b.d.m);
       },
       side(id, az, err, t) { const e = all.get(id); if (e) e.az = { a: az, err, t }; },
