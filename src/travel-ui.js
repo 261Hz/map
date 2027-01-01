@@ -3991,5 +3991,5 @@
 
   // Is one on the way somewhere, recording or searching? Then the screen may stay on
   const underway = () => PL.go != null || ST.recording || !!ST.targetId || !!FIND.state.Q.p || !!EYES?.state.on;
-  return { prefs, wake, lightLeft, underway, finder: FIND, over: OVER, render, homeCard, report, exportFile, onFix, baseSpot, signals: () => SG.b, own: () => ({ r: OWN.r, say: ownSay() }), planRun: () => planChanged(true), roadHtml, state: ST, start, stop, onLeave };
+  return { prefs, wake, lightLeft, underway, eyes: EYES, finder: FIND, over: OVER, render, homeCard, report, exportFile, onFix, baseSpot, signals: () => SG.b, own: () => ({ r: OWN.r, say: ownSay() }), planRun: () => planChanged(true), roadHtml, state: ST, start, stop, onLeave };
 });

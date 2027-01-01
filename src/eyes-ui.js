@@ -7,13 +7,13 @@
   if (typeof module === 'object' && module.exports) module.exports = { make }; else root.PMSee = { make };
 })(typeof self !== 'undefined' ? self : this, function (E) {
   'use strict';
-  const { t, esc, ST, fmtDist } = E, V = { on: false, err: '', cam: null, v: null, w: null, f: PMEyes.follow(), l: [], at: 0, ms: 0, ready: false, busy: false, lens: null, show: false, tick: 0, got: 0, heat: 0, heatAt: 0 };
+  const { t, esc, ST, fmtDist } = E, V = { on: false, err: '', cam: null, v: null, w: null, f: PMEyes.follow(), l: [], at: 0, ms: 0, ready: false, busy: false, lens: null, show: false, tick: 0, got: 0, heat: 0, heatAt: 0, frame: -1, frameAt: 0, again: 0 };
   const KIND = { car: () => t('Car', 'מכונית'), truck: () => t('Truck', 'משאית'), bus: () => t('Bus', 'אוטובוס'), person: () => t('Person', 'אדם'), bike: () => t('Bicycle', 'אופניים'), motor: () => t('Motorcycle', 'אופנוע') };
   const own = () => { const f = ST.fix; return f && !f.suspect && Date.now() - f.t < 3000 && Number.isFinite(f.speed) ? f.speed : null; }, now = () => (V.on && Date.now() - V.at < 1200 ? V.l : []);
 
   // ---------- the camera and the detector ----------
   async function start() {
-    if (V.on) return; Object.assign(V, { on: true, err: '', l: [], ready: false, busy: false, got: 0 }); V.f.clear(); E.render(); let cam;
+    if (V.on) return; Object.assign(V, { on: true, err: '', l: [], ready: false, busy: false, got: 0, frame: -1, frameAt: Date.now() }); V.f.clear(); E.render(); let cam;
     try { cam = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment', width: { ideal: 1280 }, height: { ideal: 720 } }, audio: false }); } catch (e) { V.on = false; V.err = 'cam'; return E.render(); }
     if (!V.on) { cam.getTracks().forEach(q => q.stop()); return; } V.cam = cam; const v = V.v = document.createElement('video'); v.muted = true; v.playsInline = true; v.srcObject = cam; v.play().catch(() => {}); E.lens().then(q => { V.lens = q; });
     V.w = new Worker('eyes/worker.js'); V.w.onerror = () => fail(); V.w.onmessage = ({ data: q }) => { if (q.bad) return fail(q.bad); if (q.ready) { V.ready = true; E.render(); return; } V.busy = false; V.ms = q.ms; take(q); }; clearInterval(V.tick); V.tick = setInterval(look, 60);
@@ -23,7 +23,9 @@
   // One picture at a time, at most eight a second and fewer when the phone is warm, and with pauses of half its own time, so that the phone stays cool
   // Warmth as Android tells it: from 2 (moderate) five pictures a second, from 3 (severe) two, from 4 (critical) the camera is switched off
   const REST = [120, 120, 200, 500]; async function warm() { V.heatAt = Date.now(); const h = await E.heat(); if (!V.on || !Number.isFinite(h)) return; V.heat = h; if (h >= 4) fail('hot'); }
-  async function look() { if (Date.now() - V.heatAt > 5000) warm(); const v = V.v; if (!V.ready || V.busy || document.hidden || !v?.videoWidth || Date.now() - V.got < Math.max(REST[V.heat] || 120, V.ms * 1.5)) return; V.busy = true; V.got = Date.now(); try { const b = await createImageBitmap(v); if (!V.w) return b.close(); V.w.postMessage({ bitmap: b, w: v.videoWidth, h: v.videoHeight, t: V.got }, [b]); } catch (e) { V.busy = false; } }
+  // Some phones' cameras stop on a long drive and say nothing: when no new picture came for three seconds the camera is opened again, and an old picture is never looked at twice
+  function stuck(v) { const n = Date.now(); if (!v || document.hidden) { V.frameAt = n; return false; } if (v.currentTime !== V.frame) { V.frame = v.currentTime; V.frameAt = n; return false; } if (V.ready && n - V.frameAt > 3000) { V.again++; stop(); start(); } return true; }
+  async function look() { if (Date.now() - V.heatAt > 5000) warm(); const v = V.v; if (stuck(v)) return; if (!V.ready || V.busy || document.hidden || !v?.videoWidth || Date.now() - V.got < Math.max(REST[V.heat] || 120, V.ms * 1.5)) return; V.busy = true; V.got = Date.now(); try { const b = await createImageBitmap(v); if (!V.w) return b.close(); V.w.postMessage({ bitmap: b, w: v.videoWidth, h: v.videoHeight, t: V.got }, [b]); } catch (e) { V.busy = false; } }
   // What was found becomes what is there
   function take(q) { const z = PMEyes.lens(V.lens, q.w, q.h), b = PMEyes.read(q.d, q.w, q.h); V.z = z; V.size = [q.w, q.h]; V.l = V.f.step(b, q.t, { W: q.w, H: q.h, F: z.F, Fe: z.e, own: own() }); V.at = Date.now(); paint(); }
 
