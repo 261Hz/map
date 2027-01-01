@@ -1,0 +1,23 @@
+'use strict';
+const test = require('node:test'), assert = require('node:assert'), P = require('../src/planes-core.js');
+const near = (a, b, e, m) => assert.ok(Math.abs(a - b) <= e, `${m || ''} ${a} is not ${b} ± ${e}`);
+// three airplanes as adsb.fi sent them on December 27, 2026 (its own dst in nautical miles and dir in degrees beside them)
+const LIVE = { ac: [{ hex: '4ca2ca', flight: 'EIN5MW  ', r: 'EI-DES', t: 'A320', desc: 'AIRBUS A-320', alt_baro: 37000, alt_geom: 38100, gs: 490.2, track: 107.33, lat: 51.361633, lon: -1.416271, seen_pos: 0, mlat: [], dst: 8.409, dir: 254.2 }, { hex: '408139', flight: 'GCMVV   ', t: 'RV9', alt_baro: 1050, gs: 130, track: 178, lat: 51.438323, lon: -1.293993, seen_pos: 0, mlat: ['gs', 'lat', 'lon'], dst: 4.2, dir: 303.2 }, { hex: '4080e6', flight: 'GHFLW   ', alt_baro: 175, alt_geom: 550, gs: 33.2, track: 226.22, lat: 51.333298, lon: -1.177319, seen_pos: 23.358, dst: 4.098, dir: 168 }] };
+test('airplanes: distance and direction as the antennas’ own list has them', () => { const l = P.around(LIVE, { lat: 51.4, lon: -1.2, h: 100 }); assert.strictEqual(l.length, 3); for (const x of LIVE.ac.slice(0, 2)) { const q = l.find(y => y.hex === x.hex); near(q.km, x.dst * 1.852, .06, x.hex); near(q.az, x.dir, .3, x.hex); } assert(l[0].km <= l[1].km && l[1].km <= l[2].km); assert(l.find(q => q.hex === '408139').mlat && l.find(q => q.hex === '408139').by === 'gauge'); });
+test('airplanes: each is carried on by its age, old ones and those on the ground fall out, and one’s own is left out', () => {
+  const me = { lat: 50, lon: 0, h: 10668, ft: 35000, dir: 90, hex: 'aaa' }, ac = [{ hex: 'aaa', lat: 50, lon: 0, seen_pos: 1, alt_baro: 35000 }, { hex: 'b', lat: 50.5, lon: 0, seen_pos: 36, gs: 500, track: 0, alt_baro: 37000 }, { hex: 'c', lat: 50.1, lon: 0, seen_pos: 90, alt_baro: 37000 }, { hex: 'd', lat: 50.1, lon: 0, seen_pos: 1, alt_baro: 'ground' }, { hex: 'e', lat: 50, lon: .5, seen_pos: 0 }], l = P.around({ ac }, me);
+  assert.deepStrictEqual(l.map(q => q.hex), ['e', 'b']); near(l[1].km, 55.6 + 9.26, .1, 'five miles on in 36 seconds'); near(l[1].turn, -90, .1, 'left'); near(l[1].dh, 609.6, .1); assert.strictEqual(l[1].dhBy, 'gauges'); assert.strictEqual(l[0].dh, null); assert.strictEqual(l[0].el, null); near(l[0].turn, 0, .3);
+  assert.strictEqual(P.around({ ac }, { ...me, hex: '', call: '' }).length, 3); assert.strictEqual(P.around({}, me).length, 0); assert.strictEqual(P.around({ ac }, me, { blind: x => x.hex === 'b' }).length, 1); });
+test('airplanes: the height in the sky counts the round earth', () => { near(P.rise(10, 0, 10000), 45, .1); near(P.rise(357, 0, 10000), 0, .02); near(P.rise(100, 10668, 10668), -.45, .01); const a = P.move({ lat: 10, lon: 179.9 }, 50, 90); assert(a.lon < -179.6); near(P.way({ lat: 10, lon: 179.9 }, a).km, 50, .01); });
+
+test('the wind that airplanes feel: both ways to know it, the turning and the lone one left out, the middle of each layer', () => {
+  const at = (z, x) => ({ hex: 'x', lat: 40.6, lon: -73.9, seen_pos: 2, alt_geom: z, alt_baro: z, mach: .78, ...x }), me = { lat: 40.6, lon: -74 }, kn = v => v / .514444;
+  // flies north through the air at 400, carried east at 100: the wind comes from the west
+  const d = P.felt({ ac: [at(35000, { gs: Math.hypot(400, 100), track: Math.atan2(100, 400) * 180 / Math.PI, tas: 400, true_heading: 0, oat: -55 })] }, me); assert.strictEqual(d.levels.length, 1); near(kn(d.levels[0].u), 100, .01); near(kn(d.levels[0].v), 0, .01); near(d.levels[0].z, 10668, .1); assert.strictEqual(d.levels[0].T, -55);
+  const e = P.felt({ ac: [at(35000, { ws: 90, wd: 270 }), at(35100, { ws: 94, wd: 270 }), at(35200, { ws: 20, wd: 90 }), at(35000, { ws: 90, wd: 270, roll: 20 }), at(5000, { ws: 10, wd: 180, mach: .3, oat: 9 }), at(35000, {}), at(35000, { ws: 90, wd: 270, seen_pos: 200 }), at(null, { ws: 90, wd: 270 })] }, me);
+  assert.strictEqual(e.n, 4); assert.strictEqual(e.levels.length, 2); assert.strictEqual(e.levels[1].n, 2); near(kn(e.levels[1].u), 92, .01); near(kn(e.levels[0].v), 10, .01); assert.strictEqual(e.levels[0].T, null, 'a slow one’s warmth is not taken');
+  assert.deepStrictEqual(P.felt({}, me), { n: 0, levels: [] }); });
+
+test('rescuers by the flight sign or the owner’s name, and nothing else is taken for one', () => {
+  for (const [x, r] of [[{ flight: 'MEDEVAC1' }, 'med'], [{ flight: 'N911XX', ownOp: 'AIR METHODS CORP' }, 'med'], [{ flight: 'HELIMED5' }, 'med'], [{ ownOp: 'CITY OF X POLICE DEPT' }, 'police'], [{ flight: 'RESCUE21' }, 'resc'], [{ ownOp: 'US COAST GUARD' }, 'resc'], [{ flight: 'TANKER10' }, 'fire'], [{ flight: 'DAL123', ownOp: 'DELTA AIR LINES' }, ''], [{ ownOp: 'MEDICARE LEASING' }, ''], [{}, '']]) assert.strictEqual(P.role(x), r, JSON.stringify(x));
+});

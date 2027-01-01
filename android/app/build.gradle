@@ -1,0 +1,53 @@
+// How the Android app is put together from the page (www/) and the phone's own side (src/main/java)
+apply plugin: 'com.android.application'
+
+android {
+    namespace = "app.papermap"
+    compileSdk = rootProject.ext.compileSdkVersion
+    // BRouter's code lies beside the app, as its authors wrote it
+    sourceSets { main { java.srcDir '../brouter/java' } }
+    defaultConfig {
+        // The name by which Android knows the app. If it changes, Android takes it for another app, and what you saved stays in the old one.
+        applicationId "app.papermap"
+        minSdkVersion rootProject.ext.minSdkVersion
+        targetSdkVersion rootProject.ext.targetSdkVersion
+        // GitHub gives the number of the build; made at home it is 1
+        versionCode((System.getenv("MAP_BUILD") ?: "1") as int)
+        versionName("1.0.${System.getenv("MAP_BUILD") ?: "0"}")
+    }
+    // only the app's two languages; the libraries bring some eighty
+    androidResources {
+        localeFilters += ['en', 'iw']
+    }
+    // The key that signs the app is never in this repository. Android takes an update only from the same key, so whoever has it can replace the app on a phone.
+    // MAP_KEY_FILE and MAP_KEY_PASSWORD name it when it is there; without them the release is built unsigned and is signed afterwards, elsewhere.
+    def keyFile = System.getenv("MAP_KEY_FILE")
+    signingConfigs {
+        if (keyFile) own {
+            storeFile file(keyFile)
+            storePassword System.getenv("MAP_KEY_PASSWORD")
+            keyAlias "map"
+            keyPassword System.getenv("MAP_KEY_PASSWORD")
+        }
+    }
+    buildTypes {
+        release {
+            if (keyFile) signingConfig signingConfigs.own
+            // R8 throws out what is never used; what it must keep is named in proguard-rules.pro
+            minifyEnabled true
+            shrinkResources true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+    }
+}
+
+dependencies {
+    implementation "androidx.appcompat:appcompat:$rootProject.ext.androidxAppCompatVersion"
+    implementation "androidx.coordinatorlayout:coordinatorlayout:$rootProject.ext.androidxCoordinatorLayoutVersion"
+    implementation "androidx.core:core-splashscreen:$rootProject.ext.coreSplashScreenVersion"
+    implementation "com.google.android.gms:play-services-location:21.4.0" // position and direction as Google Play services join them
+    implementation "androidx.work:work-runtime:2.10.0" // map pictures for use with no signal, fetched in the background and taken up again after a break
+    implementation project(':capacitor-android')
+}
+
+apply from: 'capacitor.build.gradle'

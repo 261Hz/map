@@ -1,0 +1,12 @@
+'use strict';
+const assert = require('node:assert/strict'), G = require('../src/gpx-core.js');
+const xml = G.write({ name: 'walk', t0: Date.UTC(2026, 11, 28, 12), pts: [{ lat: 42.6782, lon: -74.1442, t: Date.UTC(2026, 11, 28, 12), ele: 12.5, acc: 8 }, { lat: 42.679, lon: -74.143, t: Date.UTC(2026, 11, 28, 12, 1) }] });
+assert.match(xml, /<gpx /);
+assert.match(xml, /trkpt lat="42.6782000"/);
+const r = G.read(xml);
+assert.equal(r.ok, true);
+assert.equal(r.pts.length, 2);
+assert.ok(Math.abs(r.pts[0].lat - 42.6782) < 1e-6);
+assert.equal(G.read('not gpx').ok, false);
+assert.equal(G.read('<gpx></gpx>').ok, false);
+console.log('all gpx-core checks passed');

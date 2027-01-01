@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- the name under the icon -->
+    <string name="app_name">Paper Map</string>
+    <string name="title_activity_main">Paper Map</string>
+    <!-- Capacitor looks for these two -->
+    <string name="package_name">app.papermap</string>
+    <string name="custom_url_scheme">app.papermap</string>
+</resources>

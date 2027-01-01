@@ -1,0 +1,5 @@
+// The way of a storm: where it will be, when it comes nearest, and a way pulled by hand
+const test = require('node:test'), assert = require('node:assert'), S = require('../src/storm-core.js');
+test('a storm that goes northeast at 60 km an hour', () => { const q = {lat:40, lon:-75, e:42.43, n:42.43, t:0}, l = S.ticks(q); assert.equal(l.length, 4); const d = S.between(q, l[3]); assert.ok(Math.abs(Math.hypot(d.e, d.n) - 60) < .2); assert.equal(Math.round(S.brg(q)), 45); assert.equal(l[1].t, 30*6e4); });
+test('when it comes nearest', () => { const q = {lat:40, lon:-75, e:60, n:0, t:0}, me = S.move(q, 30, 5), r = S.near(q, me); assert.ok(Math.abs(r.min - 30) < .2); assert.ok(Math.abs(r.km - 5) < .1); assert.equal(S.near(q, S.move(q, -10, 0)), null); assert.equal(S.near({...q, e:0}, me), null); });
+test('the end pulled by hand gives the way back', () => { const q = {lat:46, lon:-114, e:10, n:10, t:0}, r = S.pulled(q, S.move(q, 40, -20)); assert.ok(Math.abs(r.e - 40) < .3 && Math.abs(r.n + 20) < .1); assert.equal(r.by, 'hand'); });

@@ -1,0 +1,65 @@
+# Ways on foot, each with a character of its own. The app sets one of the five words below to 1; with none it weighs all ways nearly alike.
+# Every factor multiplies the length of a piece: 1 is a way one is glad of, 3 counts for three times its length. 10000 is closed.
+---context:global
+assign trails 0    # %trails% | paths and tracks before streets | boolean
+assign quiet  0    # %quiet% | away from streets with traffic | boolean
+assign gentle 0    # %gentle% | little climbing, no steps | boolean
+assign firm   0    # %firm% | paved or packed ground | boolean
+assign marked 0    # %marked% | waymarked walking routes | boolean
+
+assign validForFoot        1
+assign turnInstructionMode 0
+assign pass1coefficient    1.5
+assign pass2coefficient    0
+
+# A meter of climb counts for eight on the level (Naismith's rule, as P. Scarf worked it out: 1 to 7.92); four times that when little climbing is wanted
+assign uphillcost      switch gentle 32 8
+assign downhillcost    switch gentle 16 0
+assign uphillcutoff    1.5
+assign downhillcutoff  1.5
+assign elevationpenaltybuffer 5
+assign elevationmaxbuffer     10
+assign elevationbufferreduce  0
+
+---context:way
+assign sidewalk_    or sidewalk=left|right|both|yes foot=yes|designated
+assign ispath       highway=path|footway|track|bridleway|pedestrian|steps|cycleway
+assign isstreet     highway=residential|living_street|service|unclassified
+assign isbig        highway=secondary|secondary_link|primary|primary_link|trunk|trunk_link
+assign isroute      or route_hiking_iwn=yes or route_hiking_nwn=yes or route_hiking_rwn=yes or route_hiking_lwn=yes or route_hiking_=yes or route_foot_=yes or route_foot_nwn=yes or route_foot_rwn=yes route_foot_lwn=yes
+assign ispaved      surface=paved|asphalt|concrete|paving_stones|fine_gravel|compacted|sett
+assign isrough      surface=unpaved|ground|dirt|earth|grass|sand|mud|gravel|pebblestone
+
+# Closed: motorways, private ground, and paths for which one needs hands or a rope
+assign closed
+  or highway=motorway|motorway_link|via_ferrata
+  or motorroad=yes
+  or foot=no|private|use_sidepath
+  or and foot= access=no|private
+  or sac_scale=alpine_hiking|demanding_alpine_hiking|difficult_alpine_hiking
+     and highway=trunk|trunk_link not sidewalk_
+
+assign turncost     0
+assign initialcost  switch route=ferry 5000 0
+assign initialclassifier switch route=ferry 1 0
+
+# What each kind of way counts for, by character
+assign base
+  if ispath then ( switch highway=steps ( switch gentle 3 1.2 ) 1 )
+  else if isstreet then ( switch trails 2.2 ( switch quiet 1.4 1.1 ) )
+  else if highway=tertiary|tertiary_link then ( multiply ( switch trails 3 ( switch quiet 3 1.3 ) ) ( switch sidewalk_ 1 1.3 ) )
+  else if isbig then ( multiply ( switch trails 5 ( switch quiet 6 1.6 ) ) ( switch sidewalk_ 1 2 ) )
+  else 2
+
+assign ground   if firm then ( if ispaved then 1 else if isrough then 3 else ( switch ispath 1.8 1.1 ) ) else 1
+assign waymark  if marked then ( switch isroute 1 2.5 ) else 1
+
+assign costfactor
+  switch closed 10000
+  switch route=ferry 5
+  switch highway= 10000
+  multiply base multiply ground waymark
+
+---context:node
+assign footaccess switch foot= not access=no|private not foot=no|private
+assign initialcost switch footaccess ( switch highway=traffic_signals ( switch quiet 60 0 ) 0 ) 1000000

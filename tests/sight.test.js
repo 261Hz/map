@@ -1,0 +1,7 @@
+/* How far one can see (src/sight-core.js). The reports are written for the test in the form of the service. */
+const a = require('node:assert'), S = require('../src/sight-core.js'), now = Date.now();
+a.deepStrictEqual(S.causes('+SS BLSA'), ['sandstorm', 'sand']); a.deepStrictEqual(S.causes('-RA BR'), ['rain', 'mist']); a.deepStrictEqual(S.causes('FZFG'), ['fog']); a.deepStrictEqual(S.causes('FU HZ'), ['smoke', 'haze']); a.deepStrictEqual(S.causes('RERA'), []); a.deepStrictEqual(S.causes(null), []); a.deepStrictEqual(S.causes('BLDU VCTS'), ['dust']);
+a.deepStrictEqual(S.far('10+'), { m: 16093, more: true }); a.strictEqual(S.far(0.25).m, 402); a.strictEqual(S.far('1 1/2').m, 2414); a.strictEqual(S.far('1/4').m, 402); a.strictEqual(S.far(''), null); a.strictEqual(S.far(0).m, 0);
+const l = S.reports([{ icaoId: 'OERK', name: 'Riyadh/King Khalid Intl, 01, SA', lat: 24.9, lon: 46.7, obsTime: now / 1000 - 600, visib: 0.5, wxString: 'DS' }, { icaoId: 'X', lat: 1, lon: 1, obsTime: now / 1000 - 9000, visib: 1 }, { icaoId: 'Y', lat: 1, lon: 1, obsTime: now / 1000, visib: '' }], now);
+a.strictEqual(l.length, 1); a.strictEqual(l[0].name, 'Riyadh/King Khalid Intl'); a.deepStrictEqual(l[0].why, ['duststorm']); a.strictEqual(S.grade(l[0].m), 1);
+const h = S.hours({ hourly: { time: [100, 200], visibility: [900, 20000] } }, { hourly: { time: [200], dust: [310], pm2_5: [40], aerosol_optical_depth: [1.1] } }); a.strictEqual(h[0].dust, null); a.strictEqual(h[1].dust, 310); a.strictEqual(h[1].t, 200000);

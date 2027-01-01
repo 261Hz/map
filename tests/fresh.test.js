@@ -1,0 +1,9 @@
+/* The newest clear picture from space (src/fresh-core.js). The answer has the form of the server's of Jan 1, 2027. */
+const a = require('node:assert'), F = require('../src/fresh-core.js');
+const sq = [[[-75, 40], [-73, 40], [-73, 42], [-75, 42], [-75, 40]]], f = (id, t, c, g = sq) => ({ id, geometry: { type: 'Polygon', coordinates: g }, properties: { datetime: t, 'eo:cloud_cover': c } });
+const l = F.read({ features: [f('S2A_MSIL2A_20261227T155651_R054_T18TWL_20261227T203909', '2026-12-27T15:56:51.024000Z', 99.9), f('S2B_MSIL2A_20261230T155659_R054_T18TWL_20261230T175826', '2026-12-30T15:56:59.024000Z', 20.9), f('S2B_MSIL2A_20261220T155659_R054_T18TWL_20261220T175826', '2026-12-20T15:56:59.024000Z', 3), f('S2B_MSIL2A_20261220T155659_R054_T18TWL_20261221T010000', '2026-12-20T15:56:59.024000Z', 3), { id: 'x' }] });
+a.deepStrictEqual(l.map(s => s.day), ['2026-12-30', '2026-12-27', '2026-12-20'], 'newest first, each pass once');
+const p = { lat: 41, lon: -74 }; a.strictEqual(F.best(l, p).day, '2026-12-20', 'the newest clear one'); a.strictEqual(F.best(l.slice(0, 2), p).day, '2026-12-30', 'none clear: the least cloud'); a.strictEqual(F.best(l, { lat: 10, lon: 10 }), null); a.strictEqual(F.days(l, p).length, 3);
+a.ok(F.url(l, '2026-12-30', 13, 2411, 3079).includes('/13/2411/3079@1x?') && F.url(l, '2026-12-30', 13, 2411, 3079).includes('item=S2B_MSIL2A_20261230T155659')); a.strictEqual(F.url(l, '2026-12-30', 13, 0, 0), null, 'no pass there'); a.strictEqual(F.url(l, '', 7, 37, 48), null); a.strictEqual(F.url(null, '', 13, 1, 1), null);
+a.ok(F.url(l, '2026-01-01', 13, 2411, 3079).includes('20261220'), 'a day that did not reach gives way to a clear one'); a.ok(/bbox=-74\.25,40\.45,-73\.75,40\.95/.test(F.askUrl({ lat: 40.6826, lon: -73.9985 }))); a.deepStrictEqual(F.read(null), []);
+a.ok(F.url(l, '2026-12-30', 13, 2411, 3079, 'plants').includes('&assets=B08&assets=B04&assets=B03&asset_bidx=B08%7C1')); console.log('fresh ok');

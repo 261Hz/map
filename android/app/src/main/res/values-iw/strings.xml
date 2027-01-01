@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- the name under the icon, on a phone set to Hebrew -->
+    <string name="app_name">מפת נייר</string>
+    <string name="title_activity_main">מפת נייר</string>
+</resources>

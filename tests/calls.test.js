@@ -1,0 +1,8 @@
+/* Calls that cities publish, on rows as they came on December 31, 2026 (addresses and names changed). */
+const assert = require('node:assert'), C = require('../src/calls-core.js'), now = Date.UTC(2027, 0, 1, 0, 40);
+assert.equal(C.moment('2026-12-31T16:33:00.000', 'America/Los_Angeles'), Date.UTC(2027, 0, 1, 0, 33)); assert.equal(C.moment('2026-07-01T12:00:00.000', 'America/Los_Angeles'), Date.UTC(2026, 6, 1, 19)); assert.equal(C.moment('2027-01-01T00:31:00.000Z', 'UTC'), Date.UTC(2027, 0, 1, 0, 31));
+const s = C.city({ lat: 47.6, lon: -122.33 }); assert.equal(s.name, 'Seattle Fire Department'); assert.equal(C.city({ lat: 41, lon: -74 }), null);
+const row = (type, datetime) => ({ address: '1 Test St', type, datetime, latitude: '47.6', longitude: '-122.3' }), l = C.read(s, [row('Aid Response', '2026-12-31T16:33:00.000'), row('Auto Fire Alarm', '2026-12-31T16:20:00.000'), row('Rescue Automobile', '2026-12-31T16:30:00.000'), row('Brush Fire', '2026-12-31T10:00:00.000'), { type: 'Car Fire', datetime: '2026-12-31T16:33:00.000' }], now);
+assert.deepEqual(l.map(q => q.what), ['Rescue Automobile', 'Auto Fire Alarm'], 'no medical call, no old one, none without a place');
+const a = C.city({ lat: 30.3, lon: -97.7 }); assert.equal(C.read(a, [{ published_date: '2027-01-01T00:31:00.000Z', issue_reported: 'COLLISN/ LVNG SCN', latitude: '30.4', longitude: '-97.6', address: 'X', agency: 'TRAVIS COUNTY SHERIF' }], now)[0].k, 'road');
+const f = C.city({ lat: 37.78, lon: -122.42 }); assert.equal(C.read(f, [{ received_datetime: '2026-12-31T16:18:55.000', call_type_final_desc: 'MISSING ADULT', agency: 'Police', intersection_name: 'A \\ B', intersection_point: { coordinates: [-122.44, 37.8] } }], now)[0].k, 'police'); console.log('calls: ok');

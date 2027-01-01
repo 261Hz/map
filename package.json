@@ -1,0 +1,28 @@
+{
+  "name": "map",
+  "version": "1.1.0",
+  "private": true,
+  "description": "A map for walking, driving and the field: routes, traffic, land, weather, compass, offline areas",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node scripts/test.mjs",
+    "android": "npm run build && npx cap sync android"
+  },
+  "dependencies": {
+    "@capacitor/android": "^9.2.0",
+    "@capacitor/core": "^9.2.0",
+    "@capacitor/geolocation": "^9.0.0",
+    "@capacitor/share": "^9.0.2",
+    "@photostructure/tz-lookup": "11.8.0",
+    "@rapideditor/country-coder": "6.1.0",
+    "astronomy-engine": "^2.1.19"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^9.2.0",
+    "acorn": "^8.19.2",
+    "acorn-walk": "^8.3.5",
+    "esbuild": "0.28.2",
+    "fzstd": "0.1.1",
+    "hyparquet": "1.35.4"
+  }
+}

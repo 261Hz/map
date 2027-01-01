@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- the icon: a hill drawn by its lines of height, and the arrowhead by which the map shows where you are -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
+    <path android:strokeColor="#8D8C86" android:strokeWidth="1.8" android:pathData="M54,24 C72,23 85,37 84,54 C83,72 70,85 53,84 C35,83 23,70 24,53 C25,36 37,25 54,24 Z"/>
+    <path android:strokeColor="#8D8C86" android:strokeWidth="1.8" android:pathData="M56,32 C68,32 77,42 76,55 C75,68 66,77 53,76 C40,75 31,66 32,53 C33,41 43,32 56,32 Z"/>
+    <path android:fillColor="#F0EFEA" android:pathData="M54,38 L67,69 L54,62.500 L41,69 Z"/>
+</vector>

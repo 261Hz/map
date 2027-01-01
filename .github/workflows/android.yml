@@ -1,0 +1,80 @@
+# Tests the app and builds its APK on every push to main. The newest one is under Releases, "Latest build".
+name: Android APK
+
+on:
+  push:
+    branches: [main]
+    # nothing is built for words alone: the minutes of a private repository are limited
+    paths-ignore: ['**.md']
+  workflow_dispatch:
+
+# a newer push makes the older build useless, so it is stopped
+concurrency:
+  group: apk
+  cancel-in-progress: true
+
+permissions:
+  contents: write # to put the APK under Releases
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+          cache: gradle
+
+      - name: Test and build the page
+        run: |
+          npm ci
+          npm test
+          npm run build
+          npx cap sync android
+
+      # the page in a real browser, with a pretended phone and a pretended network
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Browser tests
+        run: |
+          pip install --quiet playwright pillow numpy
+          export CHROME="$(command -v google-chrome || command -v google-chrome-stable)"
+          for t in position card trust steps voice tour signals crossing ways guide tools calm watch view find ground2 aerial app bars ahead ground hear usual ready arabic deep; do echo "::group::$t"; python tools/ui-tests/$t.py; echo "::endgroup::"; done
+
+      # BRouter and the app's own Router.java, compiled here and run on a small real area; what comes out must be what the other tests use
+      - name: The engine that finds ways
+        run: |
+          sh tools/router-test/run.sh /tmp/ways.json
+          node -e "const a = require('/tmp/ways.json'), b = require('./tests/data/ways.json'); require('assert').deepStrictEqual(a, b)"
+
+      - name: Build the APK
+        working-directory: android
+        env:
+          MAP_BUILD: ${{ github.run_number }}
+          # the key, base64 of a PKCS12 file, and its password: secrets of the repository, both optional
+          KEY: ${{ secrets.MAP_KEY }}
+          MAP_KEY_PASSWORD: ${{ secrets.MAP_KEY_PASSWORD }}
+        run: |
+          chmod +x gradlew
+          name=map-unsigned.apk
+          if [ -n "$KEY" ]; then export MAP_KEY_FILE="$RUNNER_TEMP/map.p12"; echo "$KEY" | base64 -d > "$MAP_KEY_FILE"; name=map.apk; fi
+          unset KEY
+          ./gradlew --no-daemon assembleRelease
+          rm -f "${MAP_KEY_FILE:-}"
+          mkdir -p ../dist && cp app/build/outputs/apk/release/app-release*.apk "../dist/$name"
+          # what Android will be told: the name, the number, the permissions
+          "$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)/aapt2" dump badging "../dist/$name" | grep -E "^package|permission|launchable"
+
+      - name: Put it under Releases
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release delete latest-build --yes --cleanup-tag || true
+          gh release create latest-build dist/*.apk --target "$GITHUB_SHA" --prerelease --title "Latest build" --notes "Build ${{ github.run_number }}. map.apk can be installed; map-unsigned.apk has to be signed first."

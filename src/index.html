@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- viewport-fit=cover lets the map run under the phone's own bars; app.css keeps words and buttons out of them -->
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0e0e0d">
+<title>Paper Map</title>
+<!-- scripts/build.mjs puts the text of every file named below into this one page, so that the app opens with no signal -->
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="app.css">
+<link rel="stylesheet" href="map.css">
+</head>
+<body>
+<main>
+  <!-- the map, the compass, the track and the pages beside them; all of it is drawn by travel-ui.js -->
+  <section id="travelsec" class="wrap"><div id="travelbox" class="notr"></div></section>
+  <!-- the pages of the app itself: first start, settings, copy of your data, diagnostics; drawn by app.js -->
+  <section id="own" class="wrap" hidden></section>
+</main>
+<nav class="tabbar" id="tabbar"></nav>
+
+<!-- Libraries: the sun and the moon, and the time zone of a place -->
+<script src="https://cdn.jsdelivr.net/npm/astronomy-engine@2.1.19/astronomy.browser.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@photostructure/tz-lookup@11.8.0/tz.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@rapideditor/country-coder@6.1.0/dist/country-coder.iife.js"></script>
+<!-- Numbers only: none of these touches the page -->
+<script src="heading-core.js"></script>
+<script src="gnss-core.js"></script>
+<script src="dem-core.js"></script>
+<script src="geoid-core.js"></script>
+<script src="mgrs-core.js"></script>
+<script src="wmm-core.js"></script>
+<script src="gpx-core.js"></script>
+<script src="topo-core.js"></script>
+<script src="aerial-data.js"></script>
+<script src="atlas-data.js"></script>
+<script src="aerial-core.js"></script>
+<script src="tiles-core.js"></script>
+<script src="route-core.js"></script>
+<script src="field-core.js"></script>
+<script src="land-core.js"></script>
+<script src="ground-core.js"></script>
+<script src="roads-core.js"></script>
+<script src="usual-core.js"></script>
+<script src="bus-data.js"></script>
+<script src="bus-core.js"></script>
+<script src="storm-core.js"></script>
+<script src="planes-core.js"></script>
+<script src="baro-core.js"></script>
+<script src="doppler-core.js"></script>
+<script src="pass-core.js"></script>
+<script src="drive-core.js"></script>
+<!-- Fetching, places, warnings, and what the map asks for -->
+<script src="place-core.js"></script>
+<script src="net-core.js"></script>
+<script src="severe-core.js"></script>
+<script src="scope-core.js"></script>
+<script src="alerts-core.js"></script>
+<script src="sight-core.js"></script>
+<script src="retrace-core.js"></script>
+<script src="travel-host.js"></script>
+<script src="backup-core.js"></script>
+<!-- What is seen -->
+<script src="hear-ui.js"></script>
+<script src="travel-core.js"></script>
+<script src="crossing-core.js"></script>
+<script src="card-core.js"></script>
+<script src="trust-core.js"></script>
+<script src="steps-core.js"></script>
+<script src="signals-core.js"></script>
+<script src="fix-core.js"></script>
+<script src="position-ui.js"></script>
+<script src="ways-core.js"></script>
+<script src="ways-ui.js"></script>
+<script src="emergency-data.js"></script>
+<script src="country-core.js"></script>
+<script src="speak-core.js"></script>
+<script src="prompt-core.js"></script>
+<script src="guide-ui.js"></script>
+<script src="junction-core.js"></script>
+<script src="files-core.js"></script>
+<script src="paper-core.js"></script>
+<script src="nmea-core.js"></script>
+<script src="team-core.js"></script>
+<script src="calls-core.js"></script>
+<script src="airroads-entry.mjs"></script>
+<script src="tools-ui.js"></script>
+<script src="atlas-core.js"></script>
+<script src="find-core.js"></script>
+<script src="view-core.js"></script>
+<script src="search-core.js"></script>
+<script src="terrain-core.js"></script>
+<script src="find-ui.js"></script>
+<script src="tour-core.js"></script>
+<script src="bend-core.js"></script>
+<script src="tour-ui.js"></script>
+<script src="ground-ui.js"></script>
+<script src="watch-ui.js"></script>
+<script src="out-core.js"></script>
+<script src="cover-core.js"></script>
+<script src="kit-core.js"></script>
+<script src="hold-core.js"></script>
+<script src="world-core.js"></script>
+<script src="fresh-core.js"></script>
+<script src="vector-core.js"></script>
+<script src="osnma-core.js"></script>
+<script src="gaps-core.js"></script>
+<script src="air-core.js"></script>
+<script src="replay-core.js"></script>
+<script src="ridge-core.js"></script>
+<script src="turn-core.js"></script>
+<script src="deep-ui.js"></script>
+<script src="ready-ui.js"></script>
+<script src="travel-ui.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

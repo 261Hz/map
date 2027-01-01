@@ -1,0 +1,7208 @@
+# Arabic, phrase by phrase. "en:" is the phrase as the code has it and must stay; "ar:" may be changed. {1}, {2} are values that the app puts in.
+
+# ---------- written by the owner ----------
+
+en: in 3 hours
+ar: خلال 3 ساعات
+
+en: Map
+ar: الخريطة
+
+en: Compass
+ar: البوصلة
+
+en: Position
+ar: الموقع
+
+en: Track
+ar: المسار
+
+en: More
+ar: المزيد
+
+en: Pages
+ar: الصفحات
+
+en: Paper Map
+ar: خريطة ورقية
+
+en: A town, an address or coordinates
+ar: مدينة أو عنوان أو إحداثيات
+
+en: Search
+ar: بحث
+
+en: Looking…
+ar: جارٍ البحث…
+
+en: Nothing was found by that name. Try the town alone.
+ar: لم يُعثر على شيء بهذا الاسم. جرّب اسم المدينة وحده.
+
+en: The search did not answer. Check the connection, or type coordinates.
+ar: لم يستجب البحث. تحقّق من الاتصال، أو أدخل الإحداثيات.
+
+en: Where should the map open?
+ar: أين تريد أن تفتح الخريطة؟
+
+en: Your position stays on this phone. To draw the map, its pictures, roads and weather are fetched for the area you look at.
+ar: يبقى موقعك على هذا الهاتف. ولرسم الخريطة، تُحمَّل صور المنطقة التي تنظر إليها وطرقها وبيانات الطقس فيها.
+
+en: Use my position
+ar: استخدام موقعي
+
+en: Asking the phone…
+ar: جارٍ سؤال الهاتف…
+
+en: The phone gave no position. Allow location for this app in the phone’s settings, or search for a place.
+ar: لم يحدّد الهاتف موقعاً. اسمح للتطبيق بالوصول إلى الموقع من إعدادات الهاتف، أو ابحث عن مكان.
+
+en: Degrees
+ar: درجات
+
+en: Degrees, minutes, seconds
+ar: درجات، دقائق، ثوانٍ
+
+en: Grid (MGRS, USNG)
+ar: شبكة (MGRS، USNG)
+
+en: Settings
+ar: الإعدادات
+
+en: Under the map
+ar: أسفل الخريطة
+
+en: How your position is written
+ar: طريقة كتابة موقعك
+
+en: Numbers shown: {1} of {2}
+ar: الأرقام المعروضة: {1} من {2}
+
+en: To show another, take one off first.
+ar: لعرض رقم آخر، أزل أحد الأرقام أولاً.
+
+en: Recording a track
+ar: تسجيل مسار
+
+en: Mark a point as low-confidence when its error is over
+ar: علّم النقطة بأنها منخفضة الثقة عندما يتجاوز خطؤها
+
+en: Never by its error, only when it jumps
+ar: لا تُعلَّم بسبب الخطأ أبداً، بل عند قفزها فقط
+
+en: These points are kept, and marked.
+ar: تُحفَظ هذه النقاط وتُعلَّم.
+
+en: Language and units
+ar: اللغة والوحدات
+
+en: Language
+ar: اللغة
+
+en: Units
+ar: الوحدات
+
+en: By country
+ar: حسب البلد
+
+en: Miles, feet, Fahrenheit
+ar: أميال، أقدام، فهرنهايت
+
+en: Kilometers, meters, Celsius
+ar: كيلومترات، أمتار، مئوية
+
+en: Clock
+ar: الساعة
+
+en: 12 hours
+ar: 12 ساعة
+
+en: 24 hours
+ar: 24 ساعة
+
+en: Map and weather
+ar: الخريطة والطقس
+
+en: Layers
+ar: الطبقات
+
+en: What is drawn on the map, and the traffic key
+ar: ما يُعرض على الخريطة ومفتاح حركة المرور
+
+en: Areas saved for no signal
+ar: مناطق محفوظة للاستخدام دون اتصال
+
+en: Save one, see its size, delete it
+ar: احفظ منطقة، واعرض حجمها، أو احذفها
+
+en: Ask for weather, warnings and radar
+ar: طلب الطقس والتنبيهات والرادار
+
+en: Your data
+ar: بياناتك
+
+en: Copy of your data
+ar: نسخة من بياناتك
+
+en: To keep, or for another phone
+ar: للاحتفاظ بها أو لنقلها إلى هاتف آخر
+
+en: Diagnostics
+ar: التشخيص
+
+en: Build
+ar: الإصدار
+
+en: Where the map opens
+ar: المكان الذي تفتح عنده الخريطة
+
+en: Not chosen yet
+ar: لم يُحدَّد بعد
+
+en: Used until the GPS answers.
+ar: يُستخدم إلى أن يستجيب GPS.
+
+en: One file with your tracks, marks, routes and map settings. Saved map areas and your TomTom key are not in it.
+ar: ملف واحد يضم مساراتك وعلاماتك وطرقك وإعدادات الخريطة. لا يشمل مناطق الخريطة المحفوظة أو مفتاح TomTom الخاص بك.
+
+en: Save a copy
+ar: احفظ نسخة
+
+en: Open a copy
+ar: افتح نسخة
+
+en: A copy made by this app
+ar: نسخة أنشأها هذا التطبيق
+
+en: This file cannot be read. It may have been cut short on its way.
+ar: تعذّرت قراءة هذا الملف. ربما اقتُطع أثناء نقله.
+
+en: This is another kind of file, not a copy from the Map.
+ar: هذا نوع آخر من الملفات، وليس نسخة من هذا التطبيق.
+
+en: This copy was made by a newer version of the app. Update the app first.
+ar: أُنشئت هذه النسخة بإصدار أحدث من التطبيق. حدّث التطبيق أولاً.
+
+en: In the file: marks {1}, track points {2}.
+ar: في الملف: العلامات {1}، ونقاط المسار {2}.
+
+en: Its marks are added to yours. The track, the route and the map settings here are replaced by those in the file.
+ar: ستُضاف علاماته إلى علاماتك. وسيُستبدل المسار والطريق وإعدادات الخريطة هنا بما في الملف.
+
+en: Bring it in
+ar: استيراد
+
+en: There was no room on the phone. Nothing was changed.
+ar: لم تتّسع مساحة الهاتف. لم يتغير شيء.
+
+en: For finding a fault. Your place is in it only to about 10 km. Read it before you send it.
+ar: للمساعدة في العثور على خلل. لا يظهر موقعك فيه إلا بدقة تقارب 10 كم. اقرأه قبل إرساله.
+
+en: Share
+ar: مشاركة
+
+en: The report
+ar: التقرير
+
+en: Position set by another app
+ar: موقع حدّده تطبيق آخر
+
+en: Phone and raw satellites differ by {1}
+ar: يختلف موقع الهاتف عن الموقع المحسوب من الأقمار الصناعية مباشرةً بمقدار {1}
+
+en: GPS and Wi-Fi/cell differ by {1}
+ar: يختلف GPS عن Wi-Fi/شبكة الهاتف بمقدار {1}
+
+en: GPS position jumped
+ar: قفز موقع GPS
+
+en: GPS time differs from the phone
+ar: يختلف وقت GPS عن وقت الهاتف
+
+en: GPS signal: possible interference
+ar: إشارة GPS: احتمال وجود تشويش
+
+en: Raw satellite distances{1}
+ar: المسافات الخام إلى الأقمار الصناعية{1}
+
+en: Wi-Fi and cell{1}
+ar: Wi-Fi وشبكة الهاتف{1}
+
+en: By steps{1}
+ar: بالخطوات{1}
+
+en: {1} steps from {2}{3}
+ar: {1} خطوة من {2}{3}
+
+en: Place you set
+ar: الموقع الذي حددته
+
+en: Last GPS position, {1}
+ar: آخر موقع لـ GPS، {1}
+
+en: Saved place, no GPS yet
+ar: موقع محفوظ، لم يتوفر GPS بعد
+
+en: just now
+ar: الآن
+
+en: {1} days ago
+ar: قبل {1} يوم
+
+en: mi
+ar: ميل
+
+en: km
+ar: كم
+
+en: mph
+ar: ميل/ساعة
+
+en: Ahead
+ar: أمامك
+
+en: Behind
+ar: خلفك
+
+en: Right {1}°
+ar: يميناً {1}°
+
+# ---------- translated by machine; not read yet by anyone who knows the language ----------
+
+en: Distance
+ar: المسافة
+
+en: Miles and feet
+ar: أميال وأقدام
+
+en: Kilometers and meters
+ar: كيلومترات وأمتار
+
+en: Nautical miles and meters
+ar: أميال بحرية وأمتار
+
+en: Speed
+ar: السرعة
+
+en: Miles an hour
+ar: ميل في الساعة
+
+en: Kilometers an hour
+ar: كيلومتر في الساعة
+
+en: Knots
+ar: عقدة
+
+en: Meters a second
+ar: متر في الثانية
+
+en: Height
+ar: الارتفاع
+
+en: Feet
+ar: أقدام
+
+en: Meters
+ar: أمتار
+
+en: Temperature
+ar: الحرارة
+
+en: Fahrenheit
+ar: فهرنهايت
+
+en: Celsius
+ar: مئوية
+
+en: Air pressure
+ar: ضغط الهواء
+
+en: Your position above the numbers
+ar: موقعك فوق الأرقام
+
+en: Two lines
+ar: سطران
+
+en: One line
+ar: سطر واحد
+
+en: Hidden
+ar: مخفي
+
+en: Buttons under the map (Mark, Record, Route, More)
+ar: الأزرار أسفل الخريطة (علامة، تسجيل، طريق، المزيد)
+
+en: Compass over the map
+ar: البوصلة فوق الخريطة
+
+en: A strip
+ar: شريط
+
+en: A dial
+ar: قرص
+
+en: Screen
+ar: الشاشة
+
+en: Keep the screen on
+ar: إبقاء الشاشة مضاءة
+
+en: While following, recording or searching
+ar: أثناء التتبّع أو التسجيل أو البحث
+
+en: Whenever the map is open
+ar: ما دامت الخريطة مفتوحة
+
+en: Whenever the app is open
+ar: ما دام التطبيق مفتوحاً
+
+en: Never, as the phone is set
+ar: أبداً، بحسب ضبط الهاتف
+
+en: A lit screen uses much battery. A track is recorded with the screen off too.
+ar: الشاشة المضاءة تستهلك كثيراً من البطارية. يُسجَّل المسار والشاشة مطفأة أيضاً.
+
+en: Nautical miles, knots, meters
+ar: أميال بحرية، عقد، أمتار
+
+en: Choose each one
+ar: اختر كل وحدة على حدة
+
+en: GPS position stands still while you move
+ar: موقع GPS ثابت بينما أنت تتحرك
+
+en: GPS position moved {1} without you
+ar: تحرّك موقع GPS {1} دون أن تتحرك
+
+en: No name
+ar: بلا اسم
+
+en: {1} ago
+ar: قبل {1}
+
+en: ft
+ar: قدم
+
+en: m
+ar: م
+
+en: NM
+ar: ميل بحري
+
+en: km/h
+ar: كم/ساعة
+
+en: kn
+ar: عقدة
+
+en: m/s
+ar: م/ث
+
+en: Left {1}°
+ar: يساراً {1}°
+
+en: Find a place
+ar: البحث عن مكان
+
+en: Find things
+ar: البحث عن أشياء
+
+en: More maps
+ar: خرائط أخرى
+
+en: My lists
+ar: قوائمي
+
+en: What can be seen
+ar: ما يمكن رؤيته
+
+en: Search for someone
+ar: البحث عن شخص
+
+en: Plan a route
+ar: تخطيط طريق
+
+en: Route card
+ar: بطاقة المسير
+
+en: My places
+ar: أماكني
+
+en: Two maps
+ar: خريطتان
+
+en: Radio signals
+ar: إشارات الراديو
+
+en: Compare ways
+ar: مقارنة الطرق
+
+en: Help nearby
+ar: مساعدة قريبة
+
+en: Direction
+ar: الاتجاه
+
+en: Satellites
+ar: الأقمار الصناعية
+
+en: Sensors
+ar: المستشعرات
+
+en: Fix with no GPS
+ar: تحديد الموقع دون GPS
+
+en: Save an area
+ar: حفظ منطقة
+
+en: By a junction
+ar: بحسب تقاطع
+
+en: Back by
+ar: العودة قبل
+
+en: Share with a group
+ar: المشاركة مع مجموعة
+
+en: Alerts
+ar: التنبيهات
+
+en: Visibility
+ar: مدى الرؤية
+
+en: Animals seen
+ar: حيوانات شوهدت
+
+en: Back by counting
+ar: العودة بالعدّ
+
+en: Files
+ar: الملفات
+
+en: Outside receiver
+ar: مستقبِل خارجي
+
+en: Passing cars
+ar: سيارات عابرة
+
+en: Before you go
+ar: قبل الانطلاق
+
+en: Pack the route
+ar: تحضير الطريق
+
+en: How old is it
+ar: ما عمر البيانات
+
+en: Fuel and charging
+ar: الوقود والشحن
+
+en: Print the map
+ar: طباعة الخريطة
+
+en: When you need it
+ar: عند الحاجة
+
+en: Ways out
+ar: طرق الخروج
+
+en: Find a signal
+ar: البحث عن إشارة
+
+en: On a trail, no GPS
+ar: على درب، دون GPS
+
+en: By the sun
+ar: بالشمس
+
+en: Check the GPS
+ar: فحص GPS
+
+en: Tides
+ar: المدّ والجزر
+
+en: Set up and check
+ar: الإعداد والفحص
+
+en: Compass numbers, explained
+ar: شرح أرقام البوصلة
+
+en: Every reading and its source, and the WMM2025 calculator
+ar: كل قراءة ومصدرها، وحاسبة WMM2025
+
+en: To keep, or to move to another phone
+ar: للاحتفاظ بها أو لنقلها إلى هاتف آخر
+
+en: Numbers under the map, recording, units, language
+ar: الأرقام أسفل الخريطة، التسجيل، الوحدات، اللغة
+
+en: A report, when something is wrong
+ar: تقرير، عند حدوث خلل
+
+en: Your position stays on this phone unless you share it. Map pictures are fetched from the map’s own server for the area on the screen.
+ar: يبقى موقعك على هذا الهاتف ما لم تشاركه. تُجلب صور الخريطة من خادم الخريطة نفسه للمنطقة المعروضة على الشاشة.
+
+en: Track elevation profile
+ar: مقطع ارتفاع المسار
+
+en: Start
+ar: البداية
+
+en: End
+ar: النهاية
+
+en: Recording now.
+ar: التسجيل جارٍ الآن.
+
+en: Not recording. The last track is kept.
+ar: لا يوجد تسجيل. المسار الأخير محفوظ.
+
+en: No track yet. It goes on with the screen locked.
+ar: لا مسار بعد. يستمر التسجيل والشاشة مقفلة.
+
+en: Stop
+ar: إيقاف
+
+en: Record
+ar: تسجيل
+
+en: Show on the map
+ar: عرض على الخريطة
+
+en: How you travel
+ar: طريقة التنقّل
+
+en: Walk
+ar: مشي
+
+en: Hike
+ar: تنزّه
+
+en: Drive
+ar: قيادة
+
+en: This track
+ar: هذا المسار
+
+en: Time
+ar: الوقت
+
+en: Speed, on average
+ar: السرعة، في المتوسط
+
+en: fastest
+ar: الأسرع
+
+en: Climbed
+ar: الصعود
+
+en: down
+ar: نزولاً
+
+en: Back to the start
+ar: العودة إلى البداية
+
+en: Points
+ar: النقاط
+
+en: {1} low-confidence, kept and marked
+ar: {1} منخفضة الثقة، محفوظة ومعلَّمة
+
+en: Open a GPX file
+ar: فتح ملف GPX
+
+en: A GPX file
+ar: ملف GPX
+
+en: Save as GPX, with my places
+ar: حفظ بصيغة GPX مع أماكني
+
+en: Save as a table (CSV)
+ar: حفظ كجدول (CSV)
+
+en: Undo
+ar: تراجع
+
+en: Delete this track
+ar: حذف هذا المسار
+
+en: h
+ar: س
+
+en: min
+ar: د
+
+en: straight line
+ar: خط مستقيم
+
+en: over open ground
+ar: عبر أرض مفتوحة
+
+en: a path
+ar: درب
+
+en: a footway
+ar: ممشى
+
+en: a dirt road
+ar: طريق ترابي
+
+en: steps
+ar: درج
+
+en: a bridle path
+ar: درب للخيل
+
+en: a bike path
+ar: مسار دراجات
+
+en: the ramp
+ar: المنحدر
+
+en: a service road
+ar: طريق خدمة
+
+en: a road with no name on the map
+ar: طريق بلا اسم على الخريطة
+
+en: Go
+ar: اذهب
+
+en: Go on
+ar: تابع
+
+en: Turn back sharply to the right
+ar: انعطف بشدة إلى الخلف يميناً
+
+en: Turn right
+ar: انعطف يميناً
+
+en: Turn back sharply to the left
+ar: انعطف بشدة إلى الخلف يساراً
+
+en: Turn left
+ar: انعطف يساراً
+
+en: no way for a bicycle came, so a straight line; Compare ways tells why
+ar: لم يُعثر على طريق للدراجة، فهذا خط مستقيم؛ وفي ”مقارنة الطرق“ بيان السبب
+
+en: too far to search the open ground, so a straight line
+ar: المسافة أبعد من أن تُبحث الأرض المفتوحة، فهذا خط مستقيم
+
+en: no heights came, so a straight line
+ar: لم تصل الارتفاعات، فهذا خط مستقيم
+
+en: no way on foot found round the water, cliffs and closed ground: the straight line is not a way
+ar: لم يُعثر على طريق للمشي حول الماء والجروف والأرض المغلقة: الخط المستقيم ليس طريقاً
+
+en: the end lies in a danger area
+ar: النهاية داخل منطقة خطر
+
+en: the end lies in a wildfire
+ar: النهاية داخل حريق
+
+en: the end lies on land closed to the public
+ar: النهاية في أرض مغلقة أمام الجمهور
+
+en: the end lies in water
+ar: النهاية في الماء
+
+en: asking about the traffic…
+ar: جارٍ السؤال عن حركة المرور…
+
+en: traffic is told only for leaving now
+ar: حركة المرور متاحة للانطلاق الآن فقط
+
+en: the traffic did not come
+ar: لم تصل حركة المرور
+
+en: no road here is measured
+ar: لا طريق هنا يُقاس
+
+en: with no traffic
+ar: دون حركة المرور
+
+en: with the traffic of
+ar: مع حركة المرور عند
+
+en: a road on it is closed
+ar: أحد الطرق عليه مغلق
+
+en: {1} lost in it
+ar: يضيع فيها {1}
+
+en: measured on {1} of the way
+ar: قيست على {1} من الطريق
+
+en: Slow now
+ar: بطيء الآن
+
+en: after
+ar: بعد
+
+en: closed
+ar: مغلق
+
+en: {1} lost
+ar: ضاع {1}
+
+en: Pavement
+ar: سطح الطريق
+
+en: Wet at freezing, but treated
+ar: مبتل عند درجة التجمد، لكنه معالَج
+
+en: Wet and at freezing: it may be icy
+ar: مبتل وعند درجة التجمد: قد يكون جليدياً
+
+en: All lanes closed for works
+ar: كل المسارات مغلقة بسبب أشغال
+
+en: Works, some lanes closed
+ar: أشغال، وبعض المسارات مغلقة
+
+en: Works, one lane by turns
+ar: أشغال، مسار واحد بالتناوب
+
+en: by the plan; not confirmed that it goes on now
+ar: بحسب الخطة؛ لم يتأكد أنها جارية الآن
+
+en: A bridge that opens for boats
+ar: جسر يُفتح للقوارب
+
+en: Boats taller than
+ar: القوارب الأعلى من
+
+en: need it open
+ar: تحتاج إلى فتحه
+
+en: Sign
+ar: لافتة
+
+en: The road itself
+ar: الطريق نفسه
+
+en: Asking the road sensors and the road departments…
+ar: جارٍ سؤال مستشعرات الطرق ودوائر الطرق…
+
+en: Road sensors and works are read for the United States only.
+ar: تُقرأ مستشعرات الطرق والأشغال للولايات المتحدة فقط.
+
+en: road sensors
+ar: مستشعرات الطرق
+
+en: road works
+ar: أشغال الطرق
+
+en: message signs
+ar: لافتات الرسائل
+
+en: bridges that open
+ar: الجسور المتحركة
+
+en: 1 road sensor on the way
+ar: مستشعر طريق واحد على الطريق
+
+en: {1} road sensors on the way
+ar: مستشعرات على الطريق: {1}
+
+en: {1} with ice, or wet at freezing
+ar: منها {1} عليها جليد أو بلل عند درجة التجمد
+
+en: none tells of ice
+ar: لا يشير أي منها إلى جليد
+
+en: Coldest pavement
+ar: أبرد سطح طريق
+
+en: No road sensor near this way. That does not mean there is no ice.
+ar: لا مستشعر قرب هذا الطريق. هذا لا يعني عدم وجود جليد.
+
+en: and {1} more
+ar: و{1} أخرى
+
+en: Did not answer
+ar: لم يستجب
+
+en: Message signs of {1}: your free 511 key, asked for at
+ar: لافتات الرسائل في {1}: مفتاح 511 المجاني الخاص بك، يُطلب من
+
+en: Use this key
+ar: استخدم هذا المفتاح
+
+en: Whether a bridge is open now is not published. Many open only when a boat has asked hours ahead. The list and the heights over the water at high tide: National Bridge Inventory, Federal Highway Administration.
+ar: لا يُنشر ما إذا كان الجسر مفتوحاً الآن. كثير منها لا يُفتح إلا إذا طلب قارب ذلك قبل ساعات. القائمة والارتفاعات فوق الماء عند المد: National Bridge Inventory، إدارة الطرق السريعة الفيدرالية.
+
+en: A sensor sits in the pavement at one place; a bridge or a shaded bend near it can be colder. Sensors: the state road departments, through the Iowa Environmental Mesonet; a few give a wrong place. Works: the states’ feeds listed by the US DOT; not every state has one.
+ar: يقع المستشعر في سطح الطريق في مكان واحد؛ وقد يكون جسر أو منعطف ظليل قريب أبرد منه. المستشعرات: دوائر الطرق في الولايات عبر Iowa Environmental Mesonet، وبعضها يعطي مكاناً خاطئاً. الأشغال: بيانات الولايات المدرجة لدى وزارة النقل الأمريكية؛ وليس لكل ولاية بيانات.
+
+en: In
+ar: بعد
+
+en: A helicopter low over the road
+ar: مروحية على ارتفاع منخفض فوق الطريق
+
+en: in
+ar: بعد
+
+en: It may be there for an accident; not known.
+ar: قد تكون هناك بسبب حادث؛ لا يُعرف ذلك.
+
+en: The sun in your eyes
+ar: الشمس في عينيك
+
+en: for
+ar: لمسافة
+
+en: A sun up to 15° high, within 20° of straight ahead. Clouds, hills and buildings may hide it.
+ar: شمس بارتفاع حتى 15°، ضمن 20° من الأمام مباشرة. قد تحجبها الغيوم والتلال والمباني.
+
+en: Looking at the traffic ahead…
+ar: جارٍ النظر في حركة المرور أمامك…
+
+en: The traffic ahead is not known now
+ar: حركة المرور أمامك غير معروفة الآن
+
+en: Last exit before it: in
+ar: آخر مخرج قبلها: بعد
+
+en: No exit before it
+ar: لا مخرج قبلها
+
+en: No slowdown ahead
+ar: لا تباطؤ أمامك
+
+en: No road ahead is measured
+ar: لا طريق أمامك يُقاس
+
+en: Closed
+ar: مغلق
+
+en: Slow
+ar: بطيء
+
+en: here
+ar: هنا
+
+en: getting worse
+ar: يزداد سوءاً
+
+en: easing
+ar: يتحسّن
+
+en: Another way is {1} quicker
+ar: طريق آخر أسرع بـ{1}
+
+en: There is a way round it
+ar: يوجد طريق حولها
+
+en: It turns off in
+ar: يتفرّع بعد
+
+en: about {1}
+ar: نحو {1}
+
+en: with a toll
+ar: مع رسوم
+
+en: The line of cars is growing and may reach that turn before you
+ar: صف السيارات يطول وقد يصل إلى ذلك المنعطف قبلك
+
+en: It is getting slower too
+ar: وهو يتباطأ أيضاً
+
+en: Take it
+ar: اسلكه
+
+en: Stay on this way
+ar: ابقَ على هذا الطريق
+
+en: Or another, {1} quicker
+ar: أو طريق آخر أسرع بـ{1}
+
+en: Or another way round
+ar: أو طريق آخر حولها
+
+en: turning off in
+ar: يتفرّع بعد
+
+en: getting slower
+ar: يتباطأ
+
+en: The new way is set
+ar: حُدّد الطريق الجديد
+
+en: On foot
+ar: سيراً
+
+en: Bicycle
+ar: دراجة
+
+en: By car
+ar: بالسيارة
+
+en: Arrive
+ar: الوصول
+
+en: Arrive on foot
+ar: الوصول سيراً
+
+en: {1} before sunset
+ar: قبل الغروب بـ{1}
+
+en: {1} after sunset
+ar: بعد الغروب بـ{1}
+
+en: water and cliffs not checked
+ar: لم يُفحص الماء والجروف
+
+en: danger areas not checked
+ar: لم تُفحص مناطق الخطر
+
+en: some heights missing
+ar: بعض الارتفاعات ناقصة
+
+en: land not checked
+ar: لم تُفحص الأرض
+
+en: There and back the same way: <bdi>{1}</bdi>, before sunset.
+ar: ذهاباً وإياباً من الطريق نفسه: <bdi>{1}</bdi>، قبل الغروب.
+
+en: To be back at the start by sunset, turn back by <bdi>{1}</bdi>, after <bdi>{2}</bdi>.
+ar: لتعود إلى البداية قبل الغروب، ارجع في موعد أقصاه <bdi>{1}</bdi>، بعد <bdi>{2}</bdi>.
+
+en: Live firing or training area
+ar: منطقة رماية حية أو تدريب
+
+en: Mines or unexploded shells
+ar: ألغام أو قذائف لم تنفجر
+
+en: Military ground
+ar: أرض عسكرية
+
+en: Danger area
+ar: منطقة خطر
+
+en: from
+ar: من
+
+en: of the way
+ar: من الطريق
+
+en: Danger areas
+ar: مناطق الخطر
+
+en: Reading…
+ar: جارٍ القراءة…
+
+en: Not checked: OpenStreetMap did not answer.
+ar: لم يُفحص: لم يستجب OpenStreetMap.
+
+en: Ask whoever runs it on which days one may enter; the map does not know.
+ar: اسأل الجهة المشغّلة في أي أيام يُسمح بالدخول؛ فالخريطة لا تعرف ذلك.
+
+en: None on the map along this line. OpenStreetMap does not have them all, and minefields least of all: follow the signs and fences.
+ar: لا شيء على الخريطة على هذا الخط. ليست كلها في OpenStreetMap، وحقول الألغام أقلّها: اتبع اللافتات والأسيجة.
+
+en: Cliff
+ar: جرف
+
+en: Water
+ar: ماء
+
+en: River
+ar: نهر
+
+en: Stream, dry part of the year
+ar: جدول يجفّ في بعض السنة
+
+en: Stream
+ar: جدول
+
+en: bridge there
+ar: عليه جسر
+
+en: ford, you walk through it
+ar: مخاضة تعبرها سيراً
+
+en: no bridge on the map
+ar: لا جسر على الخريطة
+
+en: at
+ar: عند
+
+en: wide
+ar: عرضه
+
+en: Too far to work out on the phone. Google Maps, in Details, can do it.
+ar: المسافة أبعد من أن تُحسب على الهاتف. يمكن لـ Google Maps ذلك، من ”التفاصيل“.
+
+en: The road map did not answer. Move a point to try again.
+ar: لم تستجب خريطة الطرق. حرّك نقطة للمحاولة مجدداً.
+
+en: No way by car was found between these points.
+ar: لم يُعثر على طريق بالسيارة بين هاتين النقطتين.
+
+en: Tap the map where the way begins
+ar: اضغط على الخريطة حيث يبدأ الطريق
+
+en: Tap the next point. Drag a point to move it
+ar: اضغط على النقطة التالية. اسحب نقطة لنقلها
+
+en: Reading the roads…
+ar: جارٍ قراءة الطرق…
+
+en: Reading the trails and the ground…
+ar: جارٍ قراءة الدروب والأرض…
+
+en: 1 warning
+ar: تحذير واحد
+
+en: {1} warnings
+ar: التحذيرات: {1}
+
+en: Other ways
+ar: طرق أخرى
+
+en: toll
+ar: رسوم
+
+en: Open the details of the route
+ar: فتح تفاصيل الطريق
+
+en: Climb
+ar: الصعود
+
+en: Ride
+ar: ركوب
+
+en: Details
+ar: التفاصيل
+
+en: Clear
+ar: مسح
+
+en: Heights along the way
+ar: الارتفاعات على طول الطريق
+
+en: rain or snow
+ar: مطر أو ثلج
+
+en: wind
+ar: الرياح
+
+en: gusts
+ar: هبّات
+
+en: thunderstorm
+ar: عاصفة رعدية
+
+en: freezing rain
+ar: مطر متجمد
+
+en: Weather when you get there
+ar: الطقس عند وصولك
+
+en: Open-Meteo forecast for the nearest hour.
+ar: توقعات Open-Meteo لأقرب ساعة.
+
+en: Reading the forecast…
+ar: جارٍ قراءة التوقعات…
+
+en: No forecast for these hours.
+ar: لا توقعات لهذه الساعات.
+
+en: Open in Google Maps, for live traffic
+ar: افتح في Google Maps لحركة المرور الحية
+
+en: Open in Google Maps
+ar: افتح في Google Maps
+
+en: Draw at least two points.
+ar: ارسم نقطتين على الأقل.
+
+en: Share GPX
+ar: مشاركة GPX
+
+en: Delete
+ar: حذف
+
+en: Low clearance
+ar: ارتفاع منخفض
+
+en: at the lowest place the map knows
+ar: عند أخفض موضع تعرفه الخريطة
+
+en: There is a toll
+ar: توجد رسوم
+
+en: on this way
+ar: على هذا الطريق
+
+en: Leave at (empty: now)
+ar: الانطلاق عند (فارغ: الآن)
+
+en: The ground
+ar: الأرض
+
+en: Up
+ar: صعود
+
+en: Steepest along the way
+ar: الأشد انحداراً على الطريق
+
+en: up
+ar: صعوداً
+
+en: Steepest slope you stand on
+ar: أشد منحدر تقف عليه
+
+en: No heights for {1} of it
+ar: لا ارتفاعات لـ{1} منه
+
+en: Water and cliffs
+ar: الماء والجروف
+
+en: None on the map along this line.
+ar: لا شيء على الخريطة على هذا الخط.
+
+en: Not checked: the way covers too large an area.
+ar: لم يُفحص: يغطي الطريق مساحة كبيرة جداً.
+
+en: Directions
+ar: الإرشادات
+
+en: By azimuth and distance, read aloud
+ar: بالسمت والمسافة، بصوت مسموع
+
+en: Worked out on this phone from the roads, one-way streets, limits and forbidden turns of OpenStreetMap (© contributors, ODbL). Traffic, where it is shown, is what TomTom or the road’s own sensors measured within the last minutes; it can change before you get there. A closure is known only where they tell of it. It knows no works, no hours at which a turn or street is closed, and few of the limits of height and weight. Signs and police come first. Set the way before you drive, and do not touch the phone while driving.
+ar: حُسب على هذا الهاتف من الطرق والاتجاه الواحد والحدود والانعطافات الممنوعة في OpenStreetMap (© المساهمون، ODbL). حركة المرور، حيث تظهر، هي ما قاسه TomTom أو مستشعرات الطريق في الدقائق الأخيرة؛ وقد تتغير قبل وصولك. ولا يُعرف إغلاق إلا حيث يذكرونه. لا يعرف الأشغال، ولا الساعات التي يُغلق فيها منعطف أو شارع، ويعرف القليل من حدود الارتفاع والوزن. اللافتات والشرطة أولاً. حدّد الطريق قبل القيادة، ولا تلمس الهاتف أثناءها.
+
+en: <b><bdi>{1}</bdi> of it is over open ground</b>, drawn broken: the least walking time by the slope, round water, rivers with no bridge, cliffs, danger areas, wildfires, land closed to the public and slopes over 45°. The map does not know brush, swamp, fences, crops, or whether private land lets you in.
+ar: <b><bdi>{1}</bdi> منه عبر أرض مفتوحة</b>، مرسوم متقطعاً: أقل وقت مشي بحسب المنحدر، حول الماء والأنهار بلا جسر والجروف ومناطق الخطر والحرائق والأرض المغلقة أمام الجمهور والمنحدرات فوق 45°. لا تعرف الخريطة الأحراش والمستنقعات والأسيجة والمزروعات، ولا ما إذا كانت الأرض الخاصة تسمح بدخولك.
+
+en: Find the way: trails, roads, open ground
+ar: إيجاد الطريق: دروب، طرق، أرض مفتوحة
+
+en: Leave the trail where open ground is quicker
+ar: ترك الدرب حيث تكون الأرض المفتوحة أسرع
+
+en: The map does not know today’s ground: closed trails, deep water, ice, or a cliff smaller than the {1} m between two heights. Look before you go. Walking time: Tobler 1993, three fifths of the speed off a mapped path, with no stops. Heights: Terrain Tiles on AWS (Mapzen); rises under 3 m are left out as noise. Trails, water, cliffs and danger areas: © OpenStreetMap contributors, ODbL. The way along trails is worked out on this phone.
+ar: لا تعرف الخريطة حال الأرض اليوم: دروباً مغلقة، أو ماءً عميقاً، أو جليداً، أو جرفاً أصغر من المسافة بين ارتفاعين، وهي {1} م. انظر قبل أن تمضي. وقت المشي: Tobler 1993، وثلاثة أخماس السرعة خارج الدروب المرسومة، دون توقف. الارتفاعات: Terrain Tiles على AWS (Mapzen)؛ ولا يُحسب صعود دون 3 م. الدروب والماء والجروف ومناطق الخطر: © مساهمو OpenStreetMap، ODbL. حُسب الطريق على هذا الهاتف.
+
+en: End of the route
+ar: نهاية الطريق
+
+en: You are at the end of the route.
+ar: أنت عند نهاية الطريق.
+
+en: Finding the way again from here
+ar: جارٍ إيجاد الطريق من هنا مجدداً
+
+en: ice
+ar: جليد
+
+en: open to the public
+ar: مفتوحة للجمهور
+
+en: restricted: a permit, or only at certain times
+ar: مقيّدة: بتصريح، أو في أوقات معينة فقط
+
+en: closed to the public
+ar: مغلقة أمام الجمهور
+
+en: access not recorded
+ar: لم يُسجَّل حق الدخول
+
+en: Land with no name in the record
+ar: أرض بلا اسم في السجل
+
+en: private land under a conservation easement
+ar: أرض خاصة عليها التزام حماية
+
+en: Land: reading…
+ar: الأرض: جارٍ القراءة…
+
+en: Land not checked: the USGS map did not answer.
+ar: لم تُفحص الأرض: لم تستجب خريطة USGS.
+
+en: No public land on record here. Take it as private.
+ar: لا أرض عامة مسجلة هنا. اعتبرها خاصة.
+
+en: Whose land
+ar: لمن الأرض
+
+en: not checked, the USGS map did not answer
+ar: لم تُفحص، لم تستجب خريطة USGS
+
+en: no public land on record; take it as private away from a public road
+ar: لا أرض عامة مسجلة؛ اعتبرها خاصة بعيداً عن الطريق العام
+
+en: Public land: PAD-US 4, U.S. Geological Survey. Outlines are good to some 40 feet at best and are no legal boundary. Open to visit does not mean open to hunt: ask the agency that runs it.
+ar: الأراضي العامة: PAD-US 4، هيئة المسح الجيولوجي الأمريكية. الحدود دقيقة إلى نحو 12 م في أحسن الأحوال وليست حدوداً قانونية. السماح بالزيارة لا يعني السماح بالصيد: اسأل الجهة التي تديرها.
+
+en: Land maps are for the US only
+ar: خرائط الأراضي للولايات المتحدة فقط
+
+en: No property lines here
+ar: لا حدود ملكيات هنا
+
+en: Zoom in for property lines
+ar: قرّب الخريطة لرؤية حدود الملكيات
+
+en: Zoom in for public land
+ar: قرّب الخريطة لرؤية الأراضي العامة
+
+en: Land…
+ar: الأرض…
+
+en: Part of the land map did not load
+ar: لم يُحمَّل جزء من خريطة الأراضي
+
+en: Property lines
+ar: حدود الملكيات
+
+en: Some counties there do not publish theirs.
+ar: بعض المقاطعات هناك لا تنشر حدودها.
+
+en: Tax maps, not a survey. Owners’ names are not shown.
+ar: خرائط ضريبية، لا مسح. لا تُعرض أسماء المالكين.
+
+en: Covered
+ar: المغطى
+
+en: Rescue sign: give this number
+ar: لافتة إنقاذ: اذكر هذا الرقم
+
+en: Hospital
+ar: مستشفى
+
+en: Ambulance station
+ar: محطة إسعاف
+
+en: Defibrillator
+ar: جهاز إزالة الرجفان
+
+en: Fire station
+ar: محطة إطفاء
+
+en: Police
+ar: شرطة
+
+en: Mountain rescue
+ar: إنقاذ جبلي
+
+en: Bomb shelter
+ar: ملجأ
+
+en: Emergency phone
+ar: هاتف طوارئ
+
+en: Helicopter pad
+ar: مهبط مروحيات
+
+en: Tell them where you are
+ar: أخبرهم أين أنت
+
+en: Not a live GPS position:
+ar: ليس موقع GPS حياً:
+
+en: Measured to within
+ar: مقيس ضمن
+
+en: Nearest help
+ar: أقرب مساعدة
+
+en: the map does not say whether it has an emergency room
+ar: لا تذكر الخريطة ما إذا كان فيه قسم طوارئ
+
+en: Looking round here…
+ar: جارٍ البحث حول هذا المكان…
+
+en: OpenStreetMap did not answer.
+ar: لم يستجب OpenStreetMap.
+
+en: None on the map within 3 miles.
+ar: لا شيء على الخريطة ضمن 5 كم.
+
+en: Try again
+ar: حاول مجدداً
+
+en: Straight-line distances. © OpenStreetMap contributors
+ar: مسافات بخط مستقيم. © مساهمو OpenStreetMap
+
+en: Places may be missing, closed or moved. In an emergency call first.
+ar: قد تكون أماكن ناقصة أو مغلقة أو منقولة. في الطوارئ اتصل أولاً.
+
+en: the point you wrote
+ar: النقطة التي كتبتها
+
+en: your mark
+ar: علامتك
+
+en: a saved place
+ar: مكان محفوظ
+
+en: No signal: only your own marks were searched.
+ar: لا إشارة: بُحث في علاماتك فقط.
+
+en: The search did not answer.
+ar: لم يستجب البحث.
+
+en: Name, address, coordinates or grid
+ar: اسم أو عنوان أو إحداثيات أو شبكة
+
+en: Place name
+ar: اسم المكان
+
+en: Find
+ar: بحث
+
+en: Show
+ar: عرض
+
+en: Nothing was found. Try fewer words, or add the town.
+ar: لم يُعثر على شيء. جرّب كلمات أقل، أو أضف المدينة.
+
+en: Find things by their kind
+ar: البحث عن أشياء بحسب نوعها
+
+en: A point by its bearing and distance
+ar: نقطة بحسب اتجاهها وبُعدها
+
+en: From where you are; true north.
+ar: من مكانك؛ الشمال الحقيقي.
+
+en: Bearing, degrees
+ar: الاتجاه، درجات
+
+en: Distance, yards
+ar: المسافة، ياردات
+
+en: Distance, meters
+ar: المسافة، أمتار
+
+en: Places: OpenStreetMap contributors and GeoNames, through Nominatim and Open-Meteo. Only the words you type and the part of the map you look at, rounded, are sent.
+ar: الأماكن: مساهمو OpenStreetMap وGeoNames، عبر Nominatim وOpen-Meteo. لا يُرسل إلا ما تكتبه والجزء الذي تنظر إليه من الخريطة، مقرّباً.
+
+en: sq ft
+ar: قدم²
+
+en: acres
+ar: فدان إنجليزي
+
+en: m²
+ar: م²
+
+en: dunam
+ar: دونم
+
+en: km²
+ar: كم²
+
+en: Measure from here
+ar: قِس من هنا
+
+en: over {1} points
+ar: على {1} نقاط
+
+en: area
+ar: المساحة
+
+en: Add this point
+ar: أضف هذه النقطة
+
+en: Take back
+ar: تراجع
+
+en: Hold a finger on the next point.
+ar: اضغط مطولاً على النقطة التالية.
+
+en: Come closer to see it.
+ar: اقترب لرؤيتها.
+
+en: The heights did not come.
+ar: لم تصل الارتفاعات.
+
+en: Under 27° there is no color. Each patch is the mean over some {1} m, so a short cliff is missed. Slab avalanches begin mostly between 30° and 45°; color says nothing of the snow of today.
+ar: دون 27° لا يوجد لون. كل بقعة هي المتوسط على نحو {1} م، فقد يفوت جرف قصير. تبدأ الانهيارات الثلجية اللوحية غالباً بين 30° و45°؛ واللون لا يقول شيئاً عن ثلج اليوم.
+
+en: Shelter or hut
+ar: مأوى أو كوخ
+
+en: Campsite
+ar: موقع تخييم
+
+en: Hunting stand or hide
+ar: منصة صيد أو مخبأ
+
+en: Trailhead
+ar: بداية درب
+
+en: Parking
+ar: موقف سيارات
+
+en: Peak or saddle
+ar: قمة أو سرج جبلي
+
+en: Viewpoint
+ar: مطلّ
+
+en: Cave
+ar: كهف
+
+en: Ford
+ar: مخاضة
+
+en: Gate
+ar: بوابة
+
+en: Boat launch
+ar: منزل قوارب
+
+en: Toilets
+ar: مراحيض
+
+en: Lookout tower
+ar: برج مراقبة
+
+en: Ruins
+ar: أطلال
+
+en: Old mine: keep out
+ar: منجم قديم: لا تدخل
+
+en: Come closer to see them.
+ar: اقترب لرؤيتها.
+
+en: Asking the map…
+ar: جارٍ سؤال الخريطة…
+
+en: The map knows none here.
+ar: لا تعرف الخريطة شيئاً منها هنا.
+
+en: Nearest water on the map
+ar: أقرب ماء على الخريطة
+
+en: Marked as not for drinking
+ar: معلَّم بأنه غير صالح للشرب
+
+en: Not said to be safe: treat it before you drink
+ar: لم يُذكر أنه آمن: عالجه قبل الشرب
+
+en: From OpenStreetMap contributors. A spring can be dry, a gate locked and a hunting stand someone’s own. Whether you may hunt or camp here is not told.
+ar: من مساهمي OpenStreetMap. قد يكون النبع جافاً، أو البوابة مقفلة، أو منصة الصيد ملكاً لأحد. ولا يُذكر ما إذا كان الصيد أو التخييم مسموحاً هنا.
+
+en: Place
+ar: مكان
+
+en: Camp
+ar: مخيم
+
+en: Vehicle
+ar: مركبة
+
+en: Stand or blind
+ar: منصة أو مخبأ
+
+en: Tracks or sign
+ar: آثار أو علامات
+
+en: Animal seen
+ar: حيوان شوهد
+
+en: Shot taken
+ar: طلقة
+
+en: Blood trail
+ar: أثر دم
+
+en: Meeting point
+ar: نقطة لقاء
+
+en: Lookout
+ar: نقطة مراقبة
+
+en: Landing zone
+ar: منطقة هبوط
+
+en: Danger
+ar: خطر
+
+en: ambulance
+ar: إسعاف
+
+en: rescue
+ar: إنقاذ
+
+en: police
+ar: شرطة
+
+en: fire
+ar: إطفاء
+
+en: No answer
+ar: لا جواب
+
+en: Listening…
+ar: جارٍ الاستماع…
+
+en: {1} in the air, {2} {3}
+ar: في الجو: {1}، {2} {3}
+
+en: No answer. It is asked again by itself.
+ar: لا جواب. سيُسأل مجدداً تلقائياً.
+
+en: None heard here now.
+ar: لا يُسمع شيء هنا الآن.
+
+en: helicopter
+ar: مروحية
+
+en: listed as military
+ar: مدرجة كعسكرية
+
+en: It sends the distress signal
+ar: ترسل إشارة استغاثة
+
+en: Circling one place for {1} min
+ar: تدور فوق مكان واحد منذ {1} د
+
+en: From the aircraft’s own radio, heard by volunteers’ antennas
+ar: من راديو الطائرة نفسها، تلتقطه هوائيات متطوعين
+
+en: Low flight behind hills is often not heard, and some police and military aircraft do not send. Who flies it and why is not known. A helicopter that circles may be police, news, a rescue or a survey.
+ar: كثيراً ما لا يُسمع الطيران المنخفض خلف التلال، وبعض طائرات الشرطة والجيش لا ترسل. من يقودها ولماذا غير معروف. المروحية التي تدور قد تكون للشرطة أو الأخبار أو الإنقاذ أو المسح.
+
+en: Reading the ground…
+ar: جارٍ قراءة الأرض…
+
+en: Over 25 miles: too far to tell.
+ar: أكثر من 40 كم: أبعد من أن يُعرف.
+
+en: The ground does not hide it
+ar: الأرض لا تحجبه
+
+en: the line of sight passes
+ar: يمر خط النظر
+
+en: over the ground at
+ar: فوق الأرض عند
+
+en: The ground hides it
+ar: الأرض تحجبه
+
+en: Something there would have to stand
+ar: لو كان هناك شيء لوجب أن يرتفع
+
+en: high to be seen
+ar: فوق الأرض ليُرى
+
+en: Some heights are missing.
+ar: بعض الارتفاعات ناقصة.
+
+en: Bare ground only: trees and buildings are not counted, and the heights are not exact. Eyes
+ar: الأرض الجرداء فقط: لا تُحسب الأشجار والمباني، والارتفاعات ليست دقيقة. العين على ارتفاع
+
+en: up.
+ar: فوق الأرض.
+
+en: mils
+ar: ميل زاوي
+
+en: mag
+ar: مغناطيسي
+
+en: grid
+ar: شبكي
+
+en: true
+ar: حقيقي
+
+en: Point
+ar: نقطة
+
+en: paces
+ar: خطوة
+
+en: back
+ar: الرجوع
+
+en: In all
+ar: المجموع
+
+en: Remove
+ar: إزالة
+
+en: Magnetic
+ar: مغناطيسي
+
+en: Grid
+ar: شبكي
+
+en: True
+ar: حقيقي
+
+en: Mils
+ar: ميل زاوي
+
+en: in straight lines
+ar: بخطوط مستقيمة
+
+en: Set out from here, or hold a finger on the map and press “Add to card”.
+ar: انطلق من هنا، أو اضغط مطولاً على الخريطة ثم ”إضافة إلى البطاقة“.
+
+en: Next point, from
+ar: النقطة التالية، من
+
+en: Azimuth
+ar: السمت
+
+en: magnetic
+ar: مغناطيسي
+
+en: degrees
+ar: درجات
+
+en: Add
+ar: إضافة
+
+en: Set out from here
+ar: الانطلاق من هنا
+
+en: Add a grid
+ar: إضافة إحداثي شبكي
+
+en: Grid (MGRS)
+ar: شبكة (MGRS)
+
+en: Your paces to 100 m
+ar: خطواتك في 100 م
+
+en: Walk a measured 100 m and count each time the left foot lands. Slopes, sand, dark and a load change it.
+ar: امشِ 100 م مقيسة وعُدّ كل مرة تطأ فيها القدم اليسرى. المنحدر والرمل والظلام والحمل تغيّر العدد.
+
+en: Press again to clear
+ar: اضغط مجدداً للمسح
+
+en: Works with no signal. The lines are straight: cliffs, water and private land on them are not checked. Magnetic north is from the World Magnetic Model; steel and power lines affect a compass.
+ar: يعمل دون اتصال. الخطوط مستقيمة: لم تُفحص الجروف والماء والأراضي الخاصة عليها. الشمال المغناطيسي بحسب النموذج المغناطيسي العالمي؛ والحديد وخطوط الكهرباء تؤثر في البوصلة.
+
+en: S
+ar: ب
+
+en: The azimuth must be from 0 to {1}.
+ar: يجب أن يكون السمت بين 0 و{1}.
+
+en: The distance must be from 1 to 100,000 meters.
+ar: يجب أن تكون المسافة بين 1 و100,000 م.
+
+en: That north is not known here.
+ar: هذا الشمال غير معروف هنا.
+
+en: That is not a whole grid. An example: 18T WL 8629 0001
+ar: هذا ليس إحداثياً شبكياً كاملاً. مثال: 18T WL 8629 0001
+
+en: A pace count is from 40 to 200.
+ar: عدد الخطوات بين 40 و200.
+
+en: I am on a trail
+ar: أنا على درب
+
+en: Direction by the sun
+ar: الاتجاه بالشمس
+
+en: Landmarks around
+ar: معالم حولك
+
+en: Find on the map two things that you also see: a peak, a tower, a crossing. Hold a finger on each and press “I see it”.
+ar: جد على الخريطة شيئين تراهما أيضاً: قمة أو برجاً أو تقاطعاً. اضغط مطولاً على كل منهما ثم ”أراه“.
+
+en: Point the top of the phone at it and press “Take”.
+ar: وجّه أعلى الهاتف نحوه واضغط ”خذ“.
+
+en: Landmark
+ar: معلم
+
+en: Bearing from true north, in degrees
+ar: الاتجاه من الشمال الحقيقي، بالدرجات
+
+en: Take
+ar: خذ
+
+en: The phone points at
+ar: يشير الهاتف إلى
+
+en: A bearing from another compass can be typed, counted from true north.
+ar: يمكن كتابة اتجاه من بوصلة أخرى، محسوباً من الشمال الحقيقي.
+
+en: You are here
+ar: أنت هنا
+
+en: Each degree of error in the compass moves it by up to
+ar: كل درجة خطأ في البوصلة تنقله حتى
+
+en: with the error the phone reports, up to
+ar: وبالخطأ الذي يذكره الهاتف، حتى
+
+en: The two directions are too much alike. Take a landmark more to the side.
+ar: الاتجاهان متشابهان جداً. خذ معلماً أبعد إلى الجانب.
+
+en: The bearings disagree by up to
+ar: تختلف الاتجاهات فيما بينها حتى
+
+en: Use as my position
+ar: استخدمه كموقعي
+
+en: Start over
+ar: البدء من جديد
+
+en: These bearings do not cross in front of you. Check the landmarks and take them again.
+ar: هذه الاتجاهات لا تتقاطع أمامك. تحقّق من المعالم وخذها مجدداً.
+
+en: Works with no GPS and no signal, on a map that is already on the phone. Keep away from cars, steel and magnets. Best when the two directions are about a quarter turn apart; a third landmark shows an error.
+ar: يعمل دون GPS ودون اتصال، على خريطة موجودة في الهاتف. ابتعد عن السيارات والحديد والمغانط. الأفضل أن يكون بين الاتجاهين نحو ربع دورة؛ ومعلم ثالث يُظهر الخطأ.
+
+en: Warnings not checked
+ar: لم تُفحص التحذيرات
+
+en: Weather is off in Settings
+ar: الطقس متوقف في الإعدادات
+
+en: For the US only
+ar: للولايات المتحدة فقط
+
+en: Not checked: no answer
+ar: لم يُفحص: لا جواب
+
+en: {1} in force where you are
+ar: السارية حيث أنت: {1}
+
+en: Asking…
+ar: جارٍ السؤال…
+
+en: Wildfire
+ar: حريق
+
+en: Official warnings
+ar: تحذيرات رسمية
+
+en: Not checked: only for the US, and only with the weather on in Settings.
+ar: لم يُفحص: للولايات المتحدة فقط، وبشرط تشغيل الطقس في الإعدادات.
+
+en: The way goes through a wildfire
+ar: يمر الطريق عبر حريق
+
+en: Wildfires not checked.
+ar: لم تُفحص الحرائق.
+
+en: Not checked: the National Weather Service did not answer.
+ar: لم يُفحص: لم تستجب هيئة الطقس الوطنية.
+
+en: until
+ar: حتى
+
+en: None in force along the way right now.
+ar: لا شيء سارٍ على الطريق الآن.
+
+en: National Weather Service, which also passes on evacuations, chemical spills, shelter-in-place and police warnings when the authorities send them through it. Fires: National Interagency Fire Center.
+ar: هيئة الطقس الوطنية، وهي تنقل أيضاً أوامر الإخلاء والتسربات الكيميائية والاحتماء في المكان وتحذيرات الشرطة حين ترسلها السلطات عبرها. الحرائق: National Interagency Fire Center.
+
+en: hospitals and AEDs
+ar: المستشفيات وأجهزة إزالة الرجفان
+
+en: danger areas
+ar: مناطق الخطر
+
+en: trails, water and cliffs
+ar: الدروب والماء والجروف
+
+en: heights
+ar: الارتفاعات
+
+en: public land
+ar: الأراضي العامة
+
+en: property lines
+ar: حدود الملكيات
+
+en: map pictures
+ar: صور الخريطة
+
+en: Keeps the middle of the map on this phone: routes that follow trails, heights, water, cliffs and land work there with no signal.
+ar: يحفظ وسط الخريطة على هذا الهاتف: الطرق على الدروب والارتفاعات والماء والجروف والأراضي تعمل هناك دون اتصال.
+
+en: How far from the middle
+ar: البعد عن الوسط
+
+en: Property lines too (can be large in a town)
+ar: حدود الملكيات أيضاً (قد تكون كبيرة داخل مدينة)
+
+en: Save the area around me by itself, on Wi-Fi
+ar: حفظ المنطقة حولي تلقائياً عبر Wi-Fi
+
+en: Saving…
+ar: جارٍ الحفظ…
+
+en: Save this area
+ar: احفظ هذه المنطقة
+
+en: Saved by itself
+ar: حُفظ تلقائياً
+
+en: Missing
+ar: ناقص
+
+en: Weather, radar and closures are never saved: they are only true for their hour. Look at them before you leave.
+ar: لا يُحفظ الطقس والرادار والإغلاقات أبداً: فهي صحيحة لساعتها فقط. انظر إليها قبل الخروج.
+
+en: Starting…
+ar: جارٍ البدء…
+
+en:  {1} map pictures go on loading by themselves.
+ar:  يستمر تحميل {1} من صور الخريطة تلقائياً.
+
+en:  The pictures of the map itself are not saved here.
+ar:  لا تُحفظ صور الخريطة نفسها هنا.
+
+en: Saved.
+ar: حُفظ.
+
+en: Saved without {1}: no answer. Try again later.
+ar: حُفظ دون {1}: لا جواب. حاول لاحقاً.
+
+en: Nothing was saved. Is there a signal?
+ar: لم يُحفظ شيء. هل توجد إشارة؟
+
+en: near its clear speed
+ar: قرب سرعته الحرة
+
+en: slower
+ar: أبطأ
+
+en: very slow
+ar: بطيء جداً
+
+en: Trying the key…
+ar: جارٍ تجربة المفتاح…
+
+en: TomTom did not accept this key.
+ar: لم يقبل TomTom هذا المفتاح.
+
+en: Kept, but it could not be tried just now.
+ar: حُفظ، لكن تعذّرت تجربته الآن.
+
+en: For far more roads, in many countries: a free TomTom account, no card. Sign up at
+ar: لطرق أكثر بكثير، في بلدان عديدة: حساب TomTom مجاني، بلا بطاقة. سجّل في
+
+en:  and paste its key here.
+ar:  والصق مفتاحه هنا.
+
+en: Your TomTom key
+ar: مفتاح TomTom الخاص بك
+
+en: It stays on this phone only.
+ar: يبقى على هذا الهاتف فقط.
+
+en: A road with no color is not measured now; it does not mean that it is clear. Hold a finger on a road for its speed. Traffic: TomTom.
+ar: الطريق بلا لون لا يُقاس الآن؛ ولا يعني ذلك أنه سالك. اضغط مطولاً على طريق لمعرفة سرعته. حركة المرور: TomTom.
+
+en: Remove my TomTom key
+ar: إزالة مفتاح TomTom
+
+en: {1} roads measured
+ar: طرق مقيسة: {1}
+
+en: {1} buses
+ar: حافلات: {1}
+
+en: Traffic…
+ar: حركة المرور…
+
+en: Here it needs a free key, below
+ar: يلزم هنا مفتاح مجاني، في الأسفل
+
+en: TomTom does not accept the key
+ar: لا يقبل TomTom المفتاح
+
+en: Today’s free traffic is used up
+ar: استُنفدت حصة اليوم المجانية
+
+en: Traffic needs a signal
+ar: حركة المرور تحتاج إلى إشارة
+
+en: The traffic did not load
+ar: لم تُحمَّل حركة المرور
+
+en: Measured at
+ar: قيست عند
+
+en: New York City’s sensors
+ar: مستشعرات مدينة نيويورك
+
+en: Minnesota’s sensors
+ar: مستشعرات مينيسوتا
+
+en: Finland’s sensors
+ar: مستشعرات فنلندا
+
+en: no limit
+ar: بلا حد
+
+en: Limit {1}, you {2}
+ar: الحد {1}، وأنت {2}
+
+en: Come closer to see the limits.
+ar: اقترب لرؤية الحدود.
+
+en: Posted limits, as volunteers wrote them down in OpenStreetMap; each sign in the unit of its country. A road with no number has none written there: its limit is not known here. The sign on the road decides, also at works and by changing signs.
+ar: الحدود المعلنة كما كتبها متطوعون في OpenStreetMap؛ كل لافتة بوحدة بلدها. الطريق بلا رقم لم يُكتب حده: فهو غير معروف هنا. اللافتة على الطريق هي الفاصل، وكذلك عند الأشغال واللافتات المتغيرة.
+
+en: Limit
+ar: الحد
+
+en: Changing signs there can say otherwise
+ar: قد تقول اللافتات المتغيرة هناك غير ذلك
+
+en: At some hours
+ar: في بعض الساعات
+
+en: two roads lie here; zoom in and tap one
+ar: هنا طريقان؛ قرّب واضغط على أحدهما
+
+en: none written for this road
+ar: لم يُكتب حد لهذا الطريق
+
+en: asking…
+ar: جارٍ السؤال…
+
+en: no road here
+ar: لا طريق هنا
+
+en: Measured
+ar: مقيس
+
+en: Usual at this hour
+ar: المعتاد في هذه الساعة
+
+en: {1} days
+ar: {1} أيام
+
+en: What is usual is not known yet ({1} of 3 days)
+ar: المعتاد غير معروف بعد ({1} من 3 أيام)
+
+en: What is usual at this hour is not known yet ({1} of 3 days)
+ar: المعتاد في هذه الساعة غير معروف بعد ({1} من 3 أيام)
+
+en: {1} bus{2} there tell the same
+ar: {1} حافلة{2} هناك تقول الشيء نفسه
+
+en: Buses there move faster: the sensor may be wrong
+ar: الحافلات هناك أسرع: قد يكون المستشعر مخطئاً
+
+en: One source only
+ar: مصدر واحد فقط
+
+en: bus, over
+ar: حافلة، على
+
+en: barely moving
+ar: بالكاد يتحرك
+
+en: not known yet
+ar: غير معروف بعد
+
+en: Buses: their own places, and their pace over the last five minutes, stops included. So a slow bus may only be at a stop, but where buses move well the road is open. From
+ar: الحافلات: مواقعها وسرعتها في الدقائق الخمس الأخيرة، شاملة التوقف. فقد تكون الحافلة البطيئة واقفة في محطة، لكن حيث تسير الحافلات جيداً فالطريق سالك. من
+
+en: No open bus feed is known here.
+ar: لا يُعرف هنا بث مفتوح للحافلات.
+
+en: as usual
+ar: كالمعتاد
+
+en: slower than usual
+ar: أبطأ من المعتاد
+
+en: less than half
+ar: أقل من النصف
+
+en: measured, usual not known
+ar: مقيس، والمعتاد غير معروف
+
+en: {1} readings of the last minutes
+ar: قراءات الدقائق الأخيرة: {1}
+
+en: {1} older ones are not drawn
+ar: لم تُرسم {1} أقدم منها
+
+en: no answer
+ar: لا جواب
+
+en: What is usual is learned on this phone, for each road, each hour, workdays and weekends apart, while this layer is open, and is told only after three days. Before that a road is held against its speed limit, where one is known. Dashed: the buses there tell otherwise than the sensor. Hold a finger on a road to see how sure it is.
+ar: يُتعلَّم المعتاد على هذا الهاتف، لكل طريق وكل ساعة، مع فصل أيام العمل عن العطلة، ما دامت هذه الطبقة مفتوحة، ولا يُذكر إلا بعد ثلاثة أيام. وقبل ذلك يُقارن الطريق بحده الأقصى إن عُرف. المتقطع: الحافلات تقول غير ما يقوله المستشعر. اضغط مطولاً على طريق لمعرفة درجة الثقة.
+
+en: Traffic
+ar: حركة المرور
+
+en: TomTom did not answer
+ar: لم يستجب TomTom
+
+en: no measured road here
+ar: لا طريق مقيس هنا
+
+en: when clear
+ar: حين يكون سالكاً
+
+en: Partly from its usual hours, not all measured now
+ar: بعضه من ساعاته المعتادة، ولم يُقَس كله الآن
+
+en: Storm here about
+ar: عاصفة هنا نحو
+
+en: Rain here about
+ar: مطر هنا نحو
+
+en: light rain
+ar: مطر خفيف
+
+en: rain
+ar: مطر
+
+en: heavy rain
+ar: مطر غزير
+
+en: very heavy rain, maybe hail
+ar: مطر غزير جداً، وربما بَرَد
+
+en: {1} here about
+ar: {1} هنا نحو
+
+en: There is rain over you now. Which way it goes cannot be told yet.
+ar: المطر فوقك الآن. لا يمكن بعد معرفة اتجاهه.
+
+en: No rain near you whose way could be told.
+ar: لا مطر قربك يمكن معرفة اتجاهه.
+
+en: It goes
+ar: يتجه إلى
+
+en: If it goes on as it goes, no rain passes over you in the next hour.
+ar: إن استمر على حاله فلن يمر مطر فوقك في الساعة القادمة.
+
+en: It rains over you now
+ar: تمطر فوقك الآن
+
+en: It reaches you about
+ar: يصل إليك نحو
+
+en: strongest about
+ar: الأشد نحو
+
+en: over by about
+ar: ينتهي نحو
+
+en: Each block is what the radar measured there: half a degree wide and 250 m long.
+ar: كل مربع هو ما قاسه الرادار هناك: عرضه نصف درجة وطوله 250 م.
+
+en: Blocks of about one kilometer.
+ar: مربعات من نحو كيلومتر.
+
+en: Radar
+ar: رادار
+
+en: Hold a finger on a storm and press “Where does it go” to see its path with the hours. Storms turn, grow and die, so nothing is told beyond an hour.
+ar: اضغط مطولاً على عاصفة ثم ”إلى أين تتجه“ لرؤية مسارها بالساعات. العواصف تنعطف وتكبر وتضمحل، فلا يُذكر شيء بعد ساعة.
+
+en: No rain here whose way can be told.
+ar: لا مطر هنا يمكن معرفة اتجاهه.
+
+en: It hardly moves.
+ar: تكاد لا تتحرك.
+
+en: It does not come toward you.
+ar: لا تأتي نحوك.
+
+en: It passes over you about {1}.
+ar: تمر فوقك نحو {1}.
+
+en: Nearest to you about {1}: {2} away.
+ar: أقرب ما تكون إليك نحو {1}: على بعد {2}.
+
+en: Wind
+ar: الرياح
+
+en: No compass direction yet
+ar: لا اتجاه من البوصلة بعد
+
+en: Straight ahead
+ar: إلى الأمام مباشرة
+
+en: Turn right {1}
+ar: انعطف يميناً {1}
+
+en: Turn left {1}
+ar: انعطف يساراً {1}
+
+en: Daylight
+ar: ضوء النهار
+
+en: Daylight, to sunset
+ar: ضوء النهار، حتى الغروب
+
+en: Last light, to
+ar: آخر ضوء، حتى
+
+en: Dark, first light
+ar: ظلام، أول ضوء
+
+en: Sunrise
+ar: الشروق
+
+en: Bearing, true
+ar: الاتجاه، حقيقي
+
+en: Left to go
+ar: المتبقي
+
+en: By your track
+ar: على مسارك
+
+en: PRACTICE: the GPS is wrong on purpose
+ar: تدريب: GPS خاطئ عمداً
+
+en: Off the route by
+ar: خارج الطريق بـ
+
+en: Position good to
+ar: الموقع دقيق إلى
+
+en: Old radar picture:
+ar: صورة رادار قديمة:
+
+en: Show less
+ar: عرض أقل
+
+en: {1} more
+ar: {1} أخرى
+
+en: What the colors mean
+ar: معنى الألوان
+
+en: Fused
+ar: مدمج
+
+en: Raw
+ar: خام
+
+en: Signals
+ar: إشارات
+
+en: Take it off the map
+ar: إزالة من الخريطة
+
+en: Route cleared.
+ar: مُسح الطريق.
+
+en: Track cleared.
+ar: مُسح المسار.
+
+en: My position
+ar: موقعي
+
+en: Point on the map
+ar: نقطة على الخريطة
+
+en: not a live GPS position:
+ar: ليس موقع GPS حياً:
+
+en: Your position
+ar: موقعك
+
+en: This point
+ar: هذه النقطة
+
+en: Close
+ar: إغلاق
+
+en: GPS good to ±{1} m
+ar: دقة GPS: ±{1} م
+
+en: forecast
+ar: توقعات
+
+en: Go to it
+ar: اذهب إليها
+
+en: Mark
+ar: علامة
+
+en: Where does this storm go?
+ar: إلى أين تتجه هذه العاصفة؟
+
+en: Way by car
+ar: طريق بالسيارة
+
+en: Way on foot
+ar: طريق سيراً
+
+en: Over open ground
+ar: عبر أرض مفتوحة
+
+en: I am at this point
+ar: أنا عند هذه النقطة
+
+en: More for this point
+ar: المزيد لهذه النقطة
+
+en: Ways out, signal, river, tides
+ar: الخروج، الإشارة، النهر، المدّ
+
+en: Hidden from me?
+ar: محجوبة عني؟
+
+en: I see it
+ar: أراها
+
+en: Add to card
+ar: إضافة إلى البطاقة
+
+en: What is seen from here
+ar: ما يُرى من هنا
+
+en: Stay out of its sight
+ar: البقاء خارج مرآها
+
+en: Leave the car near it
+ar: ترك السيارة قربها
+
+en: Blocked here
+ar: مسدود هنا
+
+en: Search for someone from here
+ar: البحث عن شخص من هنا
+
+en: Open the map here from now on
+ar: فتح الخريطة هنا من الآن
+
+en: {1} satellites{2}, they agree to {3}
+ar: {1} قمراً صناعياً{2}، متوافقة إلى {3}
+
+en: fetching the orbits of the satellites
+ar: جارٍ جلب مدارات الأقمار الصناعية
+
+en: the orbits did not load; they need internet
+ar: لم تُحمَّل المدارات؛ وهي تحتاج إلى الإنترنت
+
+en: too few satellites with a distance
+ar: عدد الأقمار ذات المسافة قليل جداً
+
+en: the orbits are too old
+ar: المدارات قديمة جداً
+
+en: the distances do not give a position
+ar: المسافات لا تعطي موقعاً
+
+en: waiting for the satellites
+ar: بانتظار الأقمار الصناعية
+
+en: Around you
+ar: حولك
+
+en: As lines
+ar: كخطوط
+
+en: Hide
+ar: إخفاء
+
+en: Which photograph
+ar: أي صورة
+
+en: The newest and sharpest here
+ar: الأحدث والأوضح هنا
+
+en: {1}, by year of flight
+ar: {1}، بحسب سنة الطيران
+
+en: The world, editions of {1}
+ar: العالم، إصدارات {1}
+
+en: Shown here
+ar: المعروض هنا
+
+en: The day is that of the edition. The flight or satellite pass was earlier, sometimes by years.
+ar: اليوم هو يوم الإصدار. أما الطيران أو مرور القمر فكان قبله، بسنوات أحياناً.
+
+en: The list of earlier editions did not load.
+ar: لم تُحمَّل قائمة الإصدارات السابقة.
+
+en: Come closer to see it
+ar: اقترب لرؤيتها
+
+en: Picture of
+ar: صورة من
+
+en: It did not load
+ar: لم تُحمَّل
+
+en: No forecast
+ar: لا توقعات
+
+en: dark blue: water all year; pale: some months only
+ar: أزرق داكن: ماء طوال السنة؛ فاتح: في بعض الأشهر فقط
+
+en: tree cover as it was in the year 2000
+ar: غطاء الأشجار كما كان في سنة 2000
+
+en: seen from space on
+ar: شوهد من الفضاء في
+
+en: also factories and gas flares, and none under clouds
+ar: يشمل المصانع ومشاعل الغاز، ولا شيء تحت الغيوم
+
+en: {1} answer
+ar: يستجيب: {1}
+
+en: Waiting for them
+ar: بانتظارها
+
+en: Only in the Android app
+ar: في تطبيق Android فقط
+
+en: OpenStreetMap did not answer
+ar: لم يستجب OpenStreetMap
+
+en: Sharpest
+ar: الأوضح
+
+en: Relief
+ar: تضاريس
+
+en: Topo
+ar: طوبوغرافية
+
+en: Aerial
+ar: جوية
+
+en: World topo
+ar: طوبوغرافية العالم
+
+en: World aerial
+ar: جوية العالم
+
+en: Contours
+ar: خطوط الكنتور
+
+en: Names and roads
+ar: الأسماء والطرق
+
+en: Place names
+ar: أسماء الأماكن
+
+en: Roads and trails
+ar: الطرق والدروب
+
+en: Marked trails
+ar: الدروب المعلَّمة
+
+en: Kind, and list of those here
+ar: النوع، وقائمة الموجود هنا
+
+en: Trails of the Forest Service
+ar: دروب هيئة الغابات
+
+en: Trails of the National Parks
+ar: دروب المتنزهات الوطنية
+
+en: Riding trails
+ar: دروب ركوب الخيل
+
+en: Ski slopes and tracks
+ar: منحدرات ومسارات التزلج
+
+en: Sea marks
+ar: العلامات البحرية
+
+en: Protected areas of the world
+ar: المناطق المحمية في العالم
+
+en: Roads seen from the air
+ar: طرق رُصدت من الجو
+
+en: Fetch them for this part of the map
+ar: جلبها لهذا الجزء من الخريطة
+
+en: Streams and water
+ar: الجداول والماء
+
+en: Places
+ar: الأماكن
+
+en: What you searched for
+ar: ما بحثت عنه
+
+en: Water, shelters, camps, trailheads, peaks
+ar: ماء، مآوٍ، مخيمات، بدايات دروب، قمم
+
+en: Animals and plants seen
+ar: حيوانات ونباتات شوهدت
+
+en: Kind, and list
+ar: النوع، والقائمة
+
+en: Hospitals, fire, police, AEDs
+ar: مستشفيات، إطفاء، شرطة، أجهزة إزالة الرجفان
+
+en: Alerts and weather
+ar: التنبيهات والطقس
+
+en: Alerts of every kind
+ar: تنبيهات من كل نوع
+
+en: List, and the sources
+ar: القائمة، والمصادر
+
+en: Fog, smoke, sand, dust
+ar: ضباب، دخان، رمل، غبار
+
+en: How far you can see
+ar: إلى أي مدى ترى
+
+en: Rain radar, and where storms go
+ar: رادار المطر، وإلى أين تتجه العواصف
+
+en: Clouds from space
+ar: الغيوم من الفضاء
+
+en: By their warmth: colored or white tops are the cold, high ones. Each block is one point of the satellite.
+ar: بحسب حرارتها: القمم الملوّنة أو البيضاء هي الباردة العالية. كل مربع نقطة واحدة من القمر الصناعي.
+
+en: Wind direction
+ar: اتجاه الرياح
+
+en: Open-Meteo forecast, 10 m above the ground. Valleys and woods turn it.
+ar: توقعات Open-Meteo على ارتفاع 10 م فوق الأرض. الأودية والغابات تحرف الرياح.
+
+en: Warnings and wildfires
+ar: التحذيرات والحرائق
+
+en: On the road and in the air
+ar: على الطريق وفي الجو
+
+en: Speed limits
+ar: حدود السرعة
+
+en: Traffic now
+ar: حركة المرور الآن
+
+en: Helicopters and airplanes
+ar: المروحيات والطائرات
+
+en: List of those near here
+ar: قائمة القريبة من هنا
+
+en: Fire and police calls
+ar: بلاغات الإطفاء والشرطة
+
+en: List of calls
+ar: قائمة البلاغات
+
+en: How steep the ground is
+ar: شدة انحدار الأرض
+
+en: Where water comes and goes
+ar: أين يأتي الماء ويذهب
+
+en: Trees
+ar: الأشجار
+
+en: Fires and heat, worldwide
+ar: الحرائق والحرارة، في العالم كله
+
+en: Public land
+ar: الأراضي العامة
+
+en: Directions and lines
+ar: الاتجاهات والخطوط
+
+en: Satellites and sources
+ar: الأقمار الصناعية والمصادر
+
+en: Each circle is the error that Android gives for that source: 68 of 100 times you are inside it. The oval is the error of the position worked out here: it is long in the direction that the satellites leave weak.
+ar: كل دائرة هي الخطأ الذي يذكره Android لذلك المصدر: أنت داخلها في 68 من كل 100 مرة. والشكل البيضوي هو خطأ الموقع المحسوب هنا: يطول في الاتجاه الذي تضعف فيه الأقمار.
+
+en: The ring is the horizon and you stand under its middle. Each mark is a satellite in its true direction: near you it is high in the sky, near the ring it is low. A large mark is heard strongly, a hollow one is not in use, a red cross was left out. The ring shows the sky, not a distance on the ground.
+ar: الحلقة هي الأفق وأنت تحت وسطها. كل علامة قمر صناعي في اتجاهه الحقيقي: قربك يعني عالياً في السماء، وقرب الحلقة يعني منخفضاً. العلامة الكبيرة مسموعة بقوة، والمفرغة غير مستخدمة، والصليب الأحمر مستبعَد. الحلقة تُظهر السماء، لا مسافة على الأرض.
+
+en: Each line is one satellite: its measured distance puts you somewhere on that line. Where the lines cross is the position worked out here. A dashed line was left out, since it did not agree with the others. Orbits: BKG, IGS.
+ar: كل خط قمر صناعي واحد: مسافته المقيسة تضعك في مكان ما على ذلك الخط. وحيث تتقاطع الخطوط هو الموقع المحسوب هنا. الخط المتقطع مستبعَد لأنه لم يتفق مع البقية. المدارات: BKG، IGS.
+
+en: Line to the sun, to set the map by
+ar: خط إلى الشمس، لتوجيه الخريطة به
+
+en: MGRS / USNG grid
+ar: شبكة MGRS / USNG
+
+en: Distance rings
+ar: حلقات المسافة
+
+en: Night shade
+ar: ظل الليل
+
+en: Turn all layers off
+ar: إطفاء كل الطبقات
+
+en: Only the map
+ar: الخريطة فقط
+
+en: Base map
+ar: خريطة الأساس
+
+en: More maps of this place: {1}
+ar: خرائط أخرى لهذا المكان: {1}
+
+en: Two maps at once
+ar: خريطتان معاً
+
+en: The second map
+ar: الخريطة الثانية
+
+en: {1} on
+ar: المشغَّل: {1}
+
+en: Save this area for use with no signal
+ar: احفظ هذه المنطقة للاستخدام دون اتصال
+
+en: Outlines of the official photographs: Editor Layer Index, CC BY-SA 3.0.
+ar: حدود الصور الرسمية: Editor Layer Index، CC BY-SA 3.0.
+
+en: Name of this place
+ar: اسم هذا المكان
+
+en: What it is
+ar: ما هو
+
+en: Photo, note
+ar: صورة، ملاحظة
+
+en: ran out
+ar: انتهت مدته
+
+en: Where you started
+ar: حيث بدأت
+
+en: Nothing marked yet. Press Mark spot, or hold a finger on the map.
+ar: لا علامات بعد. اضغط ”علامة“، أو اضغط مطولاً على الخريطة.
+
+en: Saved places
+ar: أماكن محفوظة
+
+en: Go to a grid (MGRS / USNG)
+ar: الانتقال إلى إحداثي شبكي (MGRS / USNG)
+
+en: That is not a full grid. Write the zone, the square and an even number of digits.
+ar: هذا ليس إحداثياً كاملاً. اكتب المنطقة والمربع وعدداً زوجياً من الأرقام.
+
+en: Your route
+ar: طريقك
+
+en: By azimuth and distance
+ar: بالسمت والمسافة
+
+en: Area with no signal
+ar: منطقة دون اتصال
+
+en: In the air near here
+ar: في الجو قرب هنا
+
+en: Where am I, with no GPS
+ar: أين أنا، دون GPS
+
+en: Stop going there
+ar: إيقاف الذهاب إليها
+
+en: Your position. Open to share it
+ar: موقعك. افتحه لمشاركته
+
+en: by car
+ar: بالسيارة
+
+en: by bicycle
+ar: بالدراجة
+
+en: on foot
+ar: سيراً
+
+en: Clear the route
+ar: مسح الطريق
+
+en: Your track
+ar: مسارك
+
+en: Go back
+ar: عُد
+
+en: Clear the track
+ar: مسح المسار
+
+en: Mark center
+ar: علامة في الوسط
+
+en: Mark spot
+ar: علامة
+
+en: Route
+ar: طريق
+
+en: Map with your position
+ar: الخريطة مع موقعك
+
+en: Show the buttons
+ar: إظهار الأزرار
+
+en: Map with your position. Hold a finger on it for the grid, distance and direction of a point
+ar: الخريطة مع موقعك. اضغط مطولاً عليها لمعرفة إحداثي نقطة ومسافتها واتجاهها
+
+en: Back to the map
+ar: العودة إلى الخريطة
+
+en: Open the compass
+ar: فتح البوصلة
+
+en: Move both maps together
+ar: تحريك الخريطتين معاً
+
+en: Move each map by itself
+ar: تحريك كل خريطة على حدة
+
+en: Center on me
+ar: التوسيط على موقعي
+
+en: North up
+ar: الشمال إلى الأعلى
+
+en: Turn the map the way I face
+ar: أدر الخريطة بحسب اتجاهي
+
+en: Aerial photo
+ar: صورة جوية
+
+en: shadow
+ar: ظل
+
+en: Sun
+ar: الشمس
+
+en: Line it up with the real sun to check
+ar: طابقها مع الشمس الحقيقية للتحقق
+
+en: Moon
+ar: القمر
+
+en: Line it up with the real moon to check
+ar: طابقه مع القمر الحقيقي للتحقق
+
+en: Waiting for the phone’s sensors
+ar: بانتظار مستشعرات الهاتف
+
+en: The compass is off
+ar: البوصلة متوقفة
+
+en: Set by you {1} min ago, by the sky, a street or a walk
+ar: ضبطتَها قبل {1} د، بالسماء أو بشارع أو بالمشي
+
+en: Good to about ±{1}°
+ar: دقيقة إلى نحو ±{1}°
+
+en: Error not known yet. Turn the phone in a figure 8
+ar: الخطأ غير معروف بعد. حرّك الهاتف على شكل 8
+
+en: Metal or a magnet may be near
+ar: قد يكون بقربك معدن أو مغناطيس
+
+en: Back to the compass
+ar: العودة إلى البوصلة
+
+en: The numbers
+ar: الأرقام
+
+en: Kind of compass
+ar: نوع البوصلة
+
+en: True & magnetic
+ar: حقيقي ومغناطيسي
+
+en: The numbers, explained
+ar: شرح الأرقام
+
+en: Compass with an arrow to the chosen direction
+ar: بوصلة بسهم إلى الاتجاه المختار
+
+en: Compass with a ring for true north, a ring for magnetic north, and a level
+ar: بوصلة بحلقة للشمال الحقيقي وحلقة للشمال المغناطيسي وميزان استواء
+
+en: Declination
+ar: الانحراف المغناطيسي
+
+en: Show degrees
+ar: عرض بالدرجات
+
+en: Show mils (6400)
+ar: عرض بالميل الزاوي (6400)
+
+en: Point to
+ar: أشر إلى
+
+en: Turn on the compass
+ar: تشغيل البوصلة
+
+en: Magnetic storm index, and the field here against the model
+ar: مؤشر العاصفة المغناطيسية، والمجال هنا مقابل النموذج
+
+en: Magnetic storm
+ar: عاصفة مغناطيسية
+
+en: Field against model
+ar: المجال مقابل النموذج
+
+en: west
+ar: غرباً
+
+en: east
+ar: شرقاً
+
+en: Source: Android (Google Play services).
+ar: المصدر: Android (خدمات Google Play).
+
+en: Source: WMM2025, NOAA and NGA.
+ar: المصدر: WMM2025، NOAA وNGA.
+
+en: Direction error
+ar: خطأ الاتجاه
+
+en: Half the width of the cone the true direction should lie in. Until the phone has been turned enough it has no figure to give.
+ar: نصف عرض المخروط الذي ينبغي أن يقع فيه الاتجاه الحقيقي. وقبل أن يُحرَّك الهاتف بما يكفي لا رقم لديه.
+
+en: Field angle
+ar: زاوية المجال
+
+en: How steeply the magnetic field dips into the ground.
+ar: مقدار ميل المجال المغناطيسي إلى داخل الأرض.
+
+en: Earth’s own field here: {1}°.
+ar: مجال الأرض نفسه هنا: {1}°.
+
+en: They do not match, so metal, a magnet or an uncalibrated sensor is affecting it.
+ar: لا يتطابقان، فهناك معدن أو مغناطيس أو مستشعر غير معاير يؤثر فيه.
+
+en: Field strength
+ar: شدة المجال
+
+en: Earth’s own field here: {1} µT.
+ar: مجال الأرض نفسه هنا: {1} µT.
+
+en: Sensor grade
+ar: درجة المستشعر
+
+en: The phone’s opinion of its own calibration. It does not check for metal near by.
+ar: رأي الهاتف في معايرته. ولا يتحقق من وجود معدن قريب.
+
+en: Source: Android sensor accuracy.
+ar: المصدر: دقة المستشعر في Android.
+
+en: True and magnetic
+ar: الحقيقي والمغناطيسي
+
+en: Where the top edge of the phone points, counted from the pole and from where a needle points.
+ar: إلى أين تشير حافة الهاتف العليا، محسوباً من القطب ومن حيث تشير الإبرة.
+
+en: How far a magnetic needle here points from true north.
+ar: مقدار ابتعاد الإبرة المغناطيسية هنا عن الشمال الحقيقي.
+
+en: Grid to magnetic
+ar: من الشبكي إلى المغناطيسي
+
+en: For a paper map and a needle: the angle between the map’s grid lines and magnetic north.
+ar: لخريطة ورقية وإبرة: الزاوية بين خطوط شبكة الخريطة والشمال المغناطيسي.
+
+en: Source: WMM2025 and UTM.
+ar: المصدر: WMM2025 وUTM.
+
+en: A circle divided into 6400 parts, the NATO standard. One mil is about 1 m wide at 1 km.
+ar: دائرة مقسمة إلى 6400 جزء، معيار الناتو. عرض الميل الزاوي الواحد نحو 1 م على بعد 1 كم.
+
+en: Level
+ar: الاستواء
+
+en: How far the phone is from lying flat. Flat is best for a direction.
+ar: مقدار ابتعاد الهاتف عن الوضع المسطح. المسطح أفضل لقراءة الاتجاه.
+
+en: Highest of the last 3 hours, measured. Storms start at Kp 5.
+ar: الأعلى في آخر 3 ساعات، مقيساً. تبدأ العواصف عند Kp 5.
+
+en: Source: NOAA SWPC.
+ar: المصدر: NOAA SWPC.
+
+en: WMM2025 Magnetic Field Calculator (2025–2029)
+ar: حاسبة المجال المغناطيسي WMM2025 ‏(2025–2029)
+
+en: Latitude (°)
+ar: خط العرض (°)
+
+en: Longitude (°)
+ar: خط الطول (°)
+
+en: Altitude (km MSL)
+ar: الارتفاع (كم فوق سطح البحر)
+
+en: Date
+ar: التاريخ
+
+en: Use Current Location
+ar: استخدام الموقع الحالي
+
+en: Calculate Field
+ar: حساب المجال
+
+en: Component
+ar: المركّبة
+
+en: Value
+ar: القيمة
+
+en: Annual Change / yr
+ar: التغير السنوي
+
+en: Declination (D)
+ar: الانحراف (D)
+
+en: Inclination / Dip (I)
+ar: الميل (I)
+
+en: Total Field (F)
+ar: المجال الكلي (F)
+
+en: Horizontal Intensity (H)
+ar: الشدة الأفقية (H)
+
+en: North Component (X)
+ar: المركّبة الشمالية (X)
+
+en: East Component (Y)
+ar: المركّبة الشرقية (Y)
+
+en: Down Component (Z)
+ar: المركّبة السفلى (Z)
+
+en: Grid Convergence / G-M Angle
+ar: تقارب الشبكة / زاوية G-M
+
+en: {1}° up
+ar: {1}° فوق الأفق
+
+en: below the horizon
+ar: تحت الأفق
+
+en: true north
+ar: الشمال الحقيقي
+
+en: You’re facing it
+ar: أنت تواجهه
+
+en: Track recording stopped.
+ar: توقف تسجيل المسار.
+
+en: Precise location permission is required to record a track.
+ar: يلزم إذن الموقع الدقيق لتسجيل مسار.
+
+en: Shared {1} ({2} bytes).
+ar: شورك {1} ‏({2} بايت).
+
+en: Exported {1}.
+ar: صُدّر {1}.
+
+en: Copied {1} to clipboard.
+ar: نُسخ {1} إلى الحافظة.
+
+en: Spot
+ar: نقطة
+
+en: Saved: {1}
+ar: حُفظ: {1}
+
+en: Share this position
+ar: مشاركة هذا الموقع
+
+en: Copied
+ar: نُسخ
+
+en: Sharing did not work here.
+ar: تعذّرت المشاركة هنا.
+
+en: Delete?
+ar: حذف؟
+
+en: Each map moves by itself. The one with the white name is moved by the buttons.
+ar: كل خريطة تتحرك وحدها. الأزرار تحرّك ذات الاسم الأبيض.
+
+en: Both maps move together.
+ar: تتحرك الخريطتان معاً.
+
+en: The start is set here.
+ar: حُدّدت البداية هنا.
+
+en: Setting the place…
+ar: جارٍ تحديد المكان…
+
+en: The map now opens at {1}
+ar: تُفتح الخريطة الآن عند {1}
+
+en: The place could not be set.
+ar: تعذّر تحديد المكان.
+
+en: yd
+ar: ياردة
+
+en: This is no GPX file, or there is no place in it.
+ar: هذا ليس ملف GPX، أو لا مكان فيه.
+
+en: Imported {1} track points and {2} waypoints.
+ar: استُوردت نقاط المسار ({1}) والعلامات ({2}).
+
+en: No direction from the phone yet.
+ar: لا اتجاه من الهاتف بعد.
+
+en: Rain radar
+ar: رادار المطر
+
+en: Clouds
+ar: الغيوم
+
+en: Wind forecast
+ar: توقعات الرياح
+
+en: Storm warnings
+ar: تحذيرات العواصف
+
+en: Aircraft
+ar: الطائرات
+
+en: Fires and heat
+ar: الحرائق والحرارة
+
+en: Satellite orbits
+ar: مدارات الأقمار الصناعية
+
+en: the oldest
+ar: الأقدم
+
+en: Area
+ar: منطقة
+
+en: Trails and roads seen last
+ar: آخر ما عُرض من دروب وطرق
+
+en: Hospitals and help
+ar: المستشفيات والمساعدة
+
+en: Water, shelters, camps
+ar: ماء، مآوٍ، مخيمات
+
+en: Roads for the car
+ar: طرق السيارة
+
+en: Landmarks
+ar: معالم
+
+en: Masts
+ar: أبراج الاتصالات
+
+en: Routing area
+ar: منطقة توجيه
+
+en: Trails and outdoors
+ar: الدروب والهواء الطلق
+
+en: Official maps
+ar: خرائط رسمية
+
+en: Old maps
+ar: خرائط قديمة
+
+en: Bare ground and height
+ar: الأرض الجرداء والارتفاع
+
+en: From space
+ar: من الفضاء
+
+en: Sea, air and more
+ar: البحر والجو وغيرهما
+
+en: Everything that is published for the middle of the map. Move the map and the list changes.
+ar: كل ما نُشر لوسط الخريطة. حرّك الخريطة فتتغير القائمة.
+
+en: No internet now.
+ar: لا إنترنت الآن.
+
+en: This map gave no picture for this spot. Another map lies under it.
+ar: لم تعطِ هذه الخريطة صورة لهذا الموضع. تحتها خريطة أخرى.
+
+en: In use now.
+ar: مستخدمة الآن.
+
+en: Back to the usual map
+ar: العودة إلى الخريطة المعتادة
+
+en: Your own map, by its address
+ar: خريطتك الخاصة، بعنوانها
+
+en: In use
+ar: مستخدمة
+
+en: Use
+ar: استخدام
+
+en: Name
+ar: الاسم
+
+en: Closest zoom
+ar: أقصى تقريب
+
+en: Address with {z}, {x} and {y}, or a WMS address
+ar: عنوان فيه {z} و{x} و{y}، أو عنوان WMS
+
+en: Add this map
+ar: إضافة هذه الخريطة
+
+en: List and outlines: Editor Layer Index, CC BY-SA 3.0, and the agencies named. Each map is fetched from its own server, which sees which part you look at.
+ar: القائمة والحدود: Editor Layer Index، CC BY-SA 3.0، والجهات المذكورة. تُجلب كل خريطة من خادمها، وهو يرى أي جزء تنظر إليه.
+
+en: To use
+ar: للاستعمال
+
+en: To see from afar
+ar: ما يُرى من بعيد
+
+en: In the field
+ar: في الميدان
+
+en: Left off most maps
+ar: ما تغفله معظم الخرائط
+
+en: Choose what to look for.
+ar: اختر ما تبحث عنه.
+
+en: This part of the map is too large. Come closer.
+ar: هذا الجزء من الخريطة كبير جداً. اقترب.
+
+en: No internet now. The last answer stays below.
+ar: لا إنترنت الآن. تبقى الإجابة الأخيرة في الأسفل.
+
+en: No answer from: {1}. Try again in a minute.
+ar: لا جواب من: {1}. حاول بعد دقيقة.
+
+en: Your own question
+ar: سؤالك الخاص
+
+en: The list of tags did not answer.
+ar: لم تستجب قائمة الوسوم.
+
+en: along the way
+ar: على طول الطريق
+
+en: Read
+ar: قراءة
+
+en: take away
+ar: إزالة
+
+en: Another word, or a tag such as surface=sand
+ar: كلمة أخرى، أو وسم مثل surface=sand
+
+en: No such thing is known by that word.
+ar: لا يُعرف شيء بهذه الكلمة.
+
+en: Where
+ar: أين
+
+en: On the part of the map that is open
+ar: في الجزء المفتوح من الخريطة
+
+en: Up to {1} from me
+ar: حتى {1} مني
+
+en: Along my route
+ar: على طول طريقي
+
+en: Only where they stand together
+ar: فقط حيث تجتمع معاً
+
+en: Not farther apart than
+ar: لا تتباعد أكثر من
+
+en: One place where they stand together
+ar: مكان واحد تجتمع فيه
+
+en: {1} places where they stand together
+ar: أماكن تجتمع فيها: {1}
+
+en: {1} found
+ar: عُثر على {1}
+
+en: There are more than {1}; only some came. Come closer to get them all.
+ar: هناك أكثر من {1}؛ وصل بعضها فقط. اقترب للحصول عليها كلها.
+
+en: Do you see all of these around you? Then you may stand at one of these places. Others may look the same.
+ar: هل ترى كل هذه حولك؟ إذن قد تكون في أحد هذه الأماكن. وقد تشبهها أماكن أخرى.
+
+en: I stand here
+ar: أقف هنا
+
+en: Keep as a list
+ar: حفظ كقائمة
+
+en: Your own question in Overpass QL
+ar: سؤالك الخاص بلغة Overpass QL
+
+en: Ask
+ar: اسأل
+
+en: Things: OpenStreetMap contributors. What no one has entered there is not found, so an empty answer does not mean that there is nothing. Around you, only a rounded place is sent.
+ar: الأشياء: مساهمو OpenStreetMap. ما لم يُدخله أحد هناك لا يُعثر عليه، فالجواب الفارغ لا يعني عدم وجود شيء. حولك لا يُرسل إلا مكان مقرّب.
+
+en: Places you paste or keep from a search. They stay on this phone and need no signal.
+ar: أماكن تلصقها أو تحفظها من بحث. تبقى على هذا الهاتف ولا تحتاج إلى إشارة.
+
+en: {1} places
+ar: الأماكن: {1}
+
+en: Open
+ar: فتح
+
+en: Show all
+ar: عرض الكل
+
+en: Paste a list
+ar: لصق قائمة
+
+en: Name of the list
+ar: اسم القائمة
+
+en: One place on each line: a name and its coordinates, or a link of another map
+ar: مكان واحد في كل سطر: اسم وإحداثياته، أو رابط من خريطة أخرى
+
+en: Add the list
+ar: إضافة القائمة
+
+en: These lines were not understood:
+ar: لم تُفهم هذه الأسطر:
+
+en: GPX, KML and GeoJSON files are opened under Files.
+ar: ملفات GPX وKML وGeoJSON تُفتح من ”الملفات“.
+
+en: The heights of this place did not come.
+ar: لم تصل ارتفاعات هذا المكان.
+
+en: Blue is in sight: {1} of 100 parts of the ground within {2}.
+ar: الأزرق مرئي: {1} من 100 جزء من الأرض ضمن {2}.
+
+en: The ground that can be seen from a point.
+ar: الأرض التي يمكن رؤيتها من نقطة.
+
+en: How far
+ar: إلى أي بعد
+
+en: Your eyes above the ground
+ar: ارتفاع عينيك فوق الأرض
+
+en: What you look for stands
+ar: ارتفاع ما تبحث عنه
+
+en: on the ground
+ar: على الأرض
+
+en: From where I am
+ar: من مكاني
+
+en: By the ground alone, with the curve of the earth. Trees, houses and haze hide more. To look from another place, hold a finger on the map there.
+ar: بحسب الأرض وحدها مع انحناء الأرض. الأشجار والبيوت والضباب تحجب أكثر. للنظر من مكان آخر، اضغط مطولاً على الخريطة هناك.
+
+en: This place is in water, or its heights are missing.
+ar: هذا المكان في الماء، أو ارتفاعاته ناقصة.
+
+en: Hold a finger on the map where the person was last seen, and press “Search for someone from here”.
+ar: اضغط مطولاً على الخريطة حيث شوهد الشخص آخر مرة، ثم ”البحث عن شخص من هنا“.
+
+en: meters
+ar: متر
+
+en: Call the emergency service first. This helps you search while they come.
+ar: اتصل بالطوارئ أولاً. هذا يساعدك على البحث ريثما يصلون.
+
+en: Whom to call
+ar: بمن تتصل
+
+en: Last seen at
+ar: شوهد آخر مرة عند
+
+en: Could be moving at
+ar: قد يتحرك بسرعة
+
+en: Can be as far as
+ar: قد يكون على بعد يصل إلى
+
+en: in a straight line by now (the ring).
+ar: بخط مستقيم حتى الآن (الحلقة).
+
+en: Orange is within reach over this ground, round water and cliffs.
+ar: البرتقالي في المتناول عبر هذه الأرض، حول الماء والجروف.
+
+en: Water and paths did not come.
+ar: لم يصل الماء والدروب.
+
+en: Shown up to {1}.
+ar: معروض حتى {1}.
+
+en: How far over this ground
+ar: إلى أي بعد عبر هذه الأرض
+
+en: Lines to walk
+ar: خطوط للمشي
+
+en: Side by side
+ar: جنباً إلى جنب
+
+en: Growing square
+ar: مربع متسع
+
+en: Sectors
+ar: قطاعات
+
+en: For an area with no better hint, or for several people in a row.
+ar: لمنطقة بلا دليل أفضل، أو لعدة أشخاص في صف.
+
+en: When the last place is known well.
+ar: حين يكون المكان الأخير معروفاً جيداً.
+
+en: For a small area round a known place: you pass the middle three times.
+ar: لمنطقة صغيرة حول مكان معروف: تمر بالوسط ثلاث مرات.
+
+en: Length of a leg
+ar: طول المقطع
+
+en: Between the lines
+ar: بين الخطوط
+
+en: Length
+ar: الطول
+
+en: Width
+ar: العرض
+
+en: Number of legs
+ar: عدد المقاطع
+
+en: Direction of the first line, degrees
+ar: اتجاه الخط الأول، درجات
+
+en: to walk
+ar: للمشي
+
+en: Your track passed {1} of 100 parts of this area.
+ar: مر مسارك بـ{1} من 100 جزء من هذه المنطقة.
+
+en: Follow these lines
+ar: اتبع هذه الخطوط
+
+en: Choose the space between the lines so that you would see a person halfway. Record a track to know what was passed. Call out, stop and listen. Several phones see each other under Share with a group.
+ar: اختر المسافة بين الخطوط بحيث ترى شخصاً في منتصفها. سجّل مساراً لتعرف ما مررت به. نادِ وتوقف وأنصت. يرى بعض الهواتف بعضاً من خلال ”المشاركة مع مجموعة“.
+
+en: The address must begin with https.
+ar: يجب أن يبدأ العنوان بـ https.
+
+en: This is not the address of a map: it needs {z}, {x} and {y}, or a WMS GetMap.
+ar: هذا ليس عنوان خريطة: يلزم {z} و{x} و{y}، أو WMS GetMap.
+
+en: List
+ar: قائمة
+
+en: Direct
+ar: مباشر
+
+en: by the time it takes on foot
+ar: بحسب وقت المشي
+
+en: Little climbing
+ar: صعود قليل
+
+en: goes round hills
+ar: يلتف حول التلال
+
+en: Gentle slopes
+ar: منحدرات لطيفة
+
+en: nothing over 15°
+ar: لا شيء فوق 15°
+
+en: Out of sight
+ar: بعيداً عن الأنظار
+
+en: of the point you marked
+ar: من النقطة التي علّمتها
+
+en: Carrying someone
+ar: حمل شخص
+
+en: nothing over 14°, and off the sides of slopes
+ar: لا شيء فوق 14°، وبعيداً عن جوانب المنحدرات
+
+en: That is {1} away. Over open ground it reaches {2}.
+ar: تبعد {1}. عبر أرض مفتوحة يصل الحساب إلى {2}.
+
+en: You are there.
+ar: أنت هناك.
+
+en: One end lies in water, on a blocked place, or where heights are missing.
+ar: أحد الطرفين في الماء، أو في مكان مسدود، أو حيث تنقص الارتفاعات.
+
+en: No way was found: water, cliffs or steep ground lie across.
+ar: لم يُعثر على طريق: يعترض ماء أو جروف أو أرض شديدة الانحدار.
+
+en: The heights did not come. Save this area ahead to have them with no signal.
+ar: لم تصل الارتفاعات. احفظ هذه المنطقة مسبقاً لتكون متاحة دون اتصال.
+
+en: Hold a finger on the map where you want to go, and press “Over open ground”.
+ar: اضغط مطولاً على الخريطة حيث تريد الذهاب، ثم ”عبر أرض مفتوحة“.
+
+en: no such way
+ar: لا طريق كهذا
+
+en: steepest
+ar: الأشد انحداراً
+
+en: in sight {1} of 100
+ar: مرئي {1} من 100
+
+en: From where you are to the point you chose, where no path is mapped.
+ar: من مكانك إلى النقطة التي اخترتها، حيث لا درب على الخريطة.
+
+en: Water and paths did not come: only the slopes are counted.
+ar: لم يصل الماء والدروب: تُحسب المنحدرات فقط.
+
+en: Some heights are missing. Nothing leads through there.
+ar: بعض الارتفاعات ناقصة. لا طريق يمر من هناك.
+
+en: Work it out again from here
+ar: احسبه مجدداً من هنا
+
+en: Forget {1} blocked places
+ar: نسيان الأماكن المسدودة ({1})
+
+en: Forget the point to hide from
+ar: نسيان النقطة المراد الاختفاء عنها
+
+en: Flat ground near the goal
+ar: أرض مستوية قرب الهدف
+
+en: across
+ar: عرضاً
+
+en: of the goal
+ar: من الهدف
+
+en: None was found here.
+ar: لم يُعثر على شيء هنا.
+
+en: By the heights alone. Trees, wires and soft ground are not known: a pilot decides where to land.
+ar: بحسب الارتفاعات وحدها. لا تُعرف الأشجار والأسلاك والأرض الرخوة: الطيار يقرر أين يهبط.
+
+en: By slope, mapped water, cliffs and paths. Fences, thickets, mud and private land are not counted: look before each step. Met a wall? Hold a finger on it, press “Blocked here”, and it is worked out again.
+ar: بحسب المنحدر والماء والجروف والدروب المرسومة. لا تُحسب الأسيجة والأحراش والوحل والأراضي الخاصة: انظر قبل كل خطوة. صادفت جداراً؟ اضغط مطولاً عليه ثم ”مسدود هنا“، فيُحسب مجدداً.
+
+en: Now choose where to go.
+ar: اختر الآن إلى أين تذهب.
+
+en: No road that a path joins to this point is on the map, within about a mile.
+ar: لا طريق على الخريطة يصله درب بهذه النقطة، ضمن نحو 1.5 كم.
+
+en: The roads to there did not come: only the walk is known.
+ar: لم تصل الطرق إلى هناك: المعروف هو المشي فقط.
+
+en: The paths near this point did not come.
+ar: لم تصل الدروب قرب هذه النقطة.
+
+en: Where a car can stop, and the way from there by foot. Looked for from the goal outward, so that a wall or a river between them counts.
+ar: أين يمكن لسيارة أن تقف، والطريق من هناك سيراً. يُبحث من الهدف إلى الخارج، فيُحسب أي جدار أو نهر بينهما.
+
+en: A road with no name
+ar: طريق بلا اسم
+
+en: drive
+ar: قيادة
+
+en: then walk
+ar: ثم مشي
+
+en: of it on steps
+ar: منه على درج
+
+en: narrowest
+ar: الأضيق
+
+en: Drive there
+ar: القيادة إلى هناك
+
+en: Walk from there
+ar: المشي من هناك
+
+en: Widths are told only where the map has them. Someone who knows the place can wait at the road and lead on.
+ar: لا يُذكر العرض إلا حيث تعرفه الخريطة. يمكن لمن يعرف المكان أن ينتظر عند الطريق ويرشد.
+
+en: Hide from here
+ar: الاختفاء عن هنا
+
+en: Flat ground
+ar: أرض مستوية
+
+en: Calling comes first. Send this when a call does not go through, or read it out.
+ar: الاتصال أولاً. أرسل هذا حين لا تنجح المكالمة، أو اقرأه بصوت عالٍ.
+
+en: How many people
+ar: عدد الأشخاص
+
+en: Who is hurt and how
+ar: من المصاب وكيف
+
+en: one, broken leg, awake
+ar: واحد، ساق مكسورة، واعٍ
+
+en: What you need
+ar: ما تحتاج إليه
+
+en: cannot walk, no water
+ar: لا أستطيع المشي، لا ماء
+
+en: What a searcher would see
+ar: ما سيراه الباحث
+
+en: west bank of the stream, red tent
+ar: الضفة الغربية للجدول، خيمة حمراء
+
+en: In English
+ar: بالإنجليزية
+
+en: Send or copy
+ar: إرسال أو نسخ
+
+en: Not every emergency number takes text messages. A text often goes out where a call does not. Save the battery: lower the screen and close what you do not need, but leave the phone on so that it can be reached.
+ar: ليس كل رقم طوارئ يستقبل الرسائل النصية. كثيراً ما تخرج الرسالة حيث لا تنجح المكالمة. وفّر البطارية: خفّض إضاءة الشاشة وأغلق ما لا تحتاجه، لكن اترك الهاتف يعمل ليمكن الوصول إليه.
+
+en: Message for rescuers
+ar: رسالة للمنقذين
+
+en: Leave the car
+ar: ترك السيارة
+
+en: Ambulance
+ar: الإسعاف
+
+en: Fire
+ar: الإطفاء
+
+en: Coast guard
+ar: خفر السواحل
+
+en: Ordnance Survey grid
+ar: شبكة Ordnance Survey
+
+en: Israeli grid (ITM), east / north
+ar: الشبكة الإسرائيلية (ITM)، شرق / شمال
+
+en: Swiss grid (LV95)
+ar: الشبكة السويسرية (LV95)
+
+en: On maps made in China (GCJ-02)
+ar: على الخرائط المصنوعة في الصين (GCJ-02)
+
+en: Call
+ar: اتصال
+
+en: All services
+ar: كل الخدمات
+
+en: if no answer
+ar: إن لم يُجب أحد
+
+en: by your last known place
+ar: بحسب آخر مكان معروف لك
+
+en: Open sea or unknown country
+ar: بحر مفتوح أو بلد غير معروف
+
+en: The phone network is in
+ar: شبكة الهاتف في
+
+en: US National Grid (ground rescue)
+ar: الشبكة الوطنية الأمريكية (إنقاذ بري)
+
+en: Military grid (MGRS)
+ar: الشبكة العسكرية (MGRS)
+
+en: Degrees and minutes (aircraft, boats)
+ar: درجات ودقائق (طائرات، قوارب)
+
+en: Read my place aloud
+ar: اقرأ مكاني بصوت عالٍ
+
+en: How they find you here
+ar: كيف يجدونك هنا
+
+en: In this country a phone sends its place by itself when it calls an emergency number, if the network allows.
+ar: في هذا البلد يرسل الهاتف مكانه تلقائياً عند الاتصال برقم طوارئ، إن سمحت الشبكة.
+
+en: Here only some call centers receive the place that a phone sends by itself in an emergency call. Say where you are.
+ar: هنا لا يستقبل إلا بعض مراكز الاتصال المكان الذي يرسله الهاتف تلقائياً في مكالمة طوارئ. قل أين أنت.
+
+en: This country is not on the list of those that receive a phone’s place by itself. They may see only the cell tower. Say where you are.
+ar: هذا البلد ليس في قائمة من يستقبلون مكان الهاتف تلقائياً. قد لا يرون إلا برج الاتصالات. قل أين أنت.
+
+en: list of October 2024
+ar: قائمة أكتوبر 2024
+
+en: Search and rescue on the ground works by the US National Grid, aircraft by degrees and minutes. On a highway tell the road, the direction and the last mile marker.
+ar: يعمل البحث والإنقاذ البري بالشبكة الوطنية الأمريكية، والطائرات بالدرجات والدقائق. على طريق سريع اذكر الطريق والاتجاه وآخر علامة ميل.
+
+en: Begin with the town or the road and a landmark, then the numbers above. A numbered rescue sign near you is the surest.
+ar: ابدأ بالمدينة أو الطريق ومعلم، ثم الأرقام أعلاه. لافتة إنقاذ مرقمة بقربك هي الأضمن.
+
+en: Maps made in China stand some hundreds of meters beside the satellites’ place. For someone who types into such a map give the GCJ-02 numbers, and say that they are.
+ar: الخرائط المصنوعة في الصين تنحرف بضع مئات من الأمتار عن مكان الأقمار الصناعية. لمن يكتب في خريطة كهذه أعطِ أرقام GCJ-02، وقل إنها كذلك.
+
+en: stream
+ar: جدول
+
+en: canal
+ar: قناة
+
+en: river
+ar: نهر
+
+en: cliff
+ar: جرف
+
+en: shoreline
+ar: شاطئ
+
+en: road
+ar: طريق
+
+en: dirt road
+ar: طريق ترابي
+
+en: Draw a route first.
+ar: ارسم طريقاً أولاً.
+
+en: Read aloud
+ar: قراءة بصوت عالٍ
+
+en: Radio sounds: niner, fife, tree
+ar: نطق الراديو: niner, fife, tree
+
+en: Beside you
+ar: بجانبك
+
+en: left
+ar: يسار
+
+en: right
+ar: يمين
+
+en: Cross
+ar: اعبر
+
+en: Gone too far if you reach
+ar: تجاوزتَ الحد إن وصلت إلى
+
+en: The first 80 legs are shown.
+ar: تُعرض أول 80 مرحلة.
+
+en: The direction and length of each leg are straight; the trail itself bends between them by up to
+ar: اتجاه كل مرحلة وطولها بخط مستقيم؛ أما الدرب نفسه فينحني بينها حتى
+
+en: Streams, roads and cliffs are those of OpenStreetMap.
+ar: الجداول والطرق والجروف من OpenStreetMap.
+
+en: Streams, roads and cliffs were not checked.
+ar: لم تُفحص الجداول والطرق والجروف.
+
+en: The voice speaks English.
+ar: الصوت يتكلم الإنجليزية.
+
+en: This phone has no English voice. It can be added in Android’s settings, under Text-to-speech.
+ar: لا صوت إنجليزياً في هذا الهاتف. يمكن إضافته من إعدادات Android، تحت ”تحويل النص إلى كلام“.
+
+en: There is no voice here.
+ar: لا يوجد صوت هنا.
+
+en: Walking
+ar: مشي
+
+en: Cycling
+ar: دراجات
+
+en: Mountain bike
+ar: دراجة جبلية
+
+en: international
+ar: دولي
+
+en: national
+ar: وطني
+
+en: regional
+ar: إقليمي
+
+en: local
+ar: محلي
+
+en: Waymarked Trails did not answer.
+ar: لم يستجب Waymarked Trails.
+
+en: no name
+ar: بلا اسم
+
+en: sign
+ar: لافتة
+
+en: No marked trail on the map in this view. Unmarked paths may still be there.
+ar: لا درب معلَّماً على الخريطة في هذا العرض. قد توجد دروب غير معلَّمة.
+
+en: Signed routes that volunteers entered into OpenStreetMap, by Waymarked Trails (CC BY-SA). Needs a signal.
+ar: دروب ذات لافتات أدخلها متطوعون في OpenStreetMap، عبر Waymarked Trails (CC BY-SA). تحتاج إلى إشارة.
+
+en: Something passed, but with no clear tone in it. No speed.
+ar: مر شيء، لكن دون نغمة واضحة فيه. لا سرعة.
+
+en: Wi-Fi is switched off on this phone.
+ar: شبكة Wi-Fi متوقفة على هذا الهاتف.
+
+en: Android gives the Wi-Fi around only to an app that may know the place. That was not allowed.
+ar: لا يعطي Android شبكات Wi-Fi المحيطة إلا لتطبيق يُسمح له بمعرفة المكان. لم يُسمح بذلك.
+
+en: This works in the Android app only.
+ar: يعمل هذا في تطبيق Android فقط.
+
+en: No receiver answers on this phone. See below what it needs.
+ar: لا يستجيب أي مستقبِل على هذا الهاتف. انظر أدناه ما يلزم.
+
+en: How many passed in each minute
+ar: كم مر في كل دقيقة
+
+en: The first number comes when a whole minute is over.
+ar: يظهر الرقم الأول بعد انتهاء دقيقة كاملة.
+
+en: cars in the last minute, by their tires
+ar: سيارات في الدقيقة الأخيرة، بحسب إطاراتها
+
+en: came and went in the last minute
+ar: جاءت وذهبت في الدقيقة الأخيرة
+
+en: stayed
+ar: بقيت
+
+en: More than in the last half hour
+ar: أكثر مما كان في نصف الساعة الأخير
+
+en: Less than in the last half hour
+ar: أقل مما كان في نصف الساعة الأخير
+
+en: As in the last half hour
+ar: كما كان في نصف الساعة الأخير
+
+en: {1} tire{2} under 26 psi in this minute
+ar: {1} إطار{2} دون 26 psi في هذه الدقيقة
+
+en: The pitches that the phone hears, the last seven seconds
+ar: النغمات التي يسمعها الهاتف، في الثواني السبع الأخيرة
+
+en: pitch fell
+ar: انخفضت النغمة
+
+en: Stand beside a road. One car at a time.
+ar: قف بجانب طريق. سيارة واحدة في كل مرة.
+
+en: Listen
+ar: استمع
+
+en: How it is known
+ar: كيف يُعرف ذلك
+
+en: A car that comes toward you pushes its sound together, and the pitch is higher; when it goes away the sound is drawn out, and the pitch is lower. You hear it as a fall while it passes. How far it falls depends only on its speed and the speed of sound.
+ar: السيارة القادمة نحوك تضغط صوتها فتعلو النغمة؛ وحين تبتعد يتمدد الصوت فتنخفض. تسمع ذلك هبوطاً أثناء مرورها. ومقدار الهبوط يتوقف على سرعتها وسرعة الصوت فقط.
+
+en: c, the speed of sound, is {1} {2} in air of {3}{4}.
+ar: c، سرعة الصوت، هي {1} {2} في هواء حرارته {3}{4}.
+
+en: The line drawn over the picture is the fall that fits best. The two numbers under the speed are how far it could be off.
+ar: الخط المرسوم فوق الصورة هو الهبوط الأنسب. والرقمان تحت السرعة هما مقدار الخطأ المحتمل.
+
+en: It works for one car on a straight road that passes within some 15 yards. Two cars together, a bend, music or strong wind spoil it. So far it was tried on sounds made by a computer, not against a radar gun, so do not rely on it.
+ar: يعمل مع سيارة واحدة على طريق مستقيم تمر ضمن نحو 15 م. سيارتان معاً أو منعطف أو موسيقى أو ريح قوية تفسده. جُرّب حتى الآن على أصوات صنعها حاسوب، لا مقابل رادار سرعة، فلا تعتمد عليه.
+
+en: The microphone runs only on this page, while you listen. Eight seconds of sound are held and written over; nothing is saved or sent.
+ar: يعمل الميكروفون في هذه الصفحة فقط، أثناء الاستماع. تُحفظ ثماني ثوانٍ من الصوت ثم يُكتب فوقها؛ لا يُحفظ شيء ولا يُرسل.
+
+en: How much passes
+ar: كم يمر
+
+en: Wi-Fi of cars
+ar: Wi-Fi السيارات
+
+en: Tire sensors
+ar: مستشعرات الإطارات
+
+en: What these count
+ar: ما الذي تعدّه هذه
+
+en: Many new cars carry a Wi-Fi hotspot. Standing beside a road, the phone listens twice a minute: what is there both times is a shop, a home or your own car, and what is there once came and went. Phones in pockets and buses are among them too, and many cars send nothing. So it is not a count of cars; it tells whether more goes by than before.
+ar: كثير من السيارات الجديدة فيها نقطة Wi-Fi. يستمع الهاتف بجانب الطريق مرتين في الدقيقة: ما يظهر في المرتين متجر أو بيت أو سيارتك، وما يظهر مرة جاء وذهب. وبينها أيضاً هواتف في الجيوب وحافلات، وكثير من السيارات لا يرسل شيئاً. فهذا ليس عدّاً للسيارات؛ بل يخبر هل يمر أكثر من قبل.
+
+en: In most cars made for the United States since late 2007 each tire tells its pressure by radio, about once a minute while it turns, so a car that passes quickly is often missed. The phone cannot hear that by itself. It needs a USB radio receiver (RTL-SDR) and the free program rtl_433 running on this phone, for example in Termux:
+ar: في معظم السيارات المصنوعة للولايات المتحدة منذ أواخر 2007 يرسل كل إطار ضغطه بالراديو، نحو مرة في الدقيقة أثناء دورانه، فكثيراً ما تفوت سيارة مسرعة. لا يستطيع الهاتف سماع ذلك وحده. يلزمه مستقبِل راديو USB ‏(RTL-SDR) والبرنامج المجاني rtl_433 يعمل على هذا الهاتف، في Termux مثلاً:
+
+en: Outside North America the tires speak at 433.92M. The four of one car are counted as one.
+ar: خارج أمريكا الشمالية ترسل الإطارات على 433.92M. تُحسب إطارات السيارة الأربعة واحداً.
+
+en: No car can be followed. What was heard is forgotten when its minute ends, and only the number stays, until you leave this page. Nothing is sent.
+ar: لا يمكن تتبع أي سيارة. يُنسى ما سُمع حين تنتهي دقيقته، ولا يبقى إلا الرقم حتى تغادر هذه الصفحة. لا يُرسل شيء.
+
+en: Stopped after 30 minutes.
+ar: توقف بعد 30 دقيقة.
+
+en: The microphone is not available or was not allowed.
+ar: الميكروفون غير متاح أو لم يُسمح به.
+
+en: {1} s ago
+ar: قبل {1} ث
+
+en: The satellites as they stand over you
+ar: الأقمار الصناعية كما هي فوقك
+
+en: The middle is straight up, the rim is the horizon. Full: used. Hollow: only heard. Gold ring: second frequency.
+ar: الوسط هو الأعلى مباشرة، والحافة هي الأفق. ممتلئ: مستخدم. مفرغ: مسموع فقط. حلقة ذهبية: تردد ثانٍ.
+
+en: Other
+ar: أخرى
+
+en: Satellites alone (GPS)
+ar: الأقمار الصناعية وحدها (GPS)
+
+en: Wi-Fi and cell (network)
+ar: Wi-Fi وشبكة الهاتف (الشبكة)
+
+en: All together (fused)
+ar: الكل معاً (مدمج)
+
+en: Worked out here from raw distances
+ar: محسوب هنا من المسافات الخام
+
+en: Worked out here from Wi-Fi, Bluetooth and cell signals
+ar: محسوب هنا من إشارات Wi-Fi وBluetooth وشبكة الهاتف
+
+en: beaconDB, when it was asked
+ar: beaconDB، حين سُئل
+
+en: No differences
+ar: لا فروق
+
+en: Not compared
+ar: لم يُقارن
+
+en: Differences found
+ar: وُجدت فروق
+
+en: map uses GPS
+ar: الخريطة بحسب GPS
+
+en: map uses Wi-Fi and cell
+ar: الخريطة بحسب Wi-Fi وشبكة الهاتف
+
+en: map uses the raw satellite distances
+ar: الخريطة بحسب مسافات الأقمار الخام
+
+en: map uses the last matching position
+ar: الخريطة بحسب آخر موقع متوافق
+
+en: GPS check
+ar: فحص GPS
+
+en: Result
+ar: النتيجة
+
+en: Distance from Wi-Fi/cell
+ar: البعد عن Wi-Fi/شبكة الهاتف
+
+en: needs both, within a minute
+ar: يلزم كلاهما، خلال دقيقة
+
+en: Set by another app
+ar: حدّده تطبيق آخر
+
+en: Yes
+ar: نعم
+
+en: No
+ar: لا
+
+en: as Android marks it (mock location)
+ar: بحسب علامة Android (موقع وهمي)
+
+en: Distance from the raw satellite position
+ar: البعد عن الموقع الخام من الأقمار
+
+en: worked out when shown, or when something differs
+ar: يُحسب حين يُعرض، أو حين يختلف شيء
+
+en: Against its own speed
+ar: مقابل سرعته
+
+en: Stands still
+ar: ثابت
+
+en: Agrees
+ar: متوافق
+
+en: a move that the speed does not explain
+ar: حركة لا تفسرها السرعة
+
+en: Jump
+ar: قفزة
+
+en: over 350 m/s
+ar: فوق 350 م/ث
+
+en: GPS time against the phone
+ar: وقت GPS مقابل الهاتف
+
+en: s
+ar: ث
+
+en: flagged over 10 s
+ar: يُعلَّم فوق 10 ث
+
+en: Receiver
+ar: المستقبِل
+
+en: Steady
+ar: مستقر
+
+en: gain and strength fell together; possible interference
+ar: انخفض الكسب والشدة معاً؛ احتمال تشويش
+
+en: gain fell, strength rose; possible nearby transmitter
+ar: انخفض الكسب وارتفعت الشدة؛ احتمال مرسل قريب
+
+en: needs a minute of listening
+ar: يلزم دقيقة من الاستماع
+
+en: only in the Android app
+ar: في تطبيق Android فقط
+
+en: this phone has no step sensor
+ar: لا مستشعر خطوات في هذا الهاتف
+
+en: needs permission
+ar: يلزم إذن
+
+en: Position by steps
+ar: الموقع بالخطوات
+
+en: Step sensor
+ar: مستشعر الخطوات
+
+en: On
+ar: يعمل
+
+en: Off
+ar: متوقف
+
+en: used when there is no GPS
+ar: يُستخدم حين لا يوجد GPS
+
+en: Step length
+ar: طول الخطوة
+
+en: cm
+ar: سم
+
+en: measured by GPS
+ar: قيس بـ GPS
+
+en: from your pace count
+ar: من عدد خطواتك
+
+en: walk 100 m straight with GPS, or enter paces on the Route card
+ar: امشِ 100 م بخط مستقيم مع GPS، أو أدخل الخطوات في بطاقة المسير
+
+en: Since the last position
+ar: منذ الموقع الأخير
+
+en: {1} steps
+ar: الخطوات: {1}
+
+en: last position was at vehicle speed; steps are not used
+ar: كان الموقع الأخير بسرعة مركبة؛ لا تُستخدم الخطوات
+
+en: {1} without a direction, added to the error
+ar: {1} دون اتجاه، أُضيفت إلى الخطأ
+
+en: {1} old
+ar: عمره {1}
+
+en: same place as GPS
+ar: نفس مكان GPS
+
+en: of GPS
+ar: من GPS
+
+en: has not answered
+ar: لم يستجب
+
+en: ideal
+ar: مثالي
+
+en: excellent
+ar: ممتاز
+
+en: good
+ar: جيد
+
+en: moderate
+ar: متوسط
+
+en: fair
+ar: مقبول
+
+en: poor
+ar: ضعيف
+
+en: {1} of {2} satellites used
+ar: أقمار مستخدمة: {1} من {2}
+
+en: spread
+ar: التوزع
+
+en: No satellites heard yet. Best outdoors.
+ar: لا أقمار مسموعة بعد. الأفضل في الهواء الطلق.
+
+en: Heading
+ar: الاتجاه
+
+en: no compass yet
+ar: لا بوصلة بعد
+
+en: as you move
+ar: بحسب حركتك
+
+en: mag.
+ar: مغناطيسي
+
+en: no GPS yet
+ar: لا GPS بعد
+
+en: toward
+ar: نحو
+
+en: standing
+ar: واقف
+
+en: above the sea
+ar: فوق سطح البحر
+
+en: used / heard
+ar: مستخدم / مسموع
+
+en: none heard yet
+ar: لا شيء مسموع بعد
+
+en: GPS error
+ar: خطأ GPS
+
+en: to sunset
+ar: حتى الغروب
+
+en: to dark
+ar: حتى الظلام
+
+en: to first light
+ar: حتى أول ضوء
+
+en: to sunrise
+ar: حتى الشروق
+
+en: no sunset here today
+ar: لا غروب هنا اليوم
+
+en: {1}° high
+ar: بارتفاع {1}°
+
+en: {1}° below
+ar: تحت الأفق {1}°
+
+en: Pressure
+ar: الضغط
+
+en: {1} in 3 h
+ar: {1} خلال 3 س
+
+en: not recording
+ar: لا تسجيل
+
+en: To the start
+ar: إلى البداية
+
+en: you are there
+ar: أنت هناك
+
+en: not set
+ar: غير محدد
+
+en: Middle of the map
+ar: وسط الخريطة
+
+en: raw {1}
+ar: خام {1}
+
+en: by steps{1}
+ar: بالخطوات{1}
+
+en: not live
+ar: غير حي
+
+en: Hide the numbers
+ar: إخفاء الأرقام
+
+en: Show the numbers
+ar: إظهار الأرقام
+
+en: Choose numbers
+ar: اختيار الأرقام
+
+en: Hide the buttons
+ar: إخفاء الأزرار
+
+en: GPS good to {1}, {2}
+ar: دقة GPS {1}، {2}
+
+en: Where each source puts you
+ar: أين يضعك كل مصدر
+
+en: Written in other ways
+ar: مكتوباً بطرق أخرى
+
+en: Above the sea
+ar: فوق سطح البحر
+
+en: As the GPS measures it
+ar: كما يقيسه GPS
+
+en: from the WGS 84 ellipsoid
+ar: من إهليلج WGS 84
+
+en: Between the two
+ar: بين الاثنين
+
+en: geoid EGM96
+ar: جيويد EGM96
+
+en: Movement
+ar: الحركة
+
+en: Moving toward
+ar: التحرك نحو
+
+en: known only while moving
+ar: يُعرف أثناء الحركة فقط
+
+en: From the start
+ar: من البداية
+
+en: back:
+ar: الرجوع:
+
+en: Low confidence
+ar: ثقة منخفضة
+
+en: trees, buildings and echoes can do this
+ar: قد تسبب ذلك الأشجار والمباني والأصداء
+
+en: {1}° above the horizon
+ar: {1}° فوق الأفق
+
+en: {1}° below the horizon
+ar: {1}° تحت الأفق
+
+en: The compass is not running yet.
+ar: البوصلة لا تعمل بعد.
+
+en: By the way you move, from the satellites.
+ar: بحسب حركتك، من الأقمار الصناعية.
+
+en: Compass, good to about ±{1}°.
+ar: بوصلة، دقيقة إلى نحو ±{1}°.
+
+en: Compass. Its error is not known yet: turn the phone in a figure 8.
+ar: بوصلة. خطؤها غير معروف بعد: حرّك الهاتف على شكل 8.
+
+en: The way you face, counted from
+ar: الاتجاه الذي تواجهه، محسوباً من
+
+en: True north
+ar: الشمال الحقيقي
+
+en: Magnetic north
+ar: الشمال المغناطيسي
+
+en: as a needle shows
+ar: كما تُظهره الإبرة
+
+en: Grid north
+ar: الشمال الشبكي
+
+en: for a paper map
+ar: لخريطة ورقية
+
+en: Toward
+ar: نحو
+
+en: The magnetic field
+ar: المجال المغناطيسي
+
+en: true to magnetic
+ar: من الحقيقي إلى المغناطيسي
+
+en: Strength
+ar: الشدة
+
+en: should be {1}
+ar: ينبغي أن تكون {1}
+
+en: Slope into the ground
+ar: الميل إلى داخل الأرض
+
+en: should be {1}°
+ar: ينبغي أن يكون {1}°
+
+en: a storm begins at 5
+ar: تبدأ العاصفة عند 5
+
+en: Phone tilt
+ar: ميل الهاتف
+
+en: Front to back
+ar: من الأمام إلى الخلف
+
+en: Side to side
+ar: من جانب إلى جانب
+
+en: {1} of {2}
+ar: {1} من {2}
+
+en: satellites used, of those heard.
+ar: أقمار مستخدمة، من المسموعة.
+
+en: Listening. Best outdoors or at a window.
+ar: جارٍ الاستماع. الأفضل في الهواء الطلق أو عند نافذة.
+
+en: Satellites are shown only in the Android app.
+ar: تظهر الأقمار الصناعية في تطبيق Android فقط.
+
+en: By system
+ar: بحسب النظام
+
+en: {1} on two bands
+ar: {1} على نطاقين
+
+en: The receiver
+ar: المستقبِل
+
+en: Signal, those in use
+ar: الإشارة، للمستخدمة
+
+en: on average
+ar: في المتوسط
+
+en: On two frequencies
+ar: على ترددين
+
+en: Error, sideways
+ar: الخطأ، أفقياً
+
+en: 68 of 100 times
+ar: 68 من كل 100 مرة
+
+en: Error, in height
+ar: الخطأ، في الارتفاع
+
+en: Position error
+ar: خطأ الموقع
+
+en: From the phone’s own GPS position
+ar: من موقع GPS في الهاتف نفسه
+
+en: How good the crossing is
+ar: جودة التقاطع
+
+en: Spread, sideways (HDOP)
+ar: التوزع، أفقياً (HDOP)
+
+en: four satellites are needed
+ar: يلزم أربعة أقمار
+
+en: Spread, in height (VDOP)
+ar: التوزع، في الارتفاع (VDOP)
+
+en: Spread, all (PDOP)
+ar: التوزع، الكل (PDOP)
+
+en: Nearest satellite
+ar: أقرب قمر
+
+en: distance measured for {1} of {2}
+ar: قيست المسافة لـ{1} من {2}
+
+en: no distances from this phone yet
+ar: لا مسافات من هذا الهاتف بعد
+
+en: Farthest satellite
+ar: أبعد قمر
+
+en: What was measured
+ar: ما الذي قيس
+
+en: Raw measurements
+ar: القياسات الخام
+
+en: carrier phase good on {1}
+ar: طور الحامل جيد على {1}
+
+en: Receiver gain, L1 and L5
+ar: كسب المستقبِل، L1 وL5
+
+en: AGC. It falls when there is a strong signal near by
+ar: AGC. ينخفض عند وجود إشارة قوية قريبة
+
+en: Clock error, drift
+ar: خطأ الساعة، الانجراف
+
+en: Messages from satellites
+ar: رسائل الأقمار الصناعية
+
+en: {1} heard
+ar: سُمعت: {1}
+
+en: Only in the Android app.
+ar: في تطبيق Android فقط.
+
+en: Location permission is needed.
+ar: يلزم إذن الموقع.
+
+en: The phone did not start it.
+ar: لم يبدأه الهاتف.
+
+en: Wi-Fi, Bluetooth and cell transmitters around you, how far they are, and where they put you.
+ar: مرسلات Wi-Fi وBluetooth وشبكة الهاتف حولك، وكم تبعد، وأين تضعك.
+
+en: {1} with a distance.
+ar: {1} لها مسافة.
+
+en: Wi-Fi is off.
+ar: شبكة Wi-Fi متوقفة.
+
+en: This phone cannot measure Wi-Fi distance.
+ar: لا يستطيع هذا الهاتف قياس المسافة بـ Wi-Fi.
+
+en: Measuring Wi-Fi distance needs the Nearby devices permission.
+ar: يتطلب قياس المسافة بـ Wi-Fi إذن ”الأجهزة القريبة“.
+
+en: Positions need live GPS.
+ar: تحتاج المواقع إلى GPS حي.
+
+en: Air pressure where the phone is.
+ar: ضغط الهواء حيث الهاتف.
+
+en: No barometer has answered.
+ar: لم يستجب أي بارومتر.
+
+en: Air
+ar: الهواء
+
+en: Change in 3 hours
+ar: التغير خلال 3 ساعات
+
+en: climbing or driving changes it too
+ar: يغيّره الصعود أو القيادة أيضاً
+
+en: Humidity
+ar: الرطوبة
+
+en: Light and magnet
+ar: الضوء والمغناطيس
+
+en: Light
+ar: الضوء
+
+en: Magnetic field
+ar: المجال المغناطيسي
+
+en: Sensors in this phone
+ar: المستشعرات في هذا الهاتف
+
+en: a line means that the phone has none, or has not answered
+ar: الشرطة تعني أن الهاتف لا يملكه، أو أنه لم يستجب
+
+en: Nothing yet.
+ar: لا شيء بعد.
+
+en: Every signal
+ar: كل إشارة
+
+en: System
+ar: النظام
+
+en: No.
+ar: رقم
+
+en: Band
+ar: النطاق
+
+en: Used
+ar: مستخدم
+
+en: Code
+ar: الرمز
+
+en: Distance, km
+ar: المسافة، كم
+
+en: Rate, m/s
+ar: المعدل، م/ث
+
+en: Carrier, m
+ar: الحامل، م
+
+en: Carrier state
+ar: حالة الحامل
+
+en: Time lock
+ar: قفل الوقت
+
+en: Kind
+ar: النوع
+
+en: How many
+ar: العدد
+
+en: measured
+ar: مقيس
+
+en: from its position
+ar: من موقعه
+
+en: position it reports
+ar: الموقع الذي يذكره
+
+en: by strength
+ar: بالشدة
+
+en: site
+ar: موقع
+
+en: in use
+ar: مستخدم
+
+en: changing address, not positioned
+ar: عنوان متغير، لا يُحدَّد موقعه
+
+en: owner opted out of mapping
+ar: اختار مالكه عدم الإدراج في الخرائط
+
+en: no distance from the network
+ar: لا مسافة من الشبكة
+
+en: does not say how strongly it sends
+ar: لا يذكر شدة إرساله
+
+en: not heard just now
+ar: غير مسموع الآن
+
+en: one of two sides
+ar: أحد جانبين
+
+en: Listening. Android allows four Wi-Fi scans in two minutes.
+ar: جارٍ الاستماع. يسمح Android بأربع عمليات مسح Wi-Fi كل دقيقتين.
+
+en: , {1} from the GPS
+ar: ، {1} من GPS
+
+en: Position by signals
+ar: الموقع بالإشارات
+
+en: near the one transmitter known here
+ar: قرب المرسل الوحيد المعروف هنا
+
+en: from {1} transmitters
+ar: من {1} مرسلات
+
+en: no transmitter here has a known place yet; walk about with GPS and they are learned
+ar: لا مرسل هنا معروف المكان بعد؛ تجوّل مع GPS فتُتعلَّم أماكنها
+
+en: answered a while ago
+ar: أجاب قبل مدة
+
+en: does not know these transmitters
+ar: لا يعرف هذه المرسلات
+
+en: needs two access points or a cell site
+ar: يحتاج إلى نقطتي وصول أو برج اتصالات
+
+en: did not answer
+ar: لم يستجب
+
+en: Use Wi-Fi/cell
+ar: استخدم Wi-Fi/شبكة الهاتف
+
+en: Use GPS
+ar: استخدم GPS
+
+en: Allow step counting
+ar: السماح بعدّ الخطوات
+
+en: Set the start here
+ar: حدّد البداية هنا
+
+en: Show them on the map
+ar: عرضها على الخريطة
+
+en: Start listening
+ar: بدء الاستماع
+
+en: Ask beaconDB
+ar: اسأل beaconDB
+
+en: What these mean
+ar: معنى هذه
+
+en: Read the sensors again
+ar: اقرأ المستشعرات مجدداً
+
+en: Parts of this page
+ar: أجزاء هذه الصفحة
+
+en: Keep north at the top
+ar: إبقاء الشمال في الأعلى
+
+en: Strength of each, dB-Hz (L1 / L5)
+ar: شدة كل منها، dB-Hz ‏(L1 / L5)
+
+en: Full bar: used. Outline: only heard.
+ar: شريط ممتلئ: مستخدم. إطار: مسموع فقط.
+
+en: How the distances are found
+ar: كيف تُعرف المسافات
+
+en: Measured, Wi-Fi.
+ar: مقيسة، Wi-Fi.
+
+en: Round-trip time of a radio signal. Both the phone and the access point must support it; most home routers do not.
+ar: زمن ذهاب إشارة راديو وإيابها. يجب أن يدعمه الهاتف ونقطة الوصول معاً؛ ومعظم أجهزة المنازل لا تدعمه.
+
+en: Measured, cell.
+ar: مقيسة، شبكة الهاتف.
+
+en: Timing advance of the site in use, while the phone is exchanging data. Steps of 78 m on 4G and 554 m on 2G. Android’s documents do not agree on the unit for 5G, so none is shown.
+ar: تقديم التوقيت للبرج المستخدم، أثناء تبادل الهاتف للبيانات. درجات من 78 م في 4G و554 م في 2G. وثائق Android لا تتفق على الوحدة في 5G، فلا تُعرض.
+
+en: By strength, ≈.
+ar: بالشدة، ≈.
+
+en: How far a transmitter of ordinary power would be, by the loss of a signal indoors (Recommendation ITU-R P.1238). Walls, your body and an unusual transmitter change it, so the two bounds are given: it lies between them about 68 times of 100. It grows better as the phone learns the transmitters here. A Bluetooth beacon says its own strength.
+ar: كم يبعد مرسل عادي القدرة، بحسب ضعف الإشارة داخل المباني (التوصية ITU-R P.1238). الجدران وجسمك والمرسل غير المعتاد تغيّر ذلك، فيُعطى حدّان: يقع بينهما نحو 68 من كل 100 مرة. ويتحسن مع تعلّم الهاتف للمرسلات هنا. ومنارة Bluetooth تذكر شدتها بنفسها.
+
+en: Its place.
+ar: مكانه.
+
+en: Walk around with GPS, best in a loop: from 8 places or more the app looks for the point about which the strength falls off. It is shown only when the readings settle on one place.
+ar: تجوّل مع GPS، والأفضل في حلقة: من 8 أماكن أو أكثر يبحث التطبيق عن النقطة التي تضعف الشدة حولها. لا يُعرض إلا حين تستقر القراءات على مكان واحد.
+
+en: Your position.
+ar: موقعك.
+
+en: Every transmitter whose place is known gives a ring; where the rings cross, there you are. It works indoors and without GPS, wherever the phone has learned the transmitters. On the map: “Show on the map”.
+ar: كل مرسل معروف المكان يعطي حلقة؛ وحيث تتقاطع الحلقات فأنت هناك. يعمل داخل المباني ودون GPS، حيثما تعلّم الهاتف المرسلات. على الخريطة: ”عرض على الخريطة“.
+
+en: A public list of transmitters. It is asked only when you press the button, and then learns which ones are near you, and so where you are. It does not know every place.
+ar: قائمة عامة بالمرسلات. لا تُسأل إلا حين تضغط الزر، وعندها تعرف أيها قريب منك، أي أين أنت. ولا تعرف كل مكان.
+
+en: The places that were learned stay on this phone. FM, AM and television cannot be used: phones do not let an app hear them. Cell strength gives no distance, since sites send with very different power. Phones and hotspots, whose address changes, are not positioned.
+ar: الأماكن المتعلَّمة تبقى على هذا الهاتف. لا يمكن استخدام FM وAM والتلفزيون: فالهواتف لا تتيح للتطبيقات سماعها. شدة شبكة الهاتف لا تعطي مسافة، لأن الأبراج ترسل بقدرات متباينة جداً. الهواتف ونقاط الاتصال ذات العنوان المتغير لا يُحدَّد موقعها.
+
+en: Every signal and measurement
+ar: كل إشارة وقياس
+
+en: {1} min ago
+ar: قبل {1} د
+
+en: {1} h ago
+ar: قبل {1} س
+
+en: where you are
+ar: حيث أنت
+
+en: Counted from a position that is not live
+ar: محسوب من موقع غير حي
+
+en: The ground between you and it
+ar: الأرض بينك وبينها
+
+en: How not to miss it
+ar: كيف لا تخطئها
+
+en: The river near it
+ar: النهر قربها
+
+en: Tides near it
+ar: المدّ والجزر قربها
+
+en: Ways out from it
+ar: طرق الخروج منها
+
+en: Signal near it
+ar: الإشارة قربها
+
+en: Fuel and charging near it
+ar: الوقود والشحن قربها
+
+en: Print the map around it
+ar: طباعة الخريطة حولها
+
+en: water
+ar: ماء
+
+en: a river
+ar: نهر
+
+en: a cliff
+ar: جرف
+
+en: The roads here are not on the phone, and OpenStreetMap did not answer.
+ar: طرق هذا المكان ليست في الهاتف، ولم يستجب OpenStreetMap.
+
+en: By trail, to a road
+ar: على درب، إلى طريق
+
+en: along the trail
+ar: على طول الدرب
+
+en: the trail begins
+ar: يبدأ الدرب على بعد
+
+en: away
+ar: من هنا
+
+en: No trail that leads to a road was found near you.
+ar: لم يُعثر بقربك على درب يؤدي إلى طريق.
+
+en: Straight, in each direction
+ar: بخط مستقيم، في كل اتجاه
+
+en: to
+ar: إلى
+
+en: a road with no name
+ar: طريق بلا اسم
+
+en: In the way
+ar: يعترض الطريق
+
+en: No road within {1}.
+ar: لا طريق ضمن {1}.
+
+en: Look again
+ar: ابحث مجدداً
+
+en: Roads on which cars drive, by OpenStreetMap. Tracks, service roads and private roads are left out. The straight lines do not know brush, fences or private land.
+ar: طرق تسير عليها السيارات، بحسب OpenStreetMap. لا تشمل الطرق الترابية وطرق الخدمة والطرق الخاصة. الخطوط المستقيمة لا تعرف الأحراش والأسيجة والأراضي الخاصة.
+
+en: a signal of unknown strength
+ar: إشارة مجهولة الشدة
+
+en: {1} of 4 bars
+ar: {1} من 4 أشرطة
+
+en: Where this phone had a signal
+ar: أين كانت لهذا الهاتف إشارة
+
+en: None was measured near here.
+ar: لم تُقَس أي إشارة قرب هنا.
+
+en: Nothing was measured yet.
+ar: لم يُقَس شيء بعد.
+
+en: The phone is measuring now, while the app is open and the GPS is live.
+ar: الهاتف يقيس الآن، ما دام التطبيق مفتوحاً وGPS حياً.
+
+en: To have it measured as you go, turn on Radio signals.
+ar: لتُقاس أثناء سيرك، شغّل ”إشارات الراديو“.
+
+en: Show it on the map
+ar: عرضها على الخريطة
+
+en: Masts near by, and the ground between
+ar: الأبراج القريبة، والأرض بينكما
+
+en: The heights did not come, so the ground was not looked at.
+ar: لم تصل الارتفاعات، فلم تُفحص الأرض.
+
+en: The ground hides all of them from here. The nearest place in line with one
+ar: الأرض تحجبها كلها من هنا. أقرب مكان على خط واحد مع أحدها
+
+en: higher
+ar: أعلى
+
+en: lower
+ar: أخفض
+
+en: Go there
+ar: اذهب إلى هناك
+
+en: The ground hides all of them from here and from every place within {1}.
+ar: الأرض تحجبها كلها من هنا ومن كل مكان ضمن {1}.
+
+en: Nothing of the ground in between
+ar: لا شيء من الأرض بينكما
+
+en: The ground is in between
+ar: الأرض تفصل بينكما
+
+en: Ground not checked
+ar: لم تُفحص الأرض
+
+en: high
+ar: ارتفاعاً
+
+en: height not recorded
+ar: الارتفاع غير مسجل
+
+en: not recorded whether phones use it
+ar: لم يُسجَّل هل تستخدمه الهواتف
+
+en: it would have to be
+ar: ليُرى يجب أن يرتفع
+
+en: high to be in sight
+ar: فوق الأرض
+
+en: OpenStreetMap has no masts here. It lacks many.
+ar: لا أبراج هنا في OpenStreetMap. وينقصه كثير منها.
+
+en: Look for masts
+ar: ابحث عن أبراج
+
+en: Only the first list was measured. A mast in sight may belong to another company or be off, and a signal can also come around a hill. An emergency call may use any company’s mast.
+ar: القائمة الأولى وحدها مقيسة. قد يكون البرج المرئي لشركة أخرى أو متوقفاً، وقد تلتف الإشارة حول تلة. وقد تستخدم مكالمة الطوارئ برج أي شركة.
+
+en: Press again to delete
+ar: اضغط مجدداً للحذف
+
+en: Delete what was measured
+ar: حذف ما قيس
+
+en: Trails, water and cliffs
+ar: الدروب والماء والجروف
+
+en: Heights
+ar: الارتفاعات
+
+en: Done.
+ar: تم.
+
+en: Did not come
+ar: لم يصل
+
+en: Press again to try only these areas.
+ar: اضغط مجدداً لمحاولة هذه المناطق فقط.
+
+en: It stopped: no answer. What came so far is kept; press again to go on.
+ar: توقف: لا جواب. ما وصل محفوظ؛ اضغط مجدداً للمتابعة.
+
+en: Draw a route first. Then everything along it can be kept with one press.
+ar: ارسم طريقاً أولاً. بعدها يمكن حفظ كل ما على طوله بضغطة واحدة.
+
+en: on the phone
+ar: في الهاتف
+
+en: {1}% of the way
+ar: {1}% من الطريق
+
+en: not on the phone
+ar: ليس في الهاتف
+
+en: Finding another way with no signal
+ar: إيجاد طريق آخر دون اتصال
+
+en: missing
+ar: ناقص
+
+en: Areas
+ar: المناطق
+
+en: The route is too long to keep at once. Shorten it, or keep the parts with no signal one by one under “Save an area”.
+ar: الطريق أطول من أن يُحفظ دفعة واحدة. قصّره، أو احفظ الأجزاء التي لا إشارة فيها واحداً واحداً من ”حفظ منطقة“.
+
+en: Keeping…
+ar: جارٍ الحفظ…
+
+en: Renew it
+ar: تجديده
+
+en: Keep all of it
+ar: احفظه كله
+
+en: The pictures of this map are not kept: its owners do not allow it. The trails, water and heights are drawn without them.
+ar: لا تُحفظ صور هذه الخريطة: لا يسمح أصحابها بذلك. تُرسم الدروب والماء والارتفاعات بدونها.
+
+en: Keeps about a kilometer to each side. Weather, warnings and closures are never kept: look at them just before you go.
+ar: يحفظ نحو كيلومتر على كل جانب. لا يُحفظ الطقس والتحذيرات والإغلاقات أبداً: انظر إليها قبيل الانطلاق.
+
+en: nothing came yet
+ar: لم يصل شيء بعد
+
+en: Live, on the map now
+ar: حي، على الخريطة الآن
+
+en: No live layer is on.
+ar: لا طبقة حية مشغَّلة.
+
+en: Kept on this phone
+ar: محفوظ على هذا الهاتف
+
+en: Nothing is kept yet.
+ar: لا شيء محفوظ بعد.
+
+en: Red means older than it should be for its kind. A map picture says nothing of when the ground was surveyed: a road may be newer than the map.
+ar: الأحمر يعني أقدم مما ينبغي لنوعه. صورة الخريطة لا تقول متى مُسحت الأرض: قد يكون طريق أحدث من الخريطة.
+
+en: The ground along the line
+ar: الأرض على طول الخط
+
+en: Hold a finger on a point of the map first.
+ar: اضغط مطولاً على نقطة في الخريطة أولاً.
+
+en: From you to
+ar: منك إلى
+
+en: Too far for this.
+ar: أبعد من أن يُحسب.
+
+en: The ground does not hide it from you.
+ar: الأرض لا تحجبها عنك.
+
+en: The ground hides it from you, at
+ar: الأرض تحجبها عنك، بعد
+
+en: Left is where you are. The heights are drawn larger than the distances. The dashed line goes from your eyes to the ground at the point.
+ar: اليسار هو مكانك. رُسمت الارتفاعات أكبر من المسافات. الخط المتقطع يمتد من عينيك إلى الأرض عند النقطة.
+
+en: Set: {1} here.
+ar: ضُبط: {1} هنا.
+
+en: A trail with no name
+ar: درب بلا اسم
+
+en: from the middle of the map
+ar: من وسط الخريطة
+
+en: a stretch of
+ar: جزء طوله
+
+en: I am here
+ar: أنا هنا
+
+en: No trail on the map fits.
+ar: لا درب على الخريطة يناسب.
+
+en: When you know that you are on a trail or road, one thing more is enough. Move the map to about where you are first.
+ar: إذا عرفت أنك على درب أو طريق فيكفي شيء واحد آخر. حرّك الخريطة أولاً إلى حيث تظن أنك.
+
+en: The trails or the heights of this area are not on the phone, and no answer came.
+ar: دروب هذه المنطقة أو ارتفاعاتها ليست في الهاتف، ولم يصل جواب.
+
+en: By one landmark
+ar: بمعلم واحد
+
+en: The landmark at
+ar: المعلم عند
+
+en: Where does it cross a trail?
+ar: أين يقطع درباً؟
+
+en: Hold a finger on something you see, press “I see it”, and take its direction.
+ar: اضغط مطولاً على شيء تراه، ثم ”أراه“، وخذ اتجاهه.
+
+en: By the error that the compass reports
+ar: بحسب الخطأ الذي تذكره البوصلة
+
+en: The compass reports no error, so it is reckoned with
+ar: لا تذكر البوصلة خطأً، فالحساب على أساس
+
+en: By your height
+ar: بارتفاعك
+
+en: This phone gives no air pressure.
+ar: لا يعطي هذا الهاتف ضغط الهواء.
+
+en: You are at
+ar: أنت على ارتفاع
+
+en: How the weather changed the pressure since is not known.
+ar: لا يُعرف كيف غيّر الطقس الضغط منذ ذلك الحين.
+
+en: The barometer was set
+ar: ضُبط البارومتر
+
+en: Which trail is at that height?
+ar: أي درب على هذا الارتفاع؟
+
+en: Set the barometer first, while the GPS still works: at the trailhead, for example.
+ar: اضبط البارومتر أولاً ما دام GPS يعمل: عند بداية الدرب مثلاً.
+
+en: Set it by where I am now
+ar: اضبطه بحسب مكاني الآن
+
+en: More than one place may fit. Make sure by something else you see. Set the barometer again whenever you know where you are, since weather moves it.
+ar: قد يناسب أكثر من مكان. تأكّد بشيء آخر تراه. أعد ضبط البارومتر كلما عرفت مكانك، لأن الطقس يغيّره.
+
+en: The sun is not high enough now. This works while it is at least 3° above the horizon.
+ar: الشمس ليست عالية بما يكفي الآن. يعمل هذا حين تكون 3° على الأقل فوق الأفق.
+
+en: The place is not live, but an error of some miles changes the sun very little.
+ar: المكان ليس حياً، لكن خطأ بضعة كيلومترات لا يكاد يغيّر الشمس.
+
+en: By a shadow
+ar: بالظل
+
+en: By the sun itself
+ar: بالشمس نفسها
+
+en: Stand a straight stick upright, or use the edge of a wall. Lay the phone flat with its top pointing along the shadow, away from the stick.
+ar: انصب عصا مستقيمة عمودياً، أو استخدم حافة جدار. ضع الهاتف مسطحاً وأعلاه على امتداد الظل، بعيداً عن العصا.
+
+en: Point the top of the phone at the spot on the horizon under the sun. Do not look into the sun.
+ar: وجّه أعلى الهاتف إلى النقطة على الأفق تحت الشمس. لا تنظر إلى الشمس.
+
+en: The top of the phone then points to
+ar: عندها يشير أعلى الهاتف إلى
+
+en: and true north is where this arrow points
+ar: والشمال الحقيقي حيث يشير هذا السهم
+
+en: The compass is off. The arrow works without it.
+ar: البوصلة متوقفة. السهم يعمل بدونها.
+
+en: It points there now: check the compass
+ar: إنه يشير إلى هناك الآن: افحص البوصلة
+
+en: The compass agrees, within 3°.
+ar: البوصلة متوافقة، ضمن 3°.
+
+en: The compass reads
+ar: قراءة البوصلة
+
+en: too little
+ar: أقل من اللازم
+
+en: too much
+ar: أكثر من اللازم
+
+en: that much to what it says
+ar: ذلك المقدار إلى قراءتها
+
+en: minus that much to what it says
+ar: ذلك المقدار من قراءتها (بالطرح)
+
+en: Iron, a car or a magnet near by may be the reason.
+ar: قد يكون السبب حديداً أو سيارة أو مغناطيساً قريباً.
+
+en: The sun’s place is reckoned from the time and your position. A hand laid along a shadow is good to a few degrees.
+ar: يُحسب مكان الشمس من الوقت وموقعك. الوضع باليد على امتداد ظل دقيق إلى بضع درجات.
+
+en: a road
+ar: طريق
+
+en: Keep to the left
+ar: الزم اليسار
+
+en: Keep to the right
+ar: الزم اليمين
+
+en: At
+ar: عند
+
+en: turn right
+ar: انعطف يميناً
+
+en: turn left
+ar: انعطف يساراً
+
+en: it is at most
+ar: فهي على بعد لا يزيد على
+
+en: How many degrees you may walk off
+ar: كم درجة قد تنحرف أثناء المشي
+
+en: Reckon
+ar: احسب
+
+en: Write from 1 to 20 degrees.
+ar: اكتب من 1 إلى 20 درجة.
+
+en: Too far for one leg on foot. Take a nearer point.
+ar: أبعد من أن تكون مرحلة واحدة سيراً. خذ نقطة أقرب.
+
+en: The map around it is not on the phone, so only the numbers are given.
+ar: الخريطة حولها ليست في الهاتف، فتُعطى الأرقام فقط.
+
+en: Straight
+ar: مباشرة
+
+en: You may come out up to
+ar: قد تصل على بعد حتى
+
+en: to either side.
+ar: إلى أي من الجانبين.
+
+en: Aim to one side on purpose
+ar: صوّب عمداً إلى أحد الجانبين
+
+en: Then you know which way to turn when you reach the line.
+ar: عندها تعرف إلى أي جهة تنعطف حين تبلغ الخط.
+
+en: First to a junction near it
+ar: أولاً إلى تقاطع قريب منها
+
+en: A junction
+ar: تقاطع
+
+en: from there
+ar: من هناك
+
+en: You went too far when you meet
+ar: تجاوزتَ الحد حين تصادف
+
+en: past it
+ar: بعدها
+
+en: Nothing within {1} beyond it would stop you. Count your paces.
+ar: لا شيء ضمن {1} بعدها يوقفك. عُدّ خطواتك.
+
+en: A jump of 200 m
+ar: قفزة 200 م
+
+en: A jump of 5 km
+ar: قفزة 5 كم
+
+en: A slow drift, 2 m a second
+ar: انجراف بطيء، 2 م في الثانية
+
+en: It freezes
+ar: يتجمد
+
+en: No position at all
+ar: لا موقع إطلاقاً
+
+en: Noticed after
+ar: لوحظ بعد
+
+en: Not noticed
+ar: لم يُلاحظ
+
+en: Begins in
+ar: يبدأ بعد
+
+en: Keep walking.
+ar: واصل المشي.
+
+en: The GPS is off by
+ar: ينحرف GPS بمقدار
+
+en: The map goes by
+ar: الخريطة تعتمد على
+
+en: the wrong GPS
+ar: GPS الخاطئ
+
+en: End the practice
+ar: إنهاء التدريب
+
+en: Nothing of it goes into your track or is kept as your last place. Do not navigate by the map now.
+ar: لا يدخل شيء منه في مسارك ولا يُحفظ كآخر مكان لك. لا تعتمد على الخريطة في السير الآن.
+
+en: Against the ground
+ar: مقابل الأرض
+
+en: Needs a live position.
+ar: يلزم موقع حي.
+
+en: Check now
+ar: افحص الآن
+
+en: fits: the GPS is
+ar: متوافق: GPS يقع
+
+en: over the ground
+ar: فوق الأرض
+
+en: under the ground, within its error
+ar: تحت الأرض، ضمن خطئه
+
+en: the GPS says you are
+ar: بحسب GPS أنت
+
+en: under the ground
+ar: تحت الأرض
+
+en: not checked
+ar: لم يُفحص
+
+en: Satellites behind hills
+ar: أقمار خلف التلال
+
+en: none is heard well enough to check
+ar: لا قمر مسموعاً جيداً بما يكفي للفحص
+
+en: {1} of {2} are heard through a hill: an echo, or a false signal
+ar: يُسمع {1} من {2} عبر تلة: صدى، أو إشارة زائفة
+
+en: none of {1}
+ar: لا شيء من {1}
+
+en: Field about the compass
+ar: المجال حول البوصلة
+
+en: not the earth’s own: iron or a magnet is near. Use the sun for direction
+ar: ليس مجال الأرض: هناك حديد أو مغناطيس قريب. استخدم الشمس للاتجاه
+
+en: the earth’s own
+ar: مجال الأرض نفسه
+
+en: Buildings are not in the heights. A phone on a balcony or in an airplane is rightly above the ground.
+ar: المباني غير محسوبة في الارتفاعات. من الصواب أن يكون الهاتف على شرفة أو في طائرة فوق الأرض.
+
+en: Practice: make the GPS fail
+ar: تدريب: اجعل GPS يفشل
+
+en: Walk outdoors, choose a failure, and see whether the app notices. It begins after 15 seconds.
+ar: امشِ في الخارج، واختر عطلاً، وانظر هل يلاحظه التطبيق. يبدأ بعد 15 ثانية.
+
+en: Only this app is given the wrong position, by itself; nothing is sent over the air.
+ar: هذا التطبيق وحده يُعطى الموقع الخاطئ، من داخله؛ لا يُبث شيء في الهواء.
+
+en: cu ft/s
+ar: قدم³/ث
+
+en: m³/s
+ar: م³/ث
+
+en: Weather is off in Settings, and this comes from the same service.
+ar: الطقس متوقف في الإعدادات، وهذا يأتي من الخدمة نفسها.
+
+en: The model has no river here.
+ar: لا نهر هنا في النموذج.
+
+en: Near
+ar: قرب
+
+en: The river will rise
+ar: سيرتفع النهر
+
+en: The river will fall
+ar: سينخفض النهر
+
+en: The river stays about the same
+ar: يبقى النهر على حاله تقريباً
+
+en: today
+ar: اليوم
+
+en: highest
+ar: الذروة
+
+en: A model, not a gauge: GloFAS of Copernicus, through Open-Meteo, for the largest river within about 5 km, which may be another one than you mean. It does not tell whether you can cross. A flash flood comes faster than it knows.
+ar: نموذج، لا مقياس: GloFAS من Copernicus عبر Open-Meteo، لأكبر نهر ضمن نحو 5 كم، وقد يكون غير الذي تقصده. لا يخبر هل يمكنك العبور. والسيل المفاجئ يأتي أسرع مما يعلم.
+
+en: There is no sea near here.
+ar: لا بحر قرب هنا.
+
+en: The water is rising
+ar: الماء يرتفع
+
+en: The water is falling
+ar: الماء ينخفض
+
+en: high at
+ar: ذروة المد عند
+
+en: low at
+ar: أدنى الجزر عند
+
+en: High water
+ar: مد
+
+en: Low water
+ar: جزر
+
+en: Prediction of NOAA for the station
+ar: توقعات NOAA للمحطة
+
+en: away. Heights are over the mean lower low water, as on US charts.
+ar: من هنا. الارتفاعات فوق متوسط أدنى الجزر، كما في الخرائط البحرية الأمريكية.
+
+en: A model of the open sea with squares of about 8 km, through Open-Meteo, good to perhaps half an hour. Bays and river mouths differ. Heights are against the mean sea level, and not the depths of a chart. Not for steering a boat.
+ar: نموذج للبحر المفتوح بمربعات من نحو 8 كم، عبر Open-Meteo، دقيق ربما إلى نصف ساعة. الخلجان ومصبات الأنهار تختلف. الارتفاعات مقابل متوسط سطح البحر، لا أعماق خريطة بحرية. ليس لتوجيه قارب.
+
+en: Times are of this phone’s clock. Wind and storms move the water more than the tide tables say.
+ar: الأوقات بساعة هذا الهاتف. الرياح والعواصف تحرّك الماء أكثر مما تقول الجداول.
+
+en: Lighthouse
+ar: منارة
+
+en: Water tower
+ar: برج ماء
+
+en: Chimney
+ar: مدخنة
+
+en: Wind turbine
+ar: توربين رياح
+
+en: Mast
+ar: سارية
+
+en: Tower
+ar: برج
+
+en: Peak
+ar: قمة
+
+en: Things that are seen from afar, around the middle of the map. Press “I see it” on two that you truly see, and then take their directions.
+ar: أشياء تُرى من بعيد، حول وسط الخريطة. اضغط ”أراه“ على اثنين تراهما فعلاً، ثم خذ اتجاهيهما.
+
+en: Look
+ar: ابحث
+
+en: Directions ({1})
+ar: الاتجاهات ({1})
+
+en: the ground does not hide it
+ar: الأرض لا تحجبه
+
+en: the ground hides it
+ar: الأرض تحجبه
+
+en: the ground hides its foot; its top may show
+ar: الأرض تحجب قاعدته؛ وقد يظهر أعلاه
+
+en: OpenStreetMap has none here.
+ar: لا شيء هنا في OpenStreetMap.
+
+en: Fuel
+ar: وقود
+
+en: Charging
+ar: شحن
+
+en: Along your route, to the side up to
+ar: على طول طريقك، إلى الجانب حتى
+
+en: The route is too long for this.
+ar: الطريق أطول من ذلك.
+
+en: The longest stretch without
+ar: أطول مسافة دون محطة
+
+en: None on the whole way
+ar: لا شيء على الطريق كله
+
+en: beginning at
+ar: تبدأ عند
+
+en: to the side
+ar: إلى الجانب
+
+en: hours not recorded
+ar: ساعات العمل غير مسجلة
+
+en: OpenStreetMap
+ar: OpenStreetMap
+
+en: It does not know whether one is open, working or free right now. In empty country, call ahead.
+ar: لا يعرف هل المحطة مفتوحة أو تعمل أو شاغرة الآن. في المناطق الخالية اتصل مسبقاً.
+
+en: This picture could not be read.
+ar: تعذّرت قراءة هذه الصورة.
+
+en: This mark is gone.
+ar: حُذفت هذه العلامة.
+
+en: Marked
+ar: عُلّمت
+
+en: It has run out, so it is off the map. Choose another time to bring it back.
+ar: انتهت مدتها فأُزيلت عن الخريطة. اختر مدة أخرى لإعادتها.
+
+en: Your photo of this place
+ar: صورتك لهذا المكان
+
+en: The photo is not on this phone.
+ar: الصورة ليست على هذا الهاتف.
+
+en: Choose a photo
+ar: اختر صورة
+
+en: Another photo
+ar: صورة أخرى
+
+en: Add a photo
+ar: إضافة صورة
+
+en: Remove it
+ar: إزالتها
+
+en: A note
+ar: ملاحظة
+
+en: How long it stays on the map
+ar: كم تبقى على الخريطة
+
+en: Always
+ar: دائماً
+
+en: 6 h
+ar: 6 س
+
+en: 1 day
+ar: يوم
+
+en: 1 week
+ar: أسبوع
+
+en: Until
+ar: حتى
+
+en: The photo stays on this phone. It is not part of the copy of your data, nor of a file you share.
+ar: تبقى الصورة على هذا الهاتف. ليست جزءاً من نسخة بياناتك، ولا من ملف تشاركه.
+
+en: Sun, from true north, today by this phone’s clock
+ar: الشمس، من الشمال الحقيقي، اليوم بساعة هذا الهاتف
+
+en: Map north is up.
+ar: شمال الخريطة إلى الأعلى.
+
+en: Magnetic north lies
+ar: يقع الشمال المغناطيسي
+
+en: of it
+ar: منه
+
+en: grid north
+ar: الشمال الشبكي
+
+en: Middle
+ar: الوسط
+
+en: The pictures of the map did not come, so there is nothing to print. Another base map or a signal may help.
+ar: لم تصل صور الخريطة، فلا شيء للطباعة. قد تفيد خريطة أساس أخرى أو إشارة.
+
+en: The phone did not open its printing.
+ar: لم يفتح الهاتف الطباعة.
+
+en: Around
+ar: حول
+
+en: The middle of the map as it stands now
+ar: وسط الخريطة كما هي الآن
+
+en: Scale
+ar: مقياس الرسم
+
+en: Paper
+ar: الورق
+
+en: On its side
+ar: بالعرض
+
+en: With the route card
+ar: مع بطاقة المسير
+
+en: Covers
+ar: تغطي
+
+en: At this scale the picture of this map is coarse on paper.
+ar: بهذا المقياس تكون صورة هذه الخريطة خشنة على الورق.
+
+en: Drawing…
+ar: جارٍ الرسم…
+
+en: Print, or keep as PDF
+ar: طباعة، أو حفظ كـ PDF
+
+en: {1} squares of the map did not come and are white.
+ar: لم تصل مربعات من الخريطة ({1}) فهي بيضاء.
+
+en: In the printing page choose 100% or “actual size”, or the scale will be wrong. Check it with a ruler against the bar under the map.
+ar: في صفحة الطباعة اختر 100% أو ”الحجم الفعلي“، وإلا كان المقياس خاطئاً. تحقّق بمسطرة على الشريط أسفل الخريطة.
+
+en: F
+ar: و
+
+en: With this point
+ar: بهذه النقطة
+
+en: The river near by
+ar: النهر القريب
+
+en: Where is there a signal
+ar: أين توجد إشارة
+
+en: The ground between
+ar: الأرض بينكما
+
+en: On a trail, with no GPS
+ar: على درب، دون GPS
+
+en: A place of yours
+ar: مكان لك
+
+en: Stand where roads meet. Point the top of the phone along each road that leaves, and press the button for each.
+ar: قف حيث تلتقي الطرق. وجّه أعلى الهاتف على امتداد كل طريق يتفرّع، واضغط الزر لكل منها.
+
+en: Take this road
+ar: خذ هذا الطريق
+
+en: Begin anew
+ar: البدء من جديد
+
+en: Or type a direction from true north
+ar: أو اكتب اتجاهاً من الشمال الحقيقي
+
+en: A street name or road number you can read
+ar: اسم شارع أو رقم طريق يمكنك قراءته
+
+en: It is a roundabout
+ar: إنه دوار
+
+en: I do not trust the compass: use only the angles between the roads
+ar: لا أثق بالبوصلة: استخدم الزوايا بين الطرق فقط
+
+en: Look in this part of the map
+ar: ابحث في هذا الجزء من الخريطة
+
+en: Two roads at least; three or more tell much more.
+ar: طريقان على الأقل؛ وثلاثة أو أكثر أوضح بكثير.
+
+en: The map shows too large an area. Come closer.
+ar: تعرض الخريطة مساحة كبيرة جداً. اقترب.
+
+en: The roads of this area are not on the phone, and OpenStreetMap did not answer.
+ar: طرق هذه المنطقة ليست في الهاتف، ولم يستجب OpenStreetMap.
+
+en: One junction fits clearly better than the rest
+ar: تقاطع واحد يناسب بوضوح أكثر من غيره
+
+en: {1} junctions fit about equally
+ar: تقاطعات متقاربة في المناسبة: {1}
+
+en: no street names
+ar: لا أسماء شوارع
+
+en: off by
+ar: الفرق
+
+en: compass turned by
+ar: البوصلة منحرفة بـ
+
+en: has one more road
+ar: فيه طريق إضافي
+
+en: None of the {1} junctions here fits. Look in another part of the map, or take the directions again away from cars and steel.
+ar: لا يناسب أي من التقاطعات هنا ({1}). ابحث في جزء آخر من الخريطة، أو خذ الاتجاهات مجدداً بعيداً عن السيارات والحديد.
+
+en: Works with no GPS, and with no signal where the area was saved. Many junctions look alike, and the map may lack a road: make sure by something else you see.
+ar: يعمل دون GPS، ودون اتصال حيث حُفظت المنطقة. كثير من التقاطعات متشابه، وقد ينقص الخريطة طريق: تأكّد بشيء آخر تراه.
+
+en: {1} added to My places
+ar: أُضيف إلى أماكني: {1}
+
+en: {1} on the map
+ar: على الخريطة: {1}
+
+en: There is no place and no line in this file.
+ar: لا مكان ولا خط في هذا الملف.
+
+en: This is no GPX, KML, KMZ or GeoJSON file, or it is broken.
+ar: هذا ليس ملف GPX أو KML أو KMZ أو GeoJSON، أو هو تالف.
+
+en: This picture cannot be read.
+ar: لا يمكن قراءة هذه الصورة.
+
+en: Open a file
+ar: فتح ملف
+
+en: Photo of a map
+ar: صورة خريطة
+
+en: A map file
+ar: ملف خريطة
+
+en: A picture
+ar: صورة
+
+en: GPX, KML, KMZ or GeoJSON. Places go to My places, lines become a layer. Your recorded track stays as it is.
+ar: GPX أو KML أو KMZ أو GeoJSON. تذهب الأماكن إلى ”أماكني“، وتصبح الخطوط طبقة. ويبقى مسارك المسجل كما هو.
+
+en: Your map picture
+ar: صورة خريطتك
+
+en: Change how it lies
+ar: تغيير وضعها
+
+en: Lay it on the map
+ar: وضعها على الخريطة
+
+en: Layers you opened
+ar: طبقات فتحتها
+
+en: Lines: {1}
+ar: الخطوط: {1}
+
+en: Share your places, track, route and layers
+ar: مشاركة أماكنك ومسارك وطريقك وطبقاتك
+
+en: There is nothing of yours to share yet.
+ar: لا شيء لك للمشاركة بعد.
+
+en: No picture was chosen.
+ar: لم تُختر صورة.
+
+en: Now move the map until the cross is on the same spot, and press the button.
+ar: حرّك الخريطة الآن حتى يقع الصليب على الموضع نفسه، ثم اضغط الزر.
+
+en: Tap a spot on the picture that you can also find on the map: a crossing, a bridge, a corner.
+ar: اضغط على موضع في الصورة يمكنك إيجاده على الخريطة أيضاً: تقاطع أو جسر أو زاوية.
+
+en: The cross is on it
+ar: الصليب عليه
+
+en: Another spot
+ar: موضع آخر
+
+en: Your picture of a map
+ar: صورتك لخريطة
+
+en: Smaller
+ar: أصغر
+
+en: Larger
+ar: أكبر
+
+en: Two spots are enough to begin, far from each other. Three or more make up for a slanted photo.
+ar: يكفي موضعان للبدء، متباعدان. وثلاثة أو أكثر تعوّض ميل الصورة.
+
+en: These spots are too close to each other, or in one place.
+ar: هذه المواضع متقاربة جداً، أو في مكان واحد.
+
+en: The spots agree to within
+ar: تتوافق المواضع ضمن
+
+en: It lies on the map. One more spot would show how exact it is.
+ar: الصورة على الخريطة. موضع آخر يُظهر مدى دقتها.
+
+en: How much it covers
+ar: مقدار تغطيتها
+
+en: The outside receiver is gone. The phone’s own GPS is used.
+ar: فُقد المستقبِل الخارجي. يُستخدم GPS الهاتف.
+
+en: plain GPS
+ar: GPS عادي
+
+en: corrected (DGPS)
+ar: مصحَّح (DGPS)
+
+en: RTK, fixed
+ar: RTK، ثابت
+
+en: RTK, not yet fixed
+ar: RTK، لم يثبت بعد
+
+en: another kind
+ar: نوع آخر
+
+en: Kind of position
+ar: نوع الموقع
+
+en: Its own estimate of its error
+ar: تقديره هو لخطئه
+
+en: Rough error, by how the satellites stand
+ar: خطأ تقريبي، بحسب وضع الأقمار
+
+en: It speaks, but has no position yet.
+ar: يرسل، لكن لا موقع لديه بعد.
+
+en: Connected; nothing was heard yet.
+ar: متصل؛ لم يُسمع شيء بعد.
+
+en: Disconnect
+ar: قطع الاتصال
+
+en: The app was not allowed to use Bluetooth.
+ar: لم يُسمح للتطبيق باستخدام Bluetooth.
+
+en: No connection
+ar: لا اتصال
+
+en: Paired by Bluetooth
+ar: مقترن عبر Bluetooth
+
+en: Bluetooth is off.
+ar: ‏Bluetooth متوقف.
+
+en: Connecting…
+ar: جارٍ الاتصال…
+
+en: Connect
+ar: اتصال
+
+en: None. Pair the receiver in Android’s settings first.
+ar: لا شيء. اقرن المستقبِل من إعدادات Android أولاً.
+
+en: Or by the network
+ar: أو عبر الشبكة
+
+en: Address and port
+ar: العنوان والمنفذ
+
+en: For receivers that send NMEA text by Bluetooth’s serial port or by TCP. USB and Bluetooth LE are not supported. While it gives a position, the phone’s own is not used.
+ar: للمستقبِلات التي ترسل نص NMEA عبر منفذ Bluetooth التسلسلي أو TCP. لا يُدعم USB ولا Bluetooth LE. ما دام يعطي موقعاً لا يُستخدم موقع الهاتف نفسه.
+
+en: Text message
+ar: رسالة نصية
+
+en: Another app
+ar: تطبيق آخر
+
+en: Choose an hour.
+ar: اختر ساعة.
+
+en: Write the number with its country code, beginning with +.
+ar: اكتب الرقم مع رمز البلد، بدءاً بـ +.
+
+en: Write the telephone number that should get the message.
+ar: اكتب رقم الهاتف الذي سيتلقى الرسالة.
+
+en: It was not set: without notifications the phone cannot ask you.
+ar: لم يُضبط: دون إشعارات لا يستطيع الهاتف سؤالك.
+
+en: It was not set.
+ar: لم يُضبط.
+
+en: I went out and planned to be back by {1}. I have not answered my phone’s question since then. Please try to reach me.
+ar: خرجت وكنت أنوي العودة قبل {1}. لم أجب عن سؤال هاتفي منذ ذلك الحين. أرجو محاولة الوصول إليّ.
+
+en: Android did not let the app send texts.
+ar: لم يسمح Android للتطبيق بإرسال رسائل نصية.
+
+en: It does this to apps that did not come from Google Play. To allow it: open the app’s page in Settings, tap ⋮ at the top, then “Allow restricted settings”. After that go to Permissions, SMS, Allow, and set “Back by” again.
+ar: يفعل ذلك بالتطبيقات التي لم تأتِ من Google Play. للسماح: افتح صفحة التطبيق في الإعدادات، واضغط ⋮ في الأعلى، ثم ”السماح بالإعدادات المقيّدة“. بعدها اذهب إلى الأذونات، الرسائل القصيرة، سماح، واضبط ”العودة قبل“ مجدداً.
+
+en: Open the app’s settings
+ar: فتح إعدادات التطبيق
+
+en: You said you would be back by
+ar: قلت إنك ستعود قبل
+
+en: Then the phone asks, and waits until
+ar: عندها يسأل الهاتف، وينتظر حتى
+
+en: Are you back?
+ar: هل عدت؟
+
+en: The message goes out at
+ar: تُرسل الرسالة عند
+
+en: The message was sent.
+ar: أُرسلت الرسالة.
+
+en: Tell them that you are fine.
+ar: أخبرهم أنك بخير.
+
+en: The message is on its way.
+ar: الرسالة في طريقها.
+
+en: The message was not sent. Tap the notification to send it, or call.
+ar: لم تُرسل الرسالة. اضغط على الإشعار لإرسالها، أو اتصل.
+
+en: Without an answer, this phone sends a text message by itself to
+ar: دون جواب، يرسل هذا الهاتف رسالة نصية تلقائياً إلى
+
+en: Without an answer, a message waits on this phone for a tap. It does NOT go out by itself.
+ar: دون جواب، تنتظر رسالة على هذا الهاتف ضغطة منك. ولا تُرسل تلقائياً.
+
+en: Last place kept
+ar: آخر مكان محفوظ
+
+en: No place is kept yet.
+ar: لا مكان محفوظاً بعد.
+
+en: Open the message
+ar: فتح الرسالة
+
+en: I’m back
+ar: لقد عدت
+
+en: Wait for my answer
+ar: انتظر جوابي
+
+en: Then send by
+ar: ثم أرسل عبر
+
+en: To this number
+ar: إلى هذا الرقم
+
+en: What to say (empty: a plain message)
+ar: ما تقوله (فارغ: رسالة بسيطة)
+
+en: Which way you go, who is with you
+ar: إلى أين تذهب، ومن معك
+
+en: Send the text message by itself
+ar: إرسال الرسالة النصية تلقائياً
+
+en: This app cannot send by itself.
+ar: لا يستطيع هذا التطبيق الإرسال تلقائياً.
+
+en: The phone shows a notification; a tap opens the chat with the message written, and you press Send.
+ar: يعرض الهاتف إشعاراً؛ وضغطة عليه تفتح المحادثة والرسالة مكتوبة، ثم تضغط ”إرسال“.
+
+en: The phone shows a notification; a tap opens the app with the message, and you choose the person and press Send.
+ar: يعرض الهاتف إشعاراً؛ وضغطة عليه تفتح التطبيق مع الرسالة، فتختار الشخص وتضغط ”إرسال“.
+
+en: If you cannot reach your phone, nobody is told. Only a text message can go out without you.
+ar: إن لم تستطع الوصول إلى هاتفك فلن يُبلَّغ أحد. الرسالة النصية وحدها يمكن أن تُرسل دونك.
+
+en: Set
+ar: ضبط
+
+en: The last known place is added to the message. It works with the app closed. It cannot work when the phone is off, has no battery or has no signal, so also tell someone where you are going. A text message may cost money.
+ar: يُضاف آخر مكان معروف إلى الرسالة. يعمل والتطبيق مغلق. ولا يعمل حين يكون الهاتف مطفأً أو بلا بطارية أو بلا إشارة، فأخبر شخصاً أيضاً إلى أين تذهب. قد تكلّف الرسالة النصية مالاً.
+
+en: Write your name, and a word of at least six letters that the whole group uses.
+ar: اكتب اسمك، وكلمة من ستة أحرف على الأقل تستخدمها المجموعة كلها.
+
+en: Android did not allow the app to reach phones near by.
+ar: لم يسمح Android للتطبيق بالوصول إلى الهواتف القريبة.
+
+en: Sent to those who are on this Wi-Fi now.
+ar: أُرسل إلى الموجودين على شبكة Wi-Fi هذه الآن.
+
+en: Phones on the same Wi-Fi, or on the hotspot of one of you, see each other on the map. No internet, no account, no server.
+ar: الهواتف على شبكة Wi-Fi نفسها، أو على نقطة اتصال أحدكم، يرى بعضها بعضاً على الخريطة. لا إنترنت ولا حساب ولا خادم.
+
+en: Your name
+ar: اسمك
+
+en: The word of the group
+ar: كلمة المجموعة
+
+en: For how long
+ar: المدة
+
+en: Share my place
+ar: مشاركة مكاني
+
+en: Whoever knows the word sees where you are, so choose one that is hard to guess and tell it only to the group. It works while the app is open on the screen, as far as the Wi-Fi reaches.
+ar: من يعرف الكلمة يرى أين أنت، فاختر كلمة يصعب تخمينها ولا تخبر بها إلا المجموعة. تعمل ما دام التطبيق مفتوحاً على الشاشة، بقدر ما تصل شبكة Wi-Fi.
+
+en: Your place is shared until
+ar: مكانك مشترك حتى
+
+en: This phone is in no Wi-Fi and has no hotspot on.
+ar: هذا الهاتف ليس على شبكة Wi-Fi ولا نقطة اتصال مشغَّلة فيه.
+
+en: No live position yet, so nothing is sent.
+ar: لا موقع حياً بعد، فلا يُرسل شيء.
+
+en: Send my places
+ar: إرسال أماكني
+
+en: In the group
+ar: في المجموعة
+
+en: No one else yet.
+ar: لا أحد آخر بعد.
+
+en: Places that were sent to you
+ar: أماكن أُرسلت إليك
+
+en: a place
+ar: مكان
+
+en: Keep
+ar: احفظ
+
+en: Only Seattle, Austin and San Francisco publish them in a way the app reads
+ar: سياتل وأوستن وسان فرانسيسكو وحدها تنشرها بطريقة يقرؤها التطبيق
+
+en: {1} in the last two hours
+ar: في الساعتين الأخيرتين: {1}
+
+en: Where the city sent someone, not where the vehicles are now. No public source gives that. Medical calls are left out.
+ar: إلى أين أرسلت المدينة أحداً، لا أين المركبات الآن. لا مصدر عاماً يعطي ذلك. لا تشمل البلاغات الطبية.
+
+en: Where OpenStreetMap is thin, Microsoft traced roads from aerial photographs by machine. Nobody checked whether they are there or can be driven.
+ar: حيث يشح OpenStreetMap، رسمت Microsoft طرقاً من صور جوية آلياً. لم يتحقق أحد من وجودها أو من إمكان السير عليها.
+
+en: For this part of the map
+ar: لهذا الجزء من الخريطة
+
+en: Fetching…
+ar: جارٍ الجلب…
+
+en: Fetch them
+ar: اجلبها
+
+en: Look for this part of the map
+ar: ابحث لهذا الجزء من الخريطة
+
+en: There are none for this country. Mainland China, Japan and Korea are not in this collection.
+ar: لا توجد لهذا البلد. بر الصين الرئيسي واليابان وكوريا ليست في هذه المجموعة.
+
+en: There are none here.
+ar: لا توجد هنا.
+
+en: The collection did not answer.
+ar: لم تستجب المجموعة.
+
+en: {1} of {2} are missing from OpenStreetMap, and are drawn in purple.
+ar: {1} من {2} ليست في OpenStreetMap، وهي مرسومة بالبنفسجي.
+
+en: {1}, drawn in purple. They were not compared with OpenStreetMap.
+ar: {1}، مرسومة بالبنفسجي. لم تُقارن مع OpenStreetMap.
+
+en: Microsoft Road Detections, ODbL, by way of Source Cooperative. Routes do not use them.
+ar: Microsoft Road Detections، ODbL، عبر Source Cooperative. لا تستخدمها الطرق المحسوبة.
+
+en: write it as address:port
+ar: اكتبه هكذا: عنوان:منفذ
+
+en: No app took the message.
+ar: لم يأخذ أي تطبيق الرسالة.
+
+en: Where am I, by a junction
+ar: أين أنا، بحسب تقاطع
+
+en: Files and your own map
+ar: الملفات وخريطتك الخاصة
+
+en: Lay a picture on the map
+ar: وضع صورة على الخريطة
+
+en: Outside GPS receiver
+ar: مستقبِل GPS خارجي
+
+en: now
+ar: الآن
+
+en: Earthquake
+ar: زلزال
+
+en: Tsunami
+ar: تسونامي
+
+en: Tropical cyclone
+ar: إعصار مداري
+
+en: Flood
+ar: فيضان
+
+en: Volcano
+ar: بركان
+
+en: Drought
+ar: جفاف
+
+en: Storm
+ar: عاصفة
+
+en: Landslide
+ar: انهيار أرضي
+
+en: Ice
+ar: جليد
+
+en: Dust
+ar: غبار
+
+en: Snow
+ar: ثلج
+
+en: Heat or cold
+ar: حر أو برد
+
+en: Weather
+ar: طقس
+
+en: Official warning
+ar: تحذير رسمي
+
+en: Man-made
+ar: من صنع الإنسان
+
+en: Health
+ar: صحة
+
+en: Security
+ar: أمن
+
+en: Rescue
+ar: إنقاذ
+
+en: Transport
+ar: نقل
+
+en: Hazardous materials
+ar: مواد خطرة
+
+en: Radiation
+ar: إشعاع
+
+en: Rocket and missile fire
+ar: إطلاق صواريخ وقذائف
+
+en: Unconventional missile
+ar: صاروخ غير تقليدي
+
+en: Hostile aircraft
+ar: طائرة معادية
+
+en: Infiltration
+ar: تسلل
+
+en: Air raid
+ar: غارة جوية
+
+en: Shelling
+ar: قصف
+
+en: Fighting
+ar: قتال
+
+en: Alert
+ar: تنبيه
+
+en: shelter in {1} s
+ar: احتمِ خلال {1} ث
+
+en: No source answered
+ar: لم يستجب أي مصدر
+
+en: {1} of {2} sources answered
+ar: استجاب {1} من {2} مصادر
+
+en: You are inside the area of these:
+ar: أنت داخل منطقة هذه:
+
+en: None of the sources that answered has an alert for the place where you are.
+ar: لا تنبيه للمكان الذي أنت فيه لدى أي من المصادر التي استجابت.
+
+en: Nothing was checked yet.
+ar: لم يُفحص شيء بعد.
+
+en: Near you
+ar: قربك
+
+en: In this country, place not given
+ar: في هذا البلد، دون ذكر المكان
+
+en: Great ones elsewhere
+ar: كبيرة في أماكن أخرى
+
+en: Sources
+ar: المصادر
+
+en: Ask again
+ar: اسأل مجدداً
+
+en: Your own key for alerts.in.ua (free, by their form)
+ar: مفتاحك الخاص لـ alerts.in.ua (مجاني، عبر نموذجهم)
+
+en: Asked only while the app is open. It is not a siren: keep your phone’s own emergency alerts on. A bomb threat or a police action is shown only when an authority sends it out through these sources.
+ar: يُسأل فقط ما دام التطبيق مفتوحاً. ليس صفارة إنذار: أبقِ تنبيهات الطوارئ في هاتفك مشغَّلة. لا يظهر تهديد بقنبلة أو عمل للشرطة إلا حين ترسله جهة رسمية عبر هذه المصادر.
+
+en: Mammals
+ar: ثدييات
+
+en: Reptiles
+ar: زواحف
+
+en: Birds
+ar: طيور
+
+en: Amphibians
+ar: برمائيات
+
+en: Insects
+ar: حشرات
+
+en: Spiders, ticks
+ar: عناكب، قراد
+
+en: Fish
+ar: أسماك
+
+en: Plants
+ar: نباتات
+
+en: Fungi
+ar: فطريات
+
+en: {1} sightings near the middle of the map
+ar: مشاهدات قرب وسط الخريطة: {1}
+
+en: Within
+ar: خلال
+
+en: days
+ar: يوماً
+
+en: Or one kind by name (bear, viper, tick)
+ar: أو نوع واحد بالاسم (bear، viper، tick)
+
+en: {1} sightings within 15 km of the middle of the map{2}.
+ar: مشاهدات ضمن 15 كم من وسط الخريطة: {1}{2}.
+
+en: place blurred on purpose
+ar: أُخفي المكان الدقيق عمداً
+
+en: From iNaturalist, by people who looked. Where nobody looked there is nothing, and an animal moves. For species at risk iNaturalist moves the place by up to some 20 km; those marks are hollow.
+ar: من iNaturalist، لأشخاص نظروا. حيث لم ينظر أحد لا يوجد شيء، والحيوان يتحرك. للأنواع المهددة يزيح iNaturalist المكان حتى نحو 20 كم؛ وتلك العلامات مفرغة.
+
+en: volcanic ash
+ar: رماد بركاني
+
+en: sandstorm
+ar: عاصفة رملية
+
+en: dust storm
+ar: عاصفة غبارية
+
+en: sand
+ar: رمل
+
+en: dust
+ar: غبار
+
+en: smoke
+ar: دخان
+
+en: fog
+ar: ضباب
+
+en: snow
+ar: ثلج
+
+en: hail
+ar: بَرَد
+
+en: drizzle
+ar: رذاذ
+
+en: mist
+ar: شبورة
+
+en: haze
+ar: ضباب جاف
+
+en: dust whirls
+ar: دوامات غبار
+
+en: squall
+ar: هبّة عاصفة
+
+en: funnel cloud
+ar: سحابة قمعية
+
+en: at least
+ar: على الأقل
+
+en: Sight
+ar: مدى الرؤية
+
+en: No airport near reports
+ar: لا مطار قريباً يرسل تقارير
+
+en: Measured at airports
+ar: مقيس في المطارات
+
+en: No airport near reports.
+ar: لا مطار قريباً يرسل تقارير.
+
+en: Next 24 hours here, by models
+ar: الساعات الـ24 القادمة هنا، بحسب النماذج
+
+en: Shortest sight
+ar: أقصر مدى رؤية
+
+en: Most dust in the air
+ar: أكثر غبار في الهواء
+
+en: Most fine particles (smoke, smog)
+ar: أكثر الجسيمات الدقيقة (دخان، ضباب دخاني)
+
+en: Airports measure at their own runway; a valley fog or a dust cloud can lie between two of them. The forecast is made for squares of several kilometers. Airports: NOAA Aviation Weather Center. Forecast: Open-Meteo, CAMS (Copernicus).
+ar: تقيس المطارات عند مدارجها؛ وقد يقع ضباب وادٍ أو سحابة غبار بين اثنين منها. التوقعات لمربعات من عدة كيلومترات. المطارات: NOAA Aviation Weather Center. التوقعات: Open-Meteo، CAMS (Copernicus).
+
+en: direction not known
+ar: الاتجاه غير معروف
+
+en: Fence
+ar: سياج
+
+en: Bridge
+ar: جسر
+
+en: Side path
+ar: درب جانبي
+
+en: Door
+ar: باب
+
+en: Floor
+ar: طابق
+
+en: Counts your steps and the direction of each, and turns them round for the way back. It needs no GPS and no map: for a forest, a cave, a building, a fog.
+ar: يعدّ خطواتك واتجاه كل منها، ويعكسها لطريق العودة. لا يحتاج إلى GPS ولا خريطة: لغابة أو كهف أو مبنى أو ضباب.
+
+en: Start counting
+ar: ابدأ العدّ
+
+en: Hold the phone pointing the way you walk. With the screen off the steps are still counted, but not their direction.
+ar: أمسك الهاتف موجَّهاً حيث تمشي. والشاشة مطفأة تُعدّ الخطوات، لكن دون اتجاهها.
+
+en: You will pass
+ar: ستمر بـ
+
+en: Then turn
+ar: ثم انعطف
+
+en: By the count you are at the start.
+ar: بحسب العدّ أنت عند البداية.
+
+en: I have turned here
+ar: انعطفت هنا
+
+en: Count on from here
+ar: واصل العدّ من هنا
+
+en: after {1}
+ar: بعد {1}
+
+en: End and clear
+ar: إنهاء ومسح
+
+en: The step sensor does not answer. Allow “Physical activity” for the app.
+ar: لا يستجيب مستشعر الخطوات. اسمح للتطبيق بـ”النشاط البدني“.
+
+en: This piece
+ar: هذا المقطع
+
+en: Count what you pass
+ar: عُدّ ما تمر به
+
+en: Something else
+ar: شيء آخر
+
+en: Count it
+ar: عُدّه
+
+en: Turn back
+ar: ارجع
+
+en: Tap again to clear
+ar: اضغط مجدداً للمسح
+
+en: Way back by counting
+ar: طريق العودة بالعدّ
+
+en: Trails first
+ar: الدروب أولاً
+
+en: paths and dirt roads before streets
+ar: الدروب والطرق الترابية قبل الشوارع
+
+en: Quiet streets
+ar: شوارع هادئة
+
+en: away from roads with traffic
+ar: بعيداً عن الطرق المزدحمة
+
+en: goes round hills and steps
+ar: يلتف حول التلال والدرج
+
+en: Firm ground
+ar: أرض صلبة
+
+en: paved or packed
+ar: معبَّدة أو مرصوصة
+
+en: Waymarked
+ar: معلَّمة
+
+en: marked walking routes
+ar: مسارات مشي معلَّمة
+
+en: No highways
+ar: بلا طرق سريعة
+
+en: highways only where there is nothing else
+ar: طرق سريعة فقط حيث لا بديل
+
+en: No tolls
+ar: بلا رسوم
+
+en: keeps off toll roads
+ar: يتجنب طرق الرسوم
+
+en: Country roads
+ar: طرق ريفية
+
+en: round towns, past woods, no highways
+ar: حول المدن، بجوار الغابات، بلا طرق سريعة
+
+en: Paved only
+ar: المعبَّد فقط
+
+en: keeps off dirt roads
+ar: يتجنب الطرق الترابية
+
+en: Motorcycle
+ar: دراجة نارية
+
+en: by the rules for motorcycles, few highways
+ar: بحسب قواعد الدراجات النارية، وقليل من الطرق السريعة
+
+en: Scooter or moped
+ar: سكوتر أو دراجة خفيفة
+
+en: no highways, by its speed
+ar: بلا طرق سريعة، بحسب سرعتها
+
+en: Touring
+ar: رحلة
+
+en: bike paths and side roads
+ar: مسارات دراجات وطرق جانبية
+
+en: Away from traffic
+ar: بعيداً عن السيارات
+
+en: no roads without a place for bikes
+ar: لا طرق بلا مكان للدراجات
+
+en: Signed routes
+ar: مسارات ذات لافتات
+
+en: keeps to marked cycle routes
+ar: يلتزم بمسارات الدراجات المعلَّمة
+
+en: Road bike
+ar: دراجة طريق
+
+en: smooth roads with little traffic
+ar: طرق ملساء قليلة السيارات
+
+en: Gravel
+ar: حصى
+
+en: dirt roads and quiet pavement
+ar: طرق ترابية وطرق معبَّدة هادئة
+
+en: trails and dirt roads
+ar: دروب وطرق ترابية
+
+en: Steady driving
+ar: قيادة هادئة
+
+en: to 90 km/h, sparing fuel
+ar: حتى 90 كم/س، توفيراً للوقود
+
+en: trail
+ar: درب
+
+en: footway
+ar: ممشى
+
+en: street
+ar: شارع
+
+en: main road
+ar: طريق رئيسي
+
+en: highway
+ar: طريق سريع
+
+en: ferry
+ar: عبّارة
+
+en: other
+ar: غير ذلك
+
+en: Looking at what is on this phone…
+ar: جارٍ النظر فيما على هذا الهاتف…
+
+en: nothing there, only sea
+ar: لا شيء هناك، بحر فقط
+
+en: Download
+ar: تنزيل
+
+en: This route needs
+ar: يحتاج هذا الطريق إلى
+
+en: One download holds all roads and trails of a square of five degrees. After that ways are found with no signal, and no one is told where you go.
+ar: يحوي التنزيل الواحد كل طرق ودروب مربع من خمس درجات. بعدها تُحسب الطرق دون اتصال، ولا يُخبَر أحد بوجهتك.
+
+en: Not enough room on the phone.
+ar: لا مساحة كافية في الهاتف.
+
+en: The download stopped. Press again to go on from there.
+ar: توقف التنزيل. اضغط مجدداً للمتابعة من حيث توقف.
+
+en: Areas on this phone
+ar: المناطق على هذا الهاتف
+
+en: Renew
+ar: تجديد
+
+en: Ground
+ar: الأرض
+
+en: firm
+ar: صلبة
+
+en: soft
+ar: رخوة
+
+en: not recorded
+ar: غير مسجل
+
+en: Toll
+ar: رسوم
+
+en: turns
+ar: انعطافات
+
+en: traffic lights
+ar: إشارات مرور
+
+en: has a toll
+ar: فيه رسوم
+
+en: uses a highway
+ar: يستخدم طريقاً سريعاً
+
+en: uses a ferry
+ar: يستخدم عبّارة
+
+en: This engine does not say what the ground is.
+ar: لا يذكر هذا المحرك نوع الأرض.
+
+en: Here it is the same way as
+ar: هنا هو الطريق نفسه مثل
+
+en: Use this way
+ar: استخدم هذا الطريق
+
+en: Another like it
+ar: آخر مثله
+
+en: No road or trail near one of the points.
+ar: لا طريق أو درب قرب إحدى النقاط.
+
+en: The search took too long.
+ar: استغرق البحث وقتاً طويلاً جداً.
+
+en: The server did not answer.
+ar: لم يستجب الخادم.
+
+en: No way was found.
+ar: لم يُعثر على طريق.
+
+en: Who finds the way
+ar: من يجد الطريق
+
+en: On this phone
+ar: على هذا الهاتف
+
+en: Online
+ar: عبر الإنترنت
+
+en: Valhalla, on the server of OpenStreetMap’s German association. The points of the route are sent to it, rounded to about 10 m.
+ar: Valhalla، على خادم جمعية OpenStreetMap الألمانية. تُرسل إليه نقاط الطريق، مقرّبة إلى نحو 10 م.
+
+en: BRouter. Works with no signal, once the area is on the phone.
+ar: BRouter. يعمل دون اتصال متى كانت المنطقة على الهاتف.
+
+en: Set a start and an end on the map first.
+ar: حدّد بداية ونهاية على الخريطة أولاً.
+
+en: Draw a route
+ar: ارسم طريقاً
+
+en: These points are too far apart for one search. Put a point between them, or a nearer end.
+ar: هاتان النقطتان متباعدتان جداً لبحث واحد. ضع نقطة بينهما، أو نهاية أقرب.
+
+en: Find ways
+ar: ابحث عن طرق
+
+en: Looking
+ar: جارٍ البحث
+
+en: What these say
+ar: معنى هذه
+
+en: The order means nothing, and no way is called the best. The time is for walking or driving with no stops and no traffic. The ground, the lights and the marks are what volunteers wrote into OpenStreetMap; what they did not write is told as “not recorded”. Water, cliffs, danger areas and land are checked when you use a way.
+ar: الترتيب لا يعني شيئاً، ولا يُسمّى طريق بالأفضل. الوقت للمشي أو القيادة دون توقف ودون ازدحام. الأرض والإشارات والعلامات هي ما كتبه المتطوعون في OpenStreetMap؛ وما لم يكتبوه يُذكر ”غير مسجل“. ويُفحص الماء والجروف ومناطق الخطر والأراضي حين تستخدم طريقاً.
+
+en: Map data
+ar: بيانات الخريطة
+
+en: Drinking water
+ar: ماء شرب
+
+en: Spring or well
+ar: نبع أو بئر
+
+en: Food shop
+ar: متجر طعام
+
+en: Charging for cars
+ar: شحن السيارات
+
+en: Pharmacy
+ar: صيدلية
+
+en: Helicopter landing place
+ar: مهبط مروحيات
+
+en: Fire hydrant
+ar: صنبور إطفاء
+
+en: Bench
+ar: مقعد
+
+en: Bus stop
+ar: موقف حافلات
+
+en: Train station
+ar: محطة قطار
+
+en: Tower or mast
+ar: برج أو سارية
+
+en: Wind turbine or mill
+ar: توربين أو طاحونة هواء
+
+en: Power pylon
+ar: برج كهرباء
+
+en: Silo or tank
+ar: صومعة أو خزان
+
+en: Railway crossing
+ar: تقاطع سكة حديد
+
+en: Tunnel
+ar: نفق
+
+en: Traffic circle
+ar: دوار
+
+en: Traffic light
+ar: إشارة مرور
+
+en: Fountain
+ar: نافورة
+
+en: Sports field
+ar: ملعب
+
+en: School
+ar: مدرسة
+
+en: Waterfall
+ar: شلال
+
+en: Great rock
+ar: صخرة كبيرة
+
+en: Gate or barrier
+ar: بوابة أو حاجز
+
+en: Survey mark
+ar: علامة مساحة
+
+en: Abandoned or out of use
+ar: مهجور أو غير مستخدم
+
+en: Mine or shaft
+ar: منجم أو بئر منجم
+
+en: Bunker
+ar: ملجأ محصّن
+
+en: Ancient remains
+ar: بقايا أثرية
+
+en: Memorial or plaque
+ar: نصب أو لوحة تذكارية
+
+en: Wreck
+ar: حطام
+
+en: Old railway
+ar: سكة حديد قديمة
+
+en: Surveillance camera
+ar: كاميرا مراقبة
+
+en: Pipeline marker
+ar: علامة خط أنابيب
+en: No answer. Is there a signal?
+ar: لا جواب. هل توجد إشارة؟
+
+en: By steps, on the trail{1}
+ar: بالخطوات، على الدرب{1}
+
+en: By the hills
+ar: حسب التلال
+
+en: Flat open ground
+ar: أرض مستوية مفتوحة
+
+en: Between houses
+ar: بين البيوت
+
+en: Radio repeaters
+ar: معيدات الراديو
+
+en: Airspace
+ar: المجال الجوي
+
+en: No pass over this place in the last 90 days.
+ar: لم يمر القمر الصناعي فوق هذا المكان في آخر 90 يوماً.
+
+en: Day of the picture
+ar: يوم الصورة
+
+en: clouds {1}%
+ar: غيوم {1}%
+
+en: Colors
+ar: الألوان
+
+en: As the eye sees
+ar: كما تراها العين
+
+en: Plants red, water dark
+ar: النبات أحمر والماء داكن
+
+en: Burned and bare ground
+ar: أرض محترقة وجرداء
+
+en: The redder, the more living leaves. Brown or gray is dry, bare or built. Clear water is almost black.
+ar: كلما زاد الاحمرار زادت الأوراق الحية. البني أو الرمادي جاف أو أجرد أو مبني. الماء الصافي شبه أسود.
+
+en: Green is living plants, brown or reddish is burned, dry or bare ground, blue-black is water.
+ar: الأخضر نبات حي، والبني أو المائل إلى الحمرة أرض محترقة أو جافة أو جرداء، والأزرق المسودّ ماء.
+
+en: Each dot is 10 meters, so houses show as specks. The clouds are counted over some 110 kilometers, not over this place alone.
+ar: كل نقطة 10 أمتار، لذلك تظهر البيوت كبقع صغيرة. حُسبت الغيوم على امتداد نحو 110 كيلومترات، لا فوق هذا المكان وحده.
+
+en: Taken yesterday over the whole earth, 375 meters a dot: good for clouds, smoke and snow, and blurred from near.
+ar: التُقطت أمس فوق الأرض كلها، 375 متراً للنقطة: جيدة للغيوم والدخان والثلج، وضبابية من قريب.
+
+en: A sharper one: satellite, newest clear
+ar: صورة أوضح: القمر الصناعي، الأحدث الصافية
+
+en: {1} roads in magenta are not on the drawn map. House numbers from near.
+ar: {1} من الطرق باللون الأرجواني ليست على الخريطة المرسومة. أرقام البيوت من قريب.
+
+en: Drawn, offline
+ar: مرسومة، بلا اتصال
+
+en: Satellite, newest clear
+ar: القمر الصناعي، الأحدث الصافية
+
+en: Roads the map lacks, addresses
+ar: طرق تنقص الخريطة، وعناوين
+
+en: Satellite
+ar: القمر الصناعي
+
+en: By the hills and the gyroscope{1}
+ar: حسب التلال والجيروسكوب{1}
+
+en: Iron is near. The gyroscope has kept the direction for {1} s{2}
+ar: يوجد حديد قريب. يحفظ الجيروسكوب الاتجاه منذ {1} ث{2}
+
+en: Too large an area. Come closer.
+ar: المنطقة كبيرة جداً. اقترب أكثر.
+
+en: Galileo’s signature does not fit: false signals may be on the air
+ar: توقيع Galileo لا يطابق: قد تُبث إشارات مزيفة
+
+en: Galileo’s signed time is not the phone’s: old signals may be played again
+ar: الوقت الموقّع من Galileo ليس وقت الهاتف: قد يُعاد بث إشارات قديمة
+
+en: No page of Galileo has come yet. It needs the GPS on, the open sky, and a phone that hands these pages over; many do not.
+ar: لم تصل أي صفحة من Galileo بعد. يلزم تشغيل GPS وسماء مفتوحة وهاتف يسلّم هذه الصفحات؛ كثير من الهواتف لا يفعل.
+
+en: The signature holds
+ar: التوقيع صحيح
+
+en: {1} satellites proved that their orbits and clocks come from Galileo itself.
+ar: أثبت {1} من الأقمار أن مداراتها وساعاتها من Galileo نفسها.
+
+en: Galileo itself says not to use the signature now.
+ar: Galileo نفسها تقول ألا تعتمد على التوقيع الآن.
+
+en: Not known yet
+ar: غير معروف بعد
+
+en: The signature is made with a new key. The satellites send it out every few hours; keep the app open under the sky.
+ar: وُضع التوقيع بمفتاح جديد. تبثه الأقمار كل بضع ساعات؛ أبقِ التطبيق مفتوحاً تحت السماء.
+
+en: Galileo signs in a way that this version does not know.
+ar: توقّع Galileo بطريقة لا تعرفها هذه النسخة.
+
+en: The signature of the key does not fit.
+ar: توقيع المفتاح لا يطابق.
+
+en: Gathering the key: {1} of {2} pieces.
+ar: جمع المفتاح: {1} من {2} أجزاء.
+
+en: Listening. It takes some minutes under the open sky.
+ar: يستمع. يستغرق ذلك بضع دقائق تحت سماء مفتوحة.
+
+en: proved
+ar: مثبت
+
+en: does not fit
+ar: لا يطابق
+
+en: times checked
+ar: عدد مرات الفحص
+
+en: Time in the signal
+ar: الوقت في الإشارة
+
+en: not heard yet
+ar: لم يُسمع بعد
+
+en: fits the phone’s clock
+ar: يطابق ساعة الهاتف
+
+en: away from the phone’s clock
+ar: بعيداً عن ساعة الهاتف
+
+en: Pages heard
+ar: الصفحات المسموعة
+
+en: Only Galileo signs its message. GPS, GLONASS and BeiDou are not proved by it, and true signals that are caught and sent again within seconds still pass.
+ar: Galileo وحدها توقّع رسالتها. لا يثبت ذلك شيئاً عن GPS وGLONASS وBeiDou، والإشارات الحقيقية التي تُلتقط ويُعاد بثها خلال ثوانٍ تمر أيضاً.
+
+en: Your body shades the satellites behind you. Hold the phone upright close to your chest, screen toward you, and turn once about yourself, slowly, in some 40 seconds, under the open sky.
+ar: يحجب جسمك الأقمار التي خلفك. أمسك الهاتف قائماً قرب صدرك والشاشة نحوك، ودُر حول نفسك مرة واحدة ببطء، في نحو 40 ثانية، تحت سماء مفتوحة.
+
+en: of the turn
+ar: من الدورة
+
+en: Once more
+ar: مرة أخرى
+
+en: Begin
+ar: ابدأ
+
+en: The compass is off, so the turn cannot be followed.
+ar: البوصلة متوقفة، لذلك لا يمكن تتبع الدوران.
+
+en: The satellites stand where they should.
+ar: الأقمار في أماكنها الصحيحة.
+
+en: {1} of them faded one after another as you turned.
+ar: ضعف {1} منها واحداً بعد آخر وأنت تدور.
+
+en: All of them faded together: they come from one place, so they are not satellites.
+ar: ضعفت كلها معاً: هي تأتي من مكان واحد، فليست أقماراً صناعية.
+
+en: It stands toward
+ar: يقع في اتجاه
+
+en: Not sure.
+ar: غير مؤكد.
+
+en: Too few satellites showed it clearly. Try again in a more open place, more slowly.
+ar: أظهر ذلك بوضوح عدد قليل جداً من الأقمار. حاول مرة أخرى في مكان أكثر انفتاحاً وببطء أكثر.
+
+en: Made for false signals from one transmitter. Several of them around you would pass.
+ar: صُمم للإشارات المزيفة من جهاز بث واحد. عدة أجهزة حولك قد تمر دون كشف.
+
+en: Hold the phone upright. The whole line between hills and sky should be in the picture.
+ar: أمسك الهاتف قائماً. يجب أن يظهر الخط كله بين التلال والسماء في الصورة.
+
+en: Take a picture of the line between hills and sky. It is laid on the heights of the ground around you, and that gives the direction, with no magnet.
+ar: التقط صورة للخط بين التلال والسماء. يُطابَق مع ارتفاعات الأرض من حولك فيُعرف الاتجاه بلا مغناطيس.
+
+en: Open the camera
+ar: افتح الكاميرا
+
+en: The camera did not open. Allow it in Android’s settings for this app.
+ar: لم تُفتح الكاميرا. اسمح بها لهذا التطبيق في إعدادات Android.
+
+en: The middle of the picture points to
+ar: وسط الصورة يشير إلى
+
+en: The compass agrees, within 4°.
+ar: البوصلة متوافقة، ضمن 4°.
+
+en: The compass is off by
+ar: البوصلة منحرفة بمقدار
+
+en: Go by the hills and the gyroscope
+ar: اعتمد على التلال والجيروسكوب
+
+en: Not sure. The line in the picture fits more than one direction, or trees and houses stand before the hills.
+ar: غير مؤكد. الخط في الصورة يناسب أكثر من اتجاه، أو تحجب الأشجار والبيوت التلال.
+
+en: The picture stays on the phone and is not kept. It needs hills that stand out, and heights that are on the phone or a signal.
+ar: تبقى الصورة في الهاتف ولا تُحفظ. يلزم وجود تلال بارزة، وارتفاعات محفوظة في الهاتف أو إشارة.
+
+en: Narrow ways between buildings, near the middle of the map, that the map does not draw.
+ar: ممرات ضيقة بين المباني قرب وسط الخريطة لا ترسمها الخريطة.
+
+en: Look here
+ar: ابحث هنا
+
+en: The trails did not come, so some of these may be on the map already.
+ar: لم تصل الدروب، فقد يكون بعض هذه الممرات على الخريطة أصلاً.
+
+en: found, drawn in violet
+ar: وُجدت، مرسومة بالبنفسجي
+
+en: no house at either end
+ar: لا بيت عند أي من الطرفين
+
+en: a house stands at an end
+ar: يقف بيت عند أحد الطرفين
+
+en: None found here.
+ar: لم يوجد شيء هنا.
+
+en: No buildings are known here.
+ar: لا تُعرف مبانٍ هنا.
+
+en: From the outlines of buildings alone (Overture Maps, OpenStreetMap). Fences, gates and steps are not known, and most such gaps are private.
+ar: من حدود المباني وحدها (Overture Maps, OpenStreetMap). الأسوار والبوابات والأدراج غير معروفة، ومعظم هذه الممرات خاص.
+
+en: Flat ground of 30 meters and more across, leaning 5° at most, with no house, wood, water or power line on the map. Crews on the ground are commonly taught to look for such a place for a rescue helicopter.
+ar: أرض مستوية عرضها 30 متراً فأكثر، وميلها 5° على الأكثر، بلا بيت أو غابة أو ماء أو خط كهرباء على الخريطة. تتعلم الفرق الأرضية عادةً البحث عن مكان كهذا لمروحية الإنقاذ.
+
+en: Look near the middle of the map
+ar: ابحث قرب وسط الخريطة
+
+en: Power lines were not read.
+ar: لم تُقرأ خطوط الكهرباء.
+
+en: Woods and houses were not read.
+ar: لم تُقرأ الغابات والبيوت.
+
+en: some
+ar: نحو
+
+en: leans
+ar: الميل
+
+en: None found within a mile.
+ar: لم يوجد شيء ضمن نحو كيلومتر ونصف.
+
+en: The pilot decides, not this list. Single trees, wires to houses, fences, soft ground and parked cars are not known. Tell the rescuers the coordinates and what stands around.
+ar: الطيار هو من يقرر، لا هذه القائمة. الأشجار المنفردة والأسلاك إلى البيوت والأسوار والأرض الرخوة والسيارات المتوقفة غير معروفة. أخبر المنقذين بالإحداثيات وبما يحيط بالمكان.
+
+en: Relays of radio amateurs: a hand radio that reaches one is heard far away. Listening is free; to speak you need a license, except when a life is in danger and nothing else works.
+ar: أجهزة ترحيل لهواة الراديو: الجهاز اليدوي الذي يصل إلى أحدها يُسمع بعيداً. الاستماع مفتوح؛ أما التحدث فيحتاج إلى رخصة، إلا إذا كانت حياة في خطر ولم ينجح شيء آخر.
+
+en: Get the list (about 12 MB)
+ar: نزّل القائمة (نحو 12 ميغابايت)
+
+en: send on
+ar: الإرسال على
+
+en: send on the same
+ar: الإرسال على التردد نفسه
+
+en: tone
+ar: النغمة
+
+en: None within 150 km.
+ar: لا يوجد شيء ضمن 150 كم.
+
+en: From HearHam’s open list, written by amateurs themselves: some entries are old or wrong. Kept on the phone, so it works later with no signal.
+ar: من قائمة HearHam المفتوحة التي يكتبها الهواة أنفسهم: بعض البيانات قديم أو خاطئ. تُحفظ في الهاتف فتعمل لاحقاً بلا إشارة.
+
+en: up to what lies above
+ar: حتى ما يعلوه
+
+en: the ground
+ar: الأرض
+
+en: instrument flight only
+ar: طيران بالأجهزة فقط
+
+en: a large airport: clearance needed
+ar: مطار كبير: يلزم إذن
+
+en: an airport with radar: radio contact needed
+ar: مطار مزوّد برادار: يلزم اتصال بالراديو
+
+en: an airport with a tower: radio contact needed
+ar: مطار ببرج مراقبة: يلزم اتصال بالراديو
+
+en: controlled
+ar: خاضع للمراقبة
+
+en: a transponder is needed
+ar: يلزم جهاز مستجيب
+
+en: prohibited
+ar: محظور
+
+en: restricted
+ar: مقيّد
+
+en: warning area over the sea
+ar: منطقة تحذير فوق البحر
+
+en: military training
+ar: تدريب عسكري
+
+en: alert area: much training
+ar: منطقة تنبيه: تدريب كثيف
+
+en: Only the United States publish this with no key. For the rest of the world the free source, OpenAIP, needs a key of your own.
+ar: الولايات المتحدة وحدها تنشر هذا بلا مفتاح. لبقية العالم يحتاج المصدر المجاني OpenAIP إلى مفتاح خاص بك.
+
+en: What lies over the middle of the map, from the ground up.
+ar: ما يعلو وسط الخريطة، من الأرض فصاعداً.
+
+en: Class
+ar: الفئة
+
+en: Nothing but free air is known here.
+ar: لا يُعرف هنا سوى مجال حر.
+
+en: Draw the areas on the map
+ar: ارسم المناطق على الخريطة
+
+en: FAA. For knowing what flies over you, not for flying: temporary closures are not in it. For a drone ask B4UFLY or LAANC.
+ar: FAA. لمعرفة ما يطير فوقك، لا للطيران: الإغلاقات المؤقتة غير مشمولة. للطائرات المسيّرة راجع B4UFLY أو LAANC.
+
+en: Every aircraft sends how well it knows its own place. Where many of them do not know it, GPS is likely being jammed or faked there.
+ar: تبث كل طائرة مدى دقة معرفتها بمكانها. حيث لا يعرفه كثير منها، يُرجح أن GPS مشوَّش أو مزيَّف هناك.
+
+en: Look within 250 miles
+ar: ابحث ضمن 400 كم
+
+en: Too few aircraft to tell.
+ar: عدد الطائرات أقل من أن يكفي للحكم.
+
+en: GPS looks good up there.
+ar: يبدو GPS جيداً في الأعلى.
+
+en: Some have trouble with GPS.
+ar: بعضها يواجه مشكلة في GPS.
+
+en: Many have trouble with GPS.
+ar: كثير منها يواجه مشكلة في GPS.
+
+en: {1} of {2} aircraft fall short of what the rules ask, over the last half hour.
+ar: {1} من {2} طائرة دون ما تطلبه القواعد، خلال آخر نصف ساعة.
+
+en: Last heard
+ar: آخر ما سُمع
+
+en: Signs of false signals: {1} leaped, {2} give a height that does not fit.
+ar: علامات على إشارات مزيفة: {1} قفزت، و{2} تعطي ارتفاعاً لا يطابق.
+
+en: within
+ar: ضمن
+
+en: The wind up there, as they feel it
+ar: الرياح في الأعلى كما تشعر بها الطائرات
+
+en: From adsb.lol and adsb.fi, volunteers’ antennas. High up a jammer reaches much farther than on the ground, so trouble there does not mean trouble where you stand, and the other way round.
+ar: من adsb.lol وadsb.fi، هوائيات متطوعين. في الأعلى يصل جهاز التشويش أبعد بكثير مما يصل على الأرض، لذلك لا تعني مشكلة هناك مشكلة حيث تقف، والعكس كذلك.
+
+en: A jump that the speed does not explain
+ar: قفزة لا تفسرها السرعة
+
+en: The position froze
+ar: تجمّد الموقع
+
+en: A jump farther than anyone can travel
+ar: قفزة أبعد مما يمكن لأحد قطعه
+
+en: Something strong drowned the satellites
+ar: شيء قوي طغى على الأقمار
+
+en: Something strong took the place of the satellites
+ar: شيء قوي حلّ محل الأقمار
+
+en: No position
+ar: لا موقع
+
+en: The satellites became much weaker
+ar: ضعفت الأقمار كثيراً
+
+en: The receiver itself said: jammed
+ar: المستقبِل نفسه قال: تشويش
+
+en: The receiver itself said: faked
+ar: المستقبِل نفسه قال: تزييف
+
+en: Opens a recording of a GPS receiver, made elsewhere while GPS was jammed or faked, and plays it through the checks of this app: what would it have noticed, and when?
+ar: يفتح تسجيلاً لمستقبِل GPS أُجري في مكان آخر أثناء تشويش GPS أو تزييفه، ويمرره عبر فحوص هذا التطبيق: ماذا كان سيلاحظ، ومتى؟
+
+en: A recording
+ar: تسجيل
+
+en: Open a recording
+ar: افتح تسجيلاً
+
+en: This is none of the kinds that are read: GnssLogger text, NMEA, or u-blox UBX.
+ar: ليس هذا من الأنواع المقروءة: نص GnssLogger أو NMEA أو UBX من u-blox.
+
+en: {1} positions in
+ar: {1} من المواقع خلال
+
+en: Nothing was noticed.
+ar: لم يُلاحظ شيء.
+
+en: Free recordings: Zenodo 15911589 (Jammertest 2024, u-blox; unpack it first) and Zenodo 22289148 (Android phones). Nothing of it touches your own position.
+ar: تسجيلات مجانية: Zenodo 15911589 (Jammertest 2024، u-blox؛ فك الضغط أولاً) وZenodo 22289148 (هواتف Android). لا يمس شيء منها موقعك.
+
+en: Signed by Galileo
+ar: موقّع من Galileo
+
+en: Turn round once
+ar: دورة واحدة في المكان
+
+en: Direction by the hills
+ar: الاتجاه حسب التلال
+
+en: GPS in the sky around
+ar: GPS في السماء حولك
+
+en: Play a recording
+ar: تشغيل تسجيل
+
+en: Keep my steps on the trail
+ar: أبقِ خطواتي على الدرب
+
+en: More ways to check
+ar: طرق أخرى للفحص
+
+en: Galileo’s signature
+ar: توقيع Galileo
+
+en: GPS of the aircraft around
+ar: GPS الطائرات حولك
+
+en: Play a recording of jamming
+ar: تشغيل تسجيل للتشويش
+
+# ---------- spoken directions, Jan 1, 2027 (by machine) ----------
+
+en: Enter the roundabout
+ar: ادخل الدوّار
+
+en: Leave the roundabout
+ar: اخرج من الدوّار
+
+en: Spoken directions
+ar: التوجيهات الصوتية
+
+en: to go
+ar: متبقٍ
+
+en: kept since you stopped
+ar: محفوظ منذ التوقف
+
+en: The way you drove, kept by the gyroscope since you stopped.
+ar: اتجاه القيادة، يحفظه الجيروسكوب منذ التوقف.
+
+en: Shortest
+ar: الأقصر
+
+en: by distance alone, whatever the road
+ar: حسب المسافة فقط، أيًّا كان الطريق
+
+en: Lit streets
+ar: شوارع مضاءة
+
+en: where the map has lamps
+ar: حيث تُظهر الخريطة إنارة
+
+en: Way
+ar: طريق
+
+en: by
+ar: عبر
+
+en: OSRM, on the server of OpenStreetMap’s German association. Up to three ways between two points. The points are sent to it, rounded to about 10 m, and it keeps a log of what was asked.
+ar: OSRM، على خادم الجمعية الألمانية لـ OpenStreetMap. حتى ثلاث طرق بين نقطتين. تُرسَل إليه النقاط مقرّبة إلى نحو 10 م، ويحتفظ بسجل للطلبات.
+
+en: Report a mistake in the map
+ar: أبلغ عن خطأ في الخريطة
+
+en: This engine says nothing of tolls or of the ground.
+ar: لا يذكر هذا المحرّك شيئًا عن الرسوم أو نوع الأرض.
+
+# ---------- pass and avoid, three routes, Jan 1, 2027 (by machine) ----------
+
+en: Goes through what you avoid
+ar: يمر عبر ما تتجنبه
+
+en: The way is too long to look along all of it. Look nearer to it, or set a point between.
+ar: الطريق أطول من أن يُبحث على امتداده كله. ابحث أقرب إليه، أو ضع نقطة في الوسط.
+
+en: No internet, and no saved area holds this route. Save an area while there is a signal; its landmarks are then here.
+ar: لا يوجد إنترنت، ولا منطقة محفوظة تضم هذا الطريق. احفظ منطقة حين تتوفر إشارة، فتبقى معالمها هنا.
+
+en: OpenStreetMap did not answer. Try again in a minute.
+ar: لم يُجب OpenStreetMap. حاول مجددًا بعد دقيقة.
+
+en: More than ten places: put them in order yourself.
+ar: أكثر من عشرة أماكن: رتّبها بنفسك.
+
+en: Not all of these places can be reached by road from one another.
+ar: لا يمكن الوصول بالطريق بين جميع هذه الأماكن.
+
+en: In order by straight lines, since the roads did not come.
+ar: الترتيب حسب خطوط مستقيمة، لأن الطرق لم تصل.
+
+en: No road within 40 m of that point.
+ar: لا طريق على بعد 40 م من تلك النقطة.
+
+en: The roads did not come. Try again with a signal.
+ar: لم تصل الطرق. حاول مجددًا عند توفر إشارة.
+
+en: Tap the street to keep out of
+ar: انقر على الشارع المراد تجنبه
+
+en: Tap the corners of the area, one after the other
+ar: انقر على زوايا المنطقة، واحدة بعد الأخرى
+
+en: {1} corners. Tap more, or press Done
+ar: {1} زوايا. انقر المزيد، أو اضغط تم
+
+en: Cancel
+ar: إلغاء
+
+en: Done
+ar: تم
+
+en: goes through what you avoid: {1}
+ar: يمر عبر ما تتجنبه: {1}
+
+en: passes {1} from {2}
+ar: يمر على بعد {1} من {2}
+
+en: Set a start and an end first. Then choose what the route passes and what it keeps out of.
+ar: حدّد البداية والنهاية أولًا. ثم اختر ما يمر به الطريق وما يتجنبه.
+
+en: A point you set
+ar: نقطة وضعتها
+
+en: right beside it
+ar: بجانبه تمامًا
+
+en: passes {1} from it
+ar: يمر على بعد {1} منه
+
+en: Earlier
+ar: أبكر
+
+en: Later
+ar: لاحقًا
+
+en: working it out…
+ar: جارٍ الحساب…
+
+en: The route passes
+ar: يمر الطريق بـ
+
+en: Nothing chosen yet.
+ar: لم يُختر شيء بعد.
+
+en: The order
+ar: الترتيب
+
+en: Shortest order
+ar: أقصر ترتيب
+
+en: My order
+ar: ترتيبي
+
+en: Add a place
+ar: أضف مكانًا
+
+en: Any
+ar: أي
+
+en: or by its name
+ar: أو بالاسم
+
+en: Pass within
+ar: المرور ضمن
+
+en: Look this far from the route
+ar: ابحث حتى هذا البعد عن الطريق
+
+en: The roads did not come, so the added length is by straight lines.
+ar: لم تصل الطرق، فالطول المضاف محسوب بخطوط مستقيمة.
+
+en: {1} more are farther off and are not shown.
+ar: {1} أخرى أبعد ولا تُعرض.
+
+en: There may be more than came. Look nearer to the route to get them all.
+ar: قد يوجد أكثر مما وصل. ابحث أقرب إلى الطريق للحصول على الجميع.
+
+en: None on the map there.
+ar: لا شيء منها على الخريطة هناك.
+
+en: Highways, tolls, trails
+ar: طرق سريعة، رسوم، مسارات
+
+en: Keep this route
+ar: احتفظ بهذا الطريق
+
+en: Places: OpenStreetMap contributors. What no one has entered there is not found. Distances are from the outline of a place to the route. By name, only the part of the map along the route is asked about.
+ar: الأماكن: مساهمو OpenStreetMap. ما لم يُدخله أحد هناك لا يُعثر عليه. المسافات من حدود المكان إلى الطريق. عند البحث بالاسم يُسأل فقط عن جزء الخريطة على امتداد الطريق.
+
+en: no road within {1} of it
+ar: لا طريق ضمن {1} منه
+
+en: Pass it
+ar: المرور به
+
+en: The route avoids
+ar: يتجنب الطريق
+
+en: not along it; crossing it is allowed
+ar: ليس على امتداده؛ عبوره مسموح
+
+en: nothing goes through it
+ar: لا شيء يمر عبره
+
+en: Draw an area
+ar: ارسم منطقة
+
+en: Tap a street
+ar: انقر شارعًا
+
+en: Primary
+ar: أساسي
+
+en: Alternate
+ar: بديل
+
+en: Backup
+ar: احتياطي
+
+en: Keep up to three routes side by side. On the way, one tap takes you from where you are onto another.
+ar: احتفظ بما يصل إلى ثلاثة طرق جنبًا إلى جنب. أثناء السير، تنقلك نقرة واحدة من مكانك إلى طريق آخر.
+
+en: passes
+ar: يمر بـ
+
+en: On the map now
+ar: على الخريطة الآن
+
+en: empty
+ar: فارغ
+
+en: Switch to it
+ar: انتقل إليه
+
+en: Replace with the route on the map
+ar: استبدله بالطريق على الخريطة
+
+en: Keep the route on the map here
+ar: احفظ هنا الطريق الذي على الخريطة
+
+en: They stay on this phone and work with no signal. Traffic and closures on them are not watched until you switch.
+ar: تبقى على هذا الهاتف وتعمل دون إشارة. لا تُراقَب حركة المرور والإغلاقات عليها حتى تنتقل إليها.
+
+en: To
+ar: إلى
+
+en: Pass and avoid
+ar: المرور والتجنب
+
+en: Three routes
+ar: ثلاثة طرق
+
+en: landmarks
+ar: معالم
+
+en: roads for cars
+ar: طرق السيارات
+
+en: Pass here
+ar: مرّ من هنا
+
+en: Avoid this street
+ar: تجنب هذا الشارع
+
+en: The next turn, drawn large
+ar: المنعطف التالي مكبّرًا
+
+en: Golf course
+ar: ملعب غولف
+
+en: Park or garden
+ar: حديقة أو متنزه
+
+en: Cemetery
+ar: مقبرة
+
+en: Stadium
+ar: ملعب رياضي
+
+en: Library
+ar: مكتبة
+
+en: With no signal only the saved area was looked through.
+ar: دون إشارة، لم يُبحث إلا في المنطقة المحفوظة.
