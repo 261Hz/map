@@ -147,7 +147,7 @@
     // Begins to share
     async function teamStart() {
       G.err = ''; if (!G.name.trim() || G.word.trim().length < 6) { G.err = t('Write your name, and a word of at least six letters that the whole group uses.', 'כתוב את שמך, ומילה של שש אותיות לפחות שבה משתמשת כל הקבוצה.'); return again(); } const P = E.cp()?.Team; if (!P) return;
-      try { G.k = await PMTeam.key(G.word); G.me = [...crypto.getRandomValues(new Uint8Array(6))].map(b => b.toString(16).padStart(2, '0')).join(''); G.g = PMTeam.group(G.me); if (!G.ear) { G.ear = true; await P.addListener('packet', async q => { if (!G.on) return; const m = await PMTeam.open(G.k, q.data), w = m && G.g.hear(m, Date.now()); if (w) { again('team'); E.draw(); } }); } await P.start(); G.on = true; G.until = Date.now() + G.hours * HOUR; E.save('pm-team-name', G.name.trim()); clearInterval(G.tick); G.tick = setInterval(teamTick, 10000); teamTick(); } catch (e) { G.err = e.message === 'permission' ? t('Android did not allow the app to reach phones near by.', 'Android לא התיר ליישום לגשת לטלפונים בסביבה.') : String(e.message || e); } again('team');
+      try { G.k = await PMTeam.key(G.word); G.me = [...crypto.getRandomValues(new Uint8Array(6))].map(b => b.toString(16).padStart(2, '0')).join(''); G.g = PMTeam.group(G.me); if (!G.ear) { G.ear = true; await P.addListener('packet', async q => { if (!G.on) return; const came = Date.now(), m = await PMTeam.open(G.k, q.data); if (m) E.packet?.(m, came); const w = m && G.g.hear(m, Date.now()); if (w) { again('team'); E.draw(); } }); } await P.start(); G.on = true; G.until = Date.now() + G.hours * HOUR; E.save('pm-team-name', G.name.trim()); clearInterval(G.tick); G.tick = setInterval(teamTick, 10000); teamTick(); } catch (e) { G.err = e.message === 'permission' ? t('Android did not allow the app to reach phones near by.', 'Android לא התיר ליישום לגשת לטלפונים בסביבה.') : String(e.message || e); } again('team');
     }
     // Ends it, and says so to the others
     async function teamStop() { if (!G.on) return; await teamSend({ k: 'bye' }); G.on = false; clearInterval(G.tick); try { await E.cp().Team.stop(); } catch (e) { /* it is closed already */ } again('team'); E.draw(); }
@@ -243,7 +243,7 @@
     }
     // The sheets by their names: what stands above each, and what fills it
     const SHEETS = { junction: [() => t('Where am I, by a junction', 'היכן אני, לפי צומת'), junctionHtml], files: [() => t('Files and your own map', 'קבצים ומפה משלך'), filesHtml], paper: [() => t('Lay a picture on the map', 'הנחת תמונה על המפה'), paperHtml], receiver: [() => t('Outside GPS receiver', 'מקלט GPS חיצוני'), receiverHtml], back: [() => t('Back by', 'חזרה עד'), backHtml], team: [() => t('Share with a group', 'שיתוף בקבוצה'), teamHtml], calls: [() => t('Fire and police calls', 'קריאות כיבוי ומשטרה'), callsHtml], airroads: [() => t('Roads seen from the air', 'דרכים שנראו מן האוויר'), airHtml] };
-    backLook(); return { SHEETS, bind, drawUnder, drawOver, seen, outside, callsState, sharing: () => G.on, state: { J, F, R, B, G, C, A } };
+    backLook(); return { SHEETS, bind, drawUnder, drawOver, seen, outside, callsState, sharing: () => G.on, send: m => teamSend(m), state: { J, F, R, B, G, C, A } };
   }
   return { make };
 });

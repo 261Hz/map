@@ -73,6 +73,7 @@ public class SignalsPlugin extends Plugin {
     private static final long CELLS = 5000;
     /** Between two tellings of the Bluetooth heard */
     private static final long NEAR = 3000;
+    private static final long QUICK = 1000;
 
     /** Everything runs on the main thread */
     private final Handler h = new Handler(Looper.getMainLooper());
@@ -208,6 +209,10 @@ public class SignalsPlugin extends Plugin {
 
     /** The Bluetooth senders heard since the last telling, the latest of each */
     private final Map<String, JSObject> near = new HashMap<>();
+    /** Sum and count of the strengths since the last telling */
+    private final Map<String, double[]> mean = new HashMap<>();
+    /** Whether a sheet is open that follows who comes and goes: then every second, and the receiver listens all the time, which costs battery */
+    private boolean quick = false;
     /** The listening that runs, so that the same one is ended */
     private BluetoothLeScanner ears = null;
     private final ScanCallback hears = new ScanCallback() {
@@ -216,7 +221,15 @@ public class SignalsPlugin extends Plugin {
             JSObject o = sender(q);
             // a drone says who it is and where it is in turns: each kind is kept, or one would wipe out the other
             String d = o.getString("rid", "");
-            near.put(o.getString("id") + (d.length() > 5 ? "/" + d.charAt(4) : ""), o);
+            String key = o.getString("id") + (d.length() > 5 ? "/" + d.charAt(4) : "");
+            // the mean of all that came since the last telling: one reading alone wanders by several dB
+            double[] m = mean.get(key);
+            if (m == null) mean.put(key, m = new double[2]);
+            m[0] += q.getRssi();
+            m[1]++;
+            o.put("mean", m[0] / m[1]);
+            o.put("n", (int) m[1]);
+            near.put(key, o);
         }
     };
     private final Runnable tellNear = new Runnable() {
@@ -226,11 +239,12 @@ public class SignalsPlugin extends Plugin {
                 JSArray l = new JSArray();
                 for (JSObject o : near.values()) l.put(o);
                 near.clear();
+                mean.clear();
                 JSObject r = new JSObject();
                 r.put("list", l);
                 notifyListeners("bt", r);
             }
-            h.postDelayed(this, NEAR);
+            h.postDelayed(this, quick ? QUICK : NEAR);
         }
     };
 
@@ -261,6 +275,12 @@ public class SignalsPlugin extends Plugin {
             // Remote ID of drones (ASTM F3411): read in near-core.js
             byte[] d = r.getServiceData(android.os.ParcelUuid.fromString("0000FFFA-0000-1000-8000-00805F9B34FB"));
             if (d != null && d.length >= 27) o.put("rid", hex(d, 0, 27));
+            // what it says it is (Bluetooth's "appearance", type 0x19 of its message), and the number of the company that made it
+            byte[] all = r.getBytes();
+            for (int i = 0; all != null && i + 1 < all.length && all[i] != 0; i += (all[i] & 255) + 1)
+                if (all[i + 1] == 0x19 && i + 3 < all.length) o.put("look", (all[i + 2] & 255) | (all[i + 3] & 255) << 8);
+            android.util.SparseArray<byte[]> by = r.getManufacturerSpecificData();
+            if (by != null && by.size() > 0) o.put("co", by.keyAt(0));
             if (r.getDeviceName() != null) o.put("name", r.getDeviceName());
             if (r.getTxPowerLevel() != Integer.MIN_VALUE) o.put("power", r.getTxPowerLevel());
         }
@@ -285,8 +305,8 @@ public class SignalsPlugin extends Plugin {
         try {
             ears = bluetooth();
             if (ears == null) return;
-            ears.startScan(null, new ScanSettings.Builder().setScanMode(ScanSettings.SCAN_MODE_BALANCED).build(), hears);
-            h.postDelayed(tellNear, NEAR);
+            ears.startScan(null, new ScanSettings.Builder().setScanMode(quick ? ScanSettings.SCAN_MODE_LOW_LATENCY : ScanSettings.SCAN_MODE_BALANCED).build(), hears);
+            h.postDelayed(tellNear, quick ? QUICK : NEAR);
         } catch (Exception e) {
             ears = null;
         }
@@ -299,6 +319,23 @@ public class SignalsPlugin extends Plugin {
         try { if (ears != null) ears.stopScan(hears); } catch (Exception ignored) { /* Bluetooth was switched off meanwhile */ }
         ears = null;
         near.clear();
+        mean.clear();
+    }
+
+    /** {on}: listen to Bluetooth all the time and tell every second, or as before. Android refuses a sixth beginning within half a minute, so the page does not switch often. */
+    @PluginMethod
+    public void quick(PluginCall call) {
+        boolean want = Boolean.TRUE.equals(call.getBoolean("on", false));
+        h.post(() -> {
+            if (want != quick) {
+                quick = want;
+                if (on) {
+                    deafNear();
+                    listenNear();
+                }
+            }
+            call.resolve();
+        });
     }
 
     /** Begins the rounds */

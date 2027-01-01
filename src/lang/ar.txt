@@ -7542,3 +7542,207 @@ ar: المخططات: مساهمو OpenStreetMap. لا يستطيع الهاتف
 
 en: Inside a building
 ar: داخل مبنى
+
+en: by strength, its power not told
+ar: حسب القوة، وقدرة الإرسال غير معلنة
+
+en: Phone
+ar: هاتف
+
+en: Computer
+ar: حاسوب
+
+en: Watch
+ar: ساعة
+
+en: Glasses
+ar: نظارة
+
+en: Tag
+ar: علامة تتبع
+
+en: Headphones or speaker
+ar: سماعات أو مكبر صوت
+
+en: Sport sensor
+ar: مستشعر رياضي
+
+en: Bicycle sensor
+ar: مستشعر دراجة
+
+en: coming closer
+ar: يقترب
+
+en: going away
+ar: يبتعد
+
+en: no clear change
+ar: لا تغيّر واضح
+
+en: moving with you
+ar: يتحرك معك
+
+en: ahead on the right
+ar: أمامك إلى اليمين
+
+en: on the right
+ar: إلى اليمين
+
+en: behind on the right
+ar: خلفك إلى اليمين
+
+en: behind
+ar: خلفك
+
+en: behind on the left
+ar: خلفك إلى اليسار
+
+en: on the left
+ar: إلى اليسار
+
+en: ahead on the left
+ar: أمامك إلى اليسار
+
+en: {1} device
+ar: جهاز {1}
+
+en: Wi-Fi with no name
+ar: شبكة Wi-Fi بلا اسم
+
+en: Says nothing about itself
+ar: لا يذكر شيئًا عن نفسه
+
+en: listening…
+ar: جارٍ الاستماع…
+
+en: What is around you, seen from above; ahead is up
+ar: ما حولك كما يُرى من الأعلى؛ الأمام في الأعلى
+
+en: The phone listens for the Bluetooth and Wi-Fi signals that devices around you send anyway. Transmitters that stay in one place are remembered on this phone, to find your position by them. Phones and watches, which change their address, are not.
+ar: يستمع الهاتف إلى إشارات Bluetooth وWi-Fi التي ترسلها الأجهزة حولك أصلًا. أجهزة الإرسال الثابتة في مكانها تُحفظ على هذا الهاتف لتحديد موقعك بواسطتها. أما الهواتف والساعات التي تغيّر عنوانها فلا تُحفظ.
+
+en: Coming closer
+ar: تقترب
+
+en: Going away
+ar: تبتعد
+
+en: Moving with you
+ar: تتحرك معك
+
+en: You are moving, so it may be you who comes closer.
+ar: أنت تتحرك، فقد تكون أنت من يقترب.
+
+en: The turn was not whole.
+ar: لم تكتمل الدورة.
+
+en: Sides found
+ar: جهات عُثر عليها
+
+en: No side stood out.
+ar: لم تبرز أي جهة.
+
+en: Show fewer
+ar: عرض أقل
+
+en: Which side they are on
+ar: في أي جهة هي
+
+en: Hold the phone upright close to your chest, screen toward you, and turn once about yourself in some 40 seconds. Your body weakens each signal when it is behind you. It works for what stands still, by Bluetooth.
+ar: أمسك الهاتف قائمًا قريبًا من صدرك والشاشة نحوك، ودُر حول نفسك دورة واحدة في نحو 40 ثانية. جسمك يُضعف كل إشارة عندما تكون خلفك. ينجح ذلك مع ما هو ثابت في مكانه، عبر Bluetooth.
+
+en: Begin the turn
+ar: ابدأ الدورة
+
+en: More exact
+ar: بدقة أكبر
+
+en: Speed with two phones
+ar: السرعة بهاتفين
+
+en: Try it by a road
+ar: جرّبه بجانب طريق
+
+en: An empty picture does not mean an empty road. Many cars and people send nothing, and one phone alone notices almost no car before it passes.
+ar: الصورة الفارغة لا تعني أن الطريق خالٍ. كثير من السيارات والناس لا يرسلون شيئًا، والهاتف الواحد وحده لا يكاد يلاحظ سيارة قبل مرورها.
+
+en: Distances are by strength: two in three lie within the bounds. A pocket or a wall makes a sender look farther. Speed is that toward you or away. Wi-Fi is looked for four times in two minutes, which is too seldom for speed. The numbers on the rings are senders whose side is not known.
+ar: المسافات بحسب القوة: اثنتان من كل ثلاث تقعان ضمن الحدود. الجيب أو الجدار يجعل المرسل يبدو أبعد. السرعة هي نحوك أو بعيدًا عنك. يُبحث عن Wi-Fi أربع مرات في دقيقتين، وهذا قليل جدًا لمعرفة السرعة. الأرقام على الحلقات هي أجهزة لا تُعرف جهتها.
+
+en: No other phone has this page open yet.
+ar: لا يوجد هاتف آخر فتح هذه الصفحة بعد.
+
+en: this phone has no live position
+ar: ليس لهذا الهاتف موقع حي
+
+en: Too close together. Stand farther apart.
+ar: قريبان جدًا. ابتعدا أكثر.
+
+en: clocks agree within
+ar: الساعتان متوافقتان في حدود
+
+en: too quick to tell
+ar: أسرع من أن يُحدَّد
+
+en: Nothing has passed both phones yet.
+ar: لم يمر شيء بالهاتفين بعد.
+
+en: Put two phones of your group along the road, some 60 m (200 ft) apart, with this page open on both. Each device that passes is strongest at one phone and then at the other, which gives its speed and its way.
+ar: ضع هاتفين من مجموعتك على طول الطريق، بينهما نحو 60 م، وهذه الصفحة مفتوحة على كليهما. كل جهاز يمر يكون أقوى ما يكون عند هاتف ثم عند الآخر، ومن ذلك تُعرف سرعته واتجاهه.
+
+en: First both phones share with the same group.
+ar: أولًا يشارك الهاتفان مع المجموعة نفسها.
+
+en: In a trial on a computer some seven of ten senders at 29 km/h (18 mph) were caught, and under half at 50 km/h (31 mph). Cars that send nothing are not seen. Between the phones goes a short number for each device, closed with the word of the group, and never its address.
+ar: في تجربة على حاسوب التُقط نحو سبعة من كل عشرة أجهزة بسرعة 29 كم/س، وأقل من النصف بسرعة 50 كم/س. السيارات التي لا ترسل شيئًا لا تُرى. ينتقل بين الهاتفين رقم قصير لكل جهاز، مشفّر بكلمة المجموعة، ولا ينتقل عنوانه أبدًا.
+
+en: Devices heard
+ar: أجهزة سُمعت
+
+en: Cars
+ar: سيارات
+
+en: People
+ar: أشخاص
+
+en: A car passes
+ar: سيارة تمر
+
+en: A person passes
+ar: شخص يمر
+
+en: Tap at the moment when it is closest to you.
+ar: اضغط في اللحظة التي يكون فيها أقرب ما يكون إليك.
+
+en: Stop and show the result
+ar: أوقف واعرض النتيجة
+
+en: had a signal as it passed
+ar: كانت له إشارة عند مروره
+
+en: noticed before
+ar: لوحظ قبل ذلك
+
+en: Does it work on your road? Stand still beside it for five to ten minutes. The phone writes down how strong each device is, and you tap as each car or person passes. Then you see how many were noticed before they came.
+ar: هل ينجح هذا على طريقك؟ قف بجانبه ثابتًا من خمس إلى عشر دقائق. يسجل الهاتف قوة كل جهاز، وتضغط أنت كلما مرت سيارة أو مر شخص. ثم ترى كم منها لوحظ قبل وصوله.
+
+en: What came of it
+ar: النتيجة
+
+en: You marked nothing.
+ar: لم تسجل أي مرور.
+
+en: False calls
+ar: إنذارات كاذبة
+
+en: Record again
+ar: سجّل مرة أخرى
+
+en: Start recording
+ar: ابدأ التسجيل
+
+en: In the table each device has only a number in order, no address and no name.
+ar: في الجدول لكل جهاز رقم ترتيبي فقط، بلا عنوان وبلا اسم.
+
+en: Around you now
+ar: حولك الآن

@@ -419,3 +419,20 @@ html[dir=rtl] #travelbox .ps-big b{text-align:right}
 #travelbox .nr .nr-m b{font-size:17px;color:#f0efea}
 #travelbox .in-fl button[aria-pressed=true]{background:#f0efea;color:#0e0e0d}
 #travelbox .in-f{font-size:24px}
+/* Around you now: seen from above, ahead is up */
+#travelbox .ar-pic{display:block;width:min(100%,232px);margin:0 auto;direction:ltr}
+#travelbox .ar-ring{fill:none;stroke:#55554f;stroke-width:1}
+#travelbox .ar-m{fill:#a9a8a1;font-size:17px;text-anchor:middle}
+#travelbox .ar-n{fill:#f0efea;font-size:23px;font-weight:600;text-anchor:middle}
+#travelbox .ar-come{fill:none;stroke:#f2c66d;stroke-width:4}
+#travelbox .ar-arc{fill:none;stroke:#5aa9ff;stroke-width:3}
+#travelbox .ar-dot{fill:#5aa9ff}
+#travelbox .ar-hotdot{fill:#f2c66d}
+#travelbox .ar-me{fill:#f0efea}
+#travelbox .ar-l{display:flex;gap:12px;align-items:center;padding:7px 0;border-top:1px solid var(--line);font-size:15px;line-height:1.35}
+#travelbox .ar-l>span{min-width:0;display:grid;overflow-wrap:anywhere}
+#travelbox .ar-l small{color:var(--dim);font-size:13.5px}
+#travelbox .ar-l .nr-m{flex:none;margin-inline-start:auto;text-align:end}
+#travelbox .ar-hot .nr-m b{color:#f2c66d}
+#travelbox .ar-two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#travelbox .ar-two button{min-height:84px;font-size:17px}

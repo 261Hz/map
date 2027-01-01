@@ -25,6 +25,7 @@
   const MIN = 8, REACH = 250, RATE = [1.6, 6]; // readings of strength at least; meters around them that are searched; the rates above
 
   const LOSS = 28, SHADOW = 8, POWER = 20, SPREAD = 10; // ITU-R P.1238-3: N and the scatter in dB for homes; and the power of a sender in dBm until it is known better (100 mW, Europe's limit at 2.4 GHz), which may well be some dB off
+  const UNTOLD = -59, LOOSE = 12;  // a Bluetooth sender that does not say how strong it is: dBm at a meter of an ordinary one, and a scatter that holds phones in pockets and strong car sets; our own figures, as in around-core.js
   const HEARD = 40000;           // ms for which a strength is the present one: Android looks for Wi-Fi every half minute
   const LEARN = 5;               // so many known senders at least, before their strength corrects that of the others
 
@@ -112,7 +113,7 @@
     // What this phone hears at one meter of an ordinary access point, learned from those that are known; per band, since antennas differ
     const usual = mhz => { const l = []; for (const e of all.values()) if (e.kind === 'wifi' && e.mhz && (e.mhz > 4000) === (mhz > 4000)) { const p = powerOf(e); if (p) l.push(p.p1); } if (l.length < LEARN) return { p1: atOne(mhz, POWER), sd: SPREAD, n: 0 }; l.sort((a, b) => a - b); const mid = l[l.length >> 1], off = l.map(v => Math.abs(v - mid)).sort((a, b) => a - b)[l.length >> 1] * 1.4826; return { p1: mid, sd: Math.max(SHADOW, Math.hypot(SHADOW, off)), n: l.length }; };
     // The distance by strength of one sender, or null when nothing tells its power
-    const levelOf = e => { if (e.dbm == null || e.kind === 'cell') return null; const own = powerOf(e); if (own) return { ...byLevel(e.dbm, own.p1, SHADOW, own.n), own: true }; if (e.kind === 'bt') return e.one != null ? byLevel(e.dbm, e.one, SHADOW) : e.power != null ? byLevel(e.dbm, atOne(2440, e.power), SPREAD) : null; const u = usual(e.mhz || 2440); return { ...byLevel(e.dbm, u.p1, u.sd), of: u.n }; };
+    const levelOf = e => { if (e.dbm == null || e.kind === 'cell') return null; const own = powerOf(e); if (own) return { ...byLevel(e.dbm, own.p1, SHADOW, own.n), own: true }; if (e.kind === 'bt') return e.one != null ? byLevel(e.dbm, e.one, SHADOW) : e.power != null ? byLevel(e.dbm, atOne(2440, e.power), SPREAD) : { ...byLevel(e.dbm, UNTOLD, LOOSE, 2.7), guess: true }; const u = usual(e.mhz || 2440); return { ...byLevel(e.dbm, u.p1, u.sd), of: u.n }; };
     return {
       // Wi-Fi that was heard. pos: where the phone was, {lat, lon, acc}, or null when that is not known from the GPS
       wifi(list, pos) {
