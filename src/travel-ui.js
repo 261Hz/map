@@ -3814,6 +3814,14 @@
   }
 
   // Draws the open page and starts what it needs
+  /*
+   * The page is also drawn anew when nobody asked for it: an answer comes, a clock runs. What is being typed just then stays, with the cursor: each field that holds something else than it was drawn with, as long as it is drawn the same again.
+   * A tap or a finished field is an act, and what it draws stands as it is, so that "Add" still empties its fields.
+   */
+  let act = 0; if (typeof document !== 'undefined') for (const n of ['click', 'change', 'keydown']) document.addEventListener?.(n, e => { if (n === 'keydown' && e.key !== 'Enter') return; act++; setTimeout(() => { act--; }, 0); }, true);
+  const FIELD = 'input[id]:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]),textarea[id]';
+  function typed(el) { if (act || !el.querySelectorAll) return null; const l = [...el.querySelectorAll(FIELD)].filter(q => q.value !== q.defaultValue).map(q => [q.id, q.value, q.defaultValue]), f = document.activeElement, on = f?.id && el.contains?.(f) && f.matches(FIELD) ? f.id : ''; let at = null; try { at = on ? [f.selectionStart, f.selectionEnd] : null; } catch (e) { /* a field for numbers has no cursor to ask for */ } return { l, on, at }; }
+  function retype(q) { if (!q) return; for (const [id, v, was] of q.l) { const n = document.getElementById(id); if (n && n.value !== v && n.defaultValue === was) n.value = v; } const n = q.on && document.getElementById(q.on); if (n) { n.focus({ preventScroll: true }); try { if (q.at?.[0] != null) n.setSelectionRange(...q.at); } catch (e) { /* as above */ } } }
   function render() {
     const el = typeof document !== 'undefined' && document.getElementById('travelbox');
     if (!el) return;
@@ -3822,7 +3830,7 @@
     { const k = ST.pick ? 'pick' : ST.mapDrawer; if (k !== ST.sheetOf) { ST.sheetOf = k; ST.sheetAt = 'half'; } } // another sheet opens at half
     if (view === 'map' && !ST.mapDrawer) ST.from = ''; // a sheet that was opened from More goes back there
     // The same page or sheet drawn again stays where the finger had it
-    const same = ST.lastViewKey === view, pageY = same && typeof scrollY === 'number' ? scrollY : 0, sheetY = same && ST.lastSheet === ST.mapDrawer ? document.getElementById('tv-map-drawer')?.scrollTop || 0 : 0; ST.lastSheet = ST.mapDrawer;
+    const same = ST.lastViewKey === view, pageY = same && typeof scrollY === 'number' ? scrollY : 0, keep = same && ST.lastSheet === ST.mapDrawer ? typed(el) : null, sheetY = same && ST.lastSheet === ST.mapDrawer ? document.getElementById('tv-map-drawer')?.scrollTop || 0 : 0; ST.lastSheet = ST.mapDrawer;
 
     if (ST.lastViewKey === 'compass' && view !== 'compass') ST.cmpInfo = false;
     ST.lastViewKey = view;
@@ -3860,7 +3868,7 @@
             : hubHtml();
 
     if (pageY && scrollY !== pageY) scrollTo(0, pageY); if (sheetY) { const d = document.getElementById('tv-map-drawer'); if (d) d.scrollTop = sheetY; }
-    bind(el, spot); if (view === 'speed') window.PMHear?.bind(el); else window.PMHear?.leave();
+    bind(el, spot); retype(keep); if (view === 'speed') window.PMHear?.bind(el); else window.PMHear?.leave();
     if (view === 'map' && PL.pts.length > 1 && !PL.r && !PL.busy && !PL.tried) { PL.tried = true; planChanged(true); }
     scheduleDraw(); if (view === 'map' && ST.pick && !ST.pick.me) keepSeen();
   }
