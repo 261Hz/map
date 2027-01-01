@@ -54,7 +54,7 @@
     const dots = l.filter(q => q.az && face != null), rest = l.filter(q => !(q.az && face != null)); RING.forEach((m, i) => { const n = rest.filter(q => q.d.m <= m && q.d.m > (RING[i - 1] || 0) || i === 3 && q.d.m > m).length, r = (rad(m) + rad(RING[i - 1] || 0)) / 2; if (n) s += `<text class="ar-n" x="${(c + r * .707).toFixed(1)}" y="${(c - r * .707 + 5).toFixed(1)}">${n}</text>`; });
     for (const q of rest.filter(x => x.trend === 'closer').slice(0, 3)) s += `<circle class="ar-come" cx="${c}" cy="${c}" r="${rad(q.d.m).toFixed(1)}"/>`;
     for (const q of dots) { const a = q.az.a - face, r = rad(q.d.m), e = Math.min(85, q.az.err); s += `<path class="ar-arc" d="M${X(a - e, r)}A${r.toFixed(1)} ${r.toFixed(1)} 0 0 1 ${X(a + e, r)}"/><circle class="ar-dot${q.trend === 'closer' ? ' ar-hotdot' : ''}" cx="${X(a, r).split(' ')[0]}" cy="${X(a, r).split(' ')[1]}" r="7"/>`; }
-    for (const q of E.eyes?.() || []) { const [x, y] = X(q.az, rad(q.d.m)).split(' '); s += `<rect class="ar-seen" x="${x - 6}" y="${y - 8}" width="12" height="16" rx="3"/>`; } // what the camera sees, while it is on
+    for (const q of (E.eyes?.() || []).filter(x => x.kind !== 'light' && x.kind !== 'stop')) { const [x, y] = X(q.az, rad(q.d.m)).split(' '); s += `<rect class="ar-seen" x="${x - 6}" y="${y - 8}" width="12" height="16" rx="3"/>`; } // what the camera sees, while it is on
     return `<svg class="ar-pic" viewBox="0 0 320 320" role="img" aria-label="${t('What is around you, seen from above; ahead is up', 'מה שסביבך, במבט מלמעלה; קדימה הוא למעלה')}">${s}<path class="ar-me" d="M${c} ${c - 10} ${c + 7} ${c + 8} ${c} ${c + 4} ${c - 7} ${c + 8}z"/></svg>`;
   }
 

@@ -29,7 +29,12 @@ An Android map for walking, driving and the field, in English and Hebrew.
 - **Alerts of every kind:** GDACS, USGS, NASA EONET, the National Weather Service, Environment Canada, Germany's NINA, Israel, Ukraine (own key), and the official feeds in the register of the World Meteorological Organization; each source is named, and one that did not answer is told
 - **How far you can see, worldwide:** what airports measure (fog, smoke, sand, dust, ash), and the next day by Open-Meteo and CAMS
 - **Around you now:** Bluetooth and Wi-Fi devices close by, seen from above, with distance, whether they come closer, and speed, each with its bounds; which side they are on after one turn about yourself. Two phones of a group give the speed and way of what passes. A recording by a road shows how much of it works there. Most cars send nothing, and one phone hardly notices a car before it passes
-- **What the camera sees:** with the phone in a holder, cars, trucks, buses, people and bicycles ahead, drawn from above with distance, speed toward you and the time until they are here; recognized on the phone (YOLOX-Nano, Apache 2.0, by ONNX Runtime, MIT), no picture kept or sent. It can miss some and is no safety device
+- **What the camera sees:** with the phone in a holder, cars, trucks, buses, people, bicycles, stop signs and traffic lights with their color ahead, drawn from above with distance, speed toward you and the time until they are here; recognized on the phone (YOLOX-Nano, Apache 2.0, by ONNX Runtime, MIT), no picture kept or sent. It can miss some and is no safety device
+- **Photos from the street** about a point: Panoramax, and Mapillary with your own free token; where each was taken, which way it looks, when and by whom
+- **Air and pollen:** the index of the American EPA, fine dust, ozone, sun, and the next 24 hours, worldwide; pollen in Europe (Copernicus by Open-Meteo)
+- **Where rivers flood:** worldwide by a model of the European Commission, and river by river by the USGS in the United States
+- **Sirens** heard by the microphone. It misses more than half of short ones and says so
+- **Finer heights** where a country has measured its ground by laser and given it away (Mapterhorn, more than a hundred surveys)
 - **Animals and plants seen** near the middle of the map, from iNaturalist
 - **Way back by counting:** steps in each direction, and fences, streams or doors passed, turned round; no GPS needed
 - **More maps:** what countries, states and cities publish for the place on the screen, new and old, trail maps, bare ground, sea and air charts (Editor Layer Index, CC BY-SA 3.0), and your own by address

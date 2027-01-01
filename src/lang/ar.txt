@@ -7830,3 +7830,171 @@ ar: ما تراه الكاميرا
 
 en: The phone became too hot, so the camera was switched off. Let it cool.
 ar: سخن الهاتف كثيرًا فأُوقفت الكاميرا. دعه يبرد.
+
+en: Siren heard
+ar: سُمعت صفارة إنذار
+
+en: getting louder
+ar: تعلو
+
+en: getting fainter
+ar: تخفت
+
+en: Sirens
+ar: صفارات الإنذار
+
+en: Listen for sirens
+ar: استمع إلى صفارات الإنذار
+
+en: The microphone could not be opened. Allow it in Android’s settings for this app.
+ar: تعذر فتح الميكروفون. اسمح به لهذا التطبيق في إعدادات Android.
+
+en: It misses many: of 40 real recordings of five seconds each it told 16, and it took 4 of 1960 other sounds for a siren. Horns of two tones, as in much of Europe, it nearly always misses. It cannot tell from where. No sound is kept or sent.
+ar: يفوته الكثير: من 40 تسجيلًا حقيقيًا مدة كل منها خمس ثوانٍ تعرّف على 16، وظنّ 4 من 1960 صوتًا آخر صفارة. أما الأبواق ذات النغمتين، كما في معظم أوروبا، فتفوته دائمًا تقريبًا. ولا يعرف من أي جهة يأتي الصوت. لا يُحفظ أي صوت ولا يُرسل.
+
+en: no date
+ar: بلا تاريخ
+
+en: all round
+ar: من كل الجهات
+
+en: The photo you chose
+ar: الصورة التي اخترتها
+
+en: name not given
+ar: الاسم غير مذكور
+
+en: Looking for photos…
+ar: جارٍ البحث عن صور…
+
+en: No photo was given for this place.
+ar: لم تُقدَّم صورة لهذا المكان.
+
+en: Mapillary did not take the key.
+ar: لم يقبل Mapillary المفتاح.
+
+en: Mapillary is on, by your own key.
+ar: Mapillary مفعّل بمفتاحك الخاص.
+
+en: Forget the key
+ar: انسَ المفتاح
+
+en: Many more photos
+ar: صور أكثر بكثير
+
+en: Panoramax has most of its photos in France. Mapillary has far more in the rest of the world and is free: sign up at
+ar: معظم صور Panoramax في فرنسا. لدى Mapillary أكثر بكثير في بقية العالم وهو مجاني: سجّل في
+
+en: , register an app and paste its client token here.
+ar: ، ثم سجّل تطبيقًا والصق هنا رمز client token الخاص به.
+
+en: Your Mapillary token
+ar: رمز Mapillary الخاص بك
+
+en: Photos within some 120 m of the middle of the map or of the point you chose. That place is told to the archives. Look at the date: the street may have changed.
+ar: صور في نطاق نحو 120 م من وسط الخريطة أو من النقطة التي اخترتها. يُرسل ذلك المكان إلى الأرشيفين. انظر إلى التاريخ: ربما تغيّر الشارع.
+
+en: bad for sensitive people
+ar: سيئ لذوي الحساسية
+
+en: unhealthy
+ar: غير صحي
+
+en: very unhealthy
+ar: غير صحي جدًا
+
+en: hazardous
+ar: خطر
+
+en: Alder
+ar: الحور الرومي
+
+en: Birch
+ar: البتولا
+
+en: Grasses
+ar: الأعشاب
+
+en: Mugwort
+ar: الشيح
+
+en: Olive
+ar: الزيتون
+
+en: Ragweed
+ar: الرجيد
+
+en: Weather is switched off in Privacy.
+ar: الطقس متوقف في إعدادات الخصوصية.
+
+en: Worked out by a model for squares of some 10 km in Europe and 40 km elsewhere, not measured here: a busy road or a fire near by is not in it. The index is that of the American EPA. Source: Copernicus (CAMS), by Open-Meteo. Your place is told rounded to about 10 km.
+ar: محسوب بنموذج لمربعات بنحو 10 كم في أوروبا و40 كم في غيرها، وليس مقيسًا هنا: طريق مزدحم أو حريق قريب لا يدخل فيه. المؤشر هو مؤشر وكالة حماية البيئة الأمريكية. المصدر: كوبرنيكوس (CAMS) عبر Open-Meteo. يُرسل موقعك مقرّبًا إلى نحو 10 كم.
+
+en: Worst in the next 24 hours
+ar: الأسوأ خلال 24 ساعة القادمة
+
+en: Fine dust (PM2.5)
+ar: غبار دقيق (PM2.5)
+
+en: Coarse dust (PM10)
+ar: غبار خشن (PM10)
+
+en: Ozone
+ar: الأوزون
+
+en: Nitrogen dioxide
+ar: ثاني أكسيد النيتروجين
+
+en: Strongest sun (UV index)
+ar: أقوى شمس (مؤشر UV)
+
+en: Pollen
+ar: حبوب اللقاح
+
+en: up to
+ar: حتى
+
+en: Grains in a cubic meter of air.
+ar: حبيبات في المتر المكعب من الهواء.
+
+en: None of the six kinds in the next 24 hours.
+ar: لا شيء من الأنواع الستة خلال 24 ساعة القادمة.
+
+en: The model has pollen for Europe only. No free source for the rest of the world was found.
+ar: حبوب اللقاح في النموذج لأوروبا فقط. لم نجد مصدرًا مجانيًا لبقية العالم.
+
+en: Photos from the street
+ar: صور من الشارع
+
+en: Air and pollen
+ar: الهواء وحبوب اللقاح
+
+en: red
+ar: أحمر
+
+en: yellow
+ar: أصفر
+
+en: green
+ar: أخضر
+
+en: color not sure
+ar: اللون غير مؤكد
+
+en: Put the phone in a holder so that its back camera looks at the road. Cars, trucks, buses, people, bicycles, traffic lights and stop signs ahead are drawn where they are, with how fast they come closer.
+ar: ضع الهاتف في حامل بحيث تتجه كاميرته الخلفية نحو الطريق. تُرسم السيارات والشاحنات والحافلات والأشخاص والدراجات وإشارات المرور وعلامات التوقف التي أمامك في أماكنها، مع سرعة اقترابها.
+
+en: It can miss a car, a person or a light, and a light that it reads may be for another lane. It sees only ahead, worse in the dark, in rain and against the sun, and nothing round a corner. Do not drive by it.
+ar: قد تفوته سيارة أو شخص أو إشارة، وقد تكون الإشارة التي يقرؤها لمسار آخر. لا يرى إلا ما هو أمامك، وبدرجة أقل في الظلام والمطر وفي مواجهة الشمس، ولا يرى شيئًا خلف الزاوية. لا تعتمد عليه في القيادة.
+
+en: Where rivers flood, worldwide
+ar: حيث تفيض الأنهار، في كل العالم
+
+en: Once in fifty years on average, by a model in squares of about a kilometer (European Commission, JRC; shown by UNOSAT). Small streams, dams and dikes are not in it.
+ar: مرة كل خمسين سنة في المتوسط، بحسب نموذج بمربعات بنحو كيلومتر (المفوضية الأوروبية، JRC؛ يعرضه UNOSAT). لا يشمل الجداول الصغيرة والسدود والحواجز.
+
+en: Floods worked out by the USGS
+ar: فيضانات حسبتها هيئة المسح الجيولوجي الأمريكية
+
+en: Only along some rivers, at the highest water that was worked out. No color does not mean no flood.
+ar: على امتداد بعض الأنهار فقط، عند أعلى منسوب حُسب. غياب اللون لا يعني غياب الفيضان.

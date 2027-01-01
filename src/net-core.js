@@ -81,7 +81,12 @@
     async function demBytes(k, keep = false){ const c = await IDB.get('dem:' + k).catch(() => null); if (c) return c; const u8 = await getBytes(`https://s3.amazonaws.com/elevation-tiles-prod/terrarium/${k}.png`); if (keep) await IDB.set('dem:' + k, u8); return u8; }
     // The heights out of a height tile. The colors must come through untouched, since they are the numbers.
     async function demPng(u8){ const im = await createImageBitmap(new Blob([u8], {type:'image/png'}), {colorSpaceConversion:'none', premultiplyAlpha:'none'}), c = document.createElement('canvas'); c.width = c.height = 256; const g = c.getContext('2d', {willReadFrequently:true}); g.drawImage(im, 0, 0); return PMDem.decode(g.getImageData(0, 0, 256, 256).data); }
-    return {IDB, OM, OM_URL, WEATHER, request, nativeRequest, getJSON, omJSON, getTxt, getSize, getRange, getBytes, getDoc, again, demBytes, demPng};
+    /*
+     * Finer heights where a country has measured its ground by laser and gives it away: Mapterhorn joins more than a hundred such surveys in one set of tiles, 512 points wide. k: "z/x/y" of a tile 256 points wide; its larger tile is fetched once and cut in four.
+     * Where there is no finer survey the server has no such tile, and the answer is null. The last forty are kept in memory only.
+     */
+    const FINE = new Map(); function demFine(k){ const [z, x, y] = k.split('/').map(Number), p = `${z - 1}/${x >> 1}/${y >> 1}`; let q = FINE.get(p); if (!q) { q = (async () => { const r = await request(`https://tiles.mapterhorn.com/${p}.webp`, {timeoutMs:15000, arrayBuffer:true}); if (r.status === 404 || r.status === 204) return null; if (!r.ok) throw new Error(`HTTP ${r.status}`); const im = await createImageBitmap(new Blob([await r.arrayBuffer()], {type:'image/webp'}), {colorSpaceConversion:'none', premultiplyAlpha:'none'}), c = document.createElement('canvas'); c.width = c.height = 512; const g = c.getContext('2d', {willReadFrequently:true}); g.drawImage(im, 0, 0, 512, 512); return [0, 1, 2, 3].map(i => PMDem.decode(g.getImageData(i & 1 ? 256 : 0, i & 2 ? 256 : 0, 256, 256).data)); })(); q.catch(() => FINE.delete(p)); FINE.set(p, q); if (FINE.size > 40) FINE.delete(FINE.keys().next().value); } return q.then(l => l && l[(x & 1) + 2 * (y & 1)]); }
+    return {demFine, IDB, OM, OM_URL, WEATHER, request, nativeRequest, getJSON, omJSON, getTxt, getSize, getRange, getBytes, getDoc, again, demBytes, demPng};
   }
   return {make};
 });
