@@ -46,7 +46,7 @@ jobs:
         run: |
           pip install --quiet playwright pillow numpy
           export CHROME="$(command -v google-chrome || command -v google-chrome-stable)"
-          for t in position card trust steps voice tour signals crossing ways guide tools calm watch view find ground2 aerial app bars ahead ground hear usual ready arabic deep near indoor around; do echo "::group::$t"; python tools/ui-tests/$t.py; echo "::endgroup::"; done
+          for t in position card trust steps voice tour signals crossing ways guide tools calm watch view find ground2 aerial app bars ahead ground hear usual ready arabic deep near indoor around eyes; do echo "::group::$t"; python tools/ui-tests/$t.py; echo "::endgroup::"; done
 
       # BRouter and the app's own Router.java, compiled here and run on a small real area; what comes out must be what the other tests use
       - name: The engine that finds ways

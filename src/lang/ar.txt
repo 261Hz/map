@@ -7752,3 +7752,81 @@ ar: متصلون بها
 
 en: Android looks for Wi-Fi only four times in two minutes, too seldom to tell who comes closer. In Android’s Developer options, turn off “Wi-Fi scan throttling”, and it is looked for every four seconds while this page is open.
 ar: لا يبحث Android عن Wi-Fi إلا أربع مرات في دقيقتين، وهذا أقل من أن يُعرف من يقترب. أوقف «تقييد البحث عن شبكات Wi-Fi» في خيارات المطوّرين، فيُبحث عنها كل أربع ثوانٍ ما دامت هذه الصفحة مفتوحة.
+
+en: Car
+ar: سيارة
+
+en: Truck
+ar: شاحنة
+
+en: Person
+ar: شخص
+
+en: What is ahead, seen from above
+ar: ما أمامك كما يُرى من الأعلى
+
+en: toward you
+ar: نحوك
+
+en: your way
+ar: في اتجاهك
+
+en: closing at
+ar: يقترب بسرعة
+
+en: drawing away at
+ar: يبتعد بسرعة
+
+en: same distance
+ar: المسافة نفسها
+
+en: here in
+ar: يصل بعد
+
+en: just seen
+ar: شوهد للتو
+
+en: Getting ready…
+ar: جارٍ التحضير…
+
+en: Nothing seen ahead.
+ar: لا يُرى شيء أمامك.
+
+en: The camera could not be opened. Allow it in Android’s settings for this app.
+ar: تعذر فتح الكاميرا. اسمح بها لهذا التطبيق في إعدادات Android.
+
+en: The part that recognizes cars could not start on this phone.
+ar: تعذر تشغيل الجزء الذي يتعرف على السيارات على هذا الهاتف.
+
+en: Hide the camera
+ar: أخفِ الكاميرا
+
+en: Show the camera
+ar: أظهر الكاميرا
+
+en: The camera’s picture with a frame round each thing
+ar: صورة الكاميرا مع إطار حول كل شيء
+
+en: Close this page and the small picture stays over the map.
+ar: أغلق هذه الصفحة وتبقى الصورة الصغيرة فوق الخريطة.
+
+en: Put the phone in a holder so that its back camera looks at the road. Cars, trucks, buses, people and bicycles ahead are drawn where they are, with how fast they come closer.
+ar: ضع الهاتف في حامل بحيث تتجه كاميرته الخلفية نحو الطريق. تُرسم السيارات والشاحنات والحافلات والأشخاص والدراجات التي أمامك في أماكنها، مع سرعة اقترابها.
+
+en: Start the camera
+ar: شغّل الكاميرا
+
+en: It can miss a car or a person. It sees only ahead, worse in the dark, in rain and against the sun, and nothing round a corner. Do not drive by it.
+ar: قد يفوته سيارة أو شخص. لا يرى إلا ما هو أمامك، وبدرجة أقل في الظلام والمطر وفي مواجهة الشمس، ولا يرى شيئًا خلف الزاوية. لا تعتمد عليه في القيادة.
+
+en: Distance is by how high a thing of its kind usually is, so a low sports car is told too far and a high van too near; two in three lie within the bounds. Pictures stay on the phone and are not kept. It warms the phone: a charger and some air help.
+ar: تُعرف المسافة من الارتفاع المعتاد لشيء من نوعه، لذلك تبدو السيارة المنخفضة أبعد مما هي والمركبة العالية أقرب؛ اثنتان من كل ثلاث تقعان ضمن الحدود. تبقى الصور على الهاتف ولا تُحفظ. يسخن الهاتف بذلك: الشاحن وبعض الهواء يساعدان.
+
+en: The phone did not tell its lens, so the distances are less sure.
+ar: لم يذكر الهاتف بيانات عدسته، لذلك المسافات أقل دقة.
+
+en: What the camera sees
+ar: ما تراه الكاميرا
+
+en: The phone became too hot, so the camera was switched off. Let it cool.
+ar: سخن الهاتف كثيرًا فأُوقفت الكاميرا. دعه يبرد.

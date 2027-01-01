@@ -47,5 +47,10 @@ mkdirSync('www/fonts/licenses', { recursive: true });
 writeFileSync('www/index.html', html);
 for (const f of readdirSync('src/fonts')) if (f.endsWith('.woff2')) copyFileSync(`src/fonts/${f}`, `www/fonts/${f}`);
 for (const f of readdirSync('src/fonts/licenses')) copyFileSync(`src/fonts/licenses/${f}`, `www/fonts/licenses/${f}`);
+// What recognizes cars in the camera's picture: a worker of its own with the engine and the model beside it, read from the phone when the camera is opened
+mkdirSync('www/eyes', { recursive: true });
+buildSync({ entryPoints: ['src/eyes/worker.js'], bundle: true, format: 'iife', minify: true, outfile: 'www/eyes/worker.js', target: 'chrome100', logLevel: 'error', define: { 'import.meta.url': 'self.location.href' } });
+copyFileSync('node_modules/onnxruntime-web/dist/ort-wasm-simd-threaded.wasm', 'www/eyes/ort.wasm');
+for (const f of readdirSync('src/eyes')) if (f !== 'worker.js') copyFileSync(`src/eyes/${f}`, `www/eyes/${f}`);
 console.log(`www/index.html ${(html.length / 1024).toFixed(0)} KB, ${count} scripts`);
 const none = [...new Set(MISSING)]; console.log(`Arabic: ${ARABIC.size} phrases, ${none.length} missing${none.length ? `: ${none.slice(0, 5).map(k => JSON.stringify(k.slice(0, 60))).join(', ')}` : ''}`);

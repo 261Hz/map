@@ -436,3 +436,16 @@ html[dir=rtl] #travelbox .ps-big b{text-align:right}
 #travelbox .ar-hot .nr-m b{color:#f2c66d}
 #travelbox .ar-two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 #travelbox .ar-two button{min-height:84px;font-size:17px}
+#travelbox .ar-seen{fill:#f0efea}
+/* What the camera sees */
+#travelbox .ey-pic{display:block;width:min(100%,216px);margin:0 auto;direction:ltr}
+#travelbox .ey-ring{fill:none;stroke:#55554f;stroke-width:1.5}
+#travelbox .ey-m{fill:#a9a8a1;font-size:18px}
+#travelbox .ey-bar{stroke:#8b8a83;stroke-width:3;stroke-linecap:round}
+#travelbox .ey-it{fill:#f0efea;stroke:#0e0e0d;stroke-width:2}
+#travelbox .ey-it.ey-hot{fill:#f2c66d}
+#travelbox .ey-bar.ey-hot{stroke:#f2c66d}
+#travelbox #ey-cam{width:100%;display:block;margin-top:10px}
+#travelbox .ey-card{display:block;width:132px;min-height:0;margin-top:6px;padding:6px 8px 8px;border:0;border-radius:12px;background:#0e0e0d;color:#f0efea;font-size:14px;line-height:1.3;text-align:center}
+#travelbox .ey-card .ey-pic{width:116px}
+#travelbox .ey-card .ey-it{stroke-width:3}

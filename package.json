@@ -15,7 +15,8 @@
     "@capacitor/share": "^9.0.2",
     "@photostructure/tz-lookup": "11.8.0",
     "@rapideditor/country-coder": "6.1.0",
-    "astronomy-engine": "^2.1.19"
+    "astronomy-engine": "^2.1.19",
+    "onnxruntime-web": "1.31.1"
   },
   "devDependencies": {
     "@capacitor/cli": "^9.2.0",

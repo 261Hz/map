@@ -48,6 +48,38 @@ public class SensorsPlugin extends Plugin {
         call.resolve(r);
     }
 
+    /** How warm the phone is, as Android tells it: {level: 0 none, 1 light, 2 moderate, 3 severe, 4 critical and over}. Empty before Android 10. */
+    @PluginMethod
+    public void heat(PluginCall call) {
+        JSObject r = new JSObject();
+        android.os.PowerManager p = (android.os.PowerManager) getContext().getSystemService(Context.POWER_SERVICE);
+        if (android.os.Build.VERSION.SDK_INT >= 29 && p != null) r.put("level", p.getCurrentThermalStatus());
+        call.resolve(r);
+    }
+
+    /** The lens of the first back camera, which is the one that the page opens: {f: focal length, w, h: size of the sensor}, in mm. Empty when the phone does not tell. */
+    @PluginMethod
+    public void lens(PluginCall call) {
+        JSObject r = new JSObject();
+        try {
+            android.hardware.camera2.CameraManager m = (android.hardware.camera2.CameraManager) getContext().getSystemService(Context.CAMERA_SERVICE);
+            for (String id : m.getCameraIdList()) {
+                android.hardware.camera2.CameraCharacteristics c = m.getCameraCharacteristics(id);
+                Integer side = c.get(android.hardware.camera2.CameraCharacteristics.LENS_FACING);
+                if (side == null || side != android.hardware.camera2.CameraCharacteristics.LENS_FACING_BACK) continue;
+                float[] f = c.get(android.hardware.camera2.CameraCharacteristics.LENS_INFO_AVAILABLE_FOCAL_LENGTHS);
+                android.util.SizeF s = c.get(android.hardware.camera2.CameraCharacteristics.SENSOR_INFO_PHYSICAL_SIZE);
+                if (f != null && f.length > 0 && s != null) {
+                    r.put("f", (double) f[0]);
+                    r.put("w", (double) s.getWidth());
+                    r.put("h", (double) s.getHeight());
+                }
+                break;
+            }
+        } catch (Exception ignored) { /* then the page takes an ordinary lens, and says so */ }
+        call.resolve(r);
+    }
+
     /** One reading of each environment sensor the phone has: the mean of what comes in two seconds. A sensor that stayed silent is left out. The listener is taken off at the end. */
     @PluginMethod
     public void env(PluginCall call) {
