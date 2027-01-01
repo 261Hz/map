@@ -66,7 +66,15 @@ jobs:
         run: |
           chmod +x gradlew
           name=map-unsigned.apk
-          if [ -n "$KEY" ]; then export MAP_KEY_FILE="$RUNNER_TEMP/map.p12"; echo "$KEY" | base64 -di > "$MAP_KEY_FILE"; name=map.apk; fi
+          # a key that cannot be read, or whose password is missing or wrong, does not stop the build: it says so, and the APK comes out unsigned
+          if [ -n "$KEY" ]; then
+            f="$RUNNER_TEMP/map.p12"
+            if ! echo "$KEY" | base64 -di > "$f" 2>/dev/null; then echo "::warning::MAP_KEY is not the key as base64 text, or a part of it is missing. The APK is not signed."
+            elif [ -z "$MAP_KEY_PASSWORD" ]; then echo "::warning::MAP_KEY_PASSWORD is empty. The APK is not signed."
+            elif ! keytool -list -keystore "$f" -storetype PKCS12 -storepass:env MAP_KEY_PASSWORD -alias map >/dev/null 2>&1; then echo "::warning::MAP_KEY_PASSWORD does not open MAP_KEY, or the key is damaged. The APK is not signed."
+            else export MAP_KEY_FILE="$f"; name=map.apk; fi
+            [ "$name" = map.apk ] || rm -f "$f"
+          fi
           unset KEY
           ./gradlew --no-daemon assembleRelease
           rm -f "${MAP_KEY_FILE:-}"
